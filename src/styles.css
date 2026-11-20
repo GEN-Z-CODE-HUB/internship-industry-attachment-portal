@@ -103,6 +103,18 @@ a { color: inherit; text-decoration: none; }
 .auth-assistance p { min-width: 0; margin: 0; color: #788699; font-size: 9px; line-height: 1.6; overflow-wrap: anywhere; }
 .auth-assistance strong { display: block; color: #38485d; font-size: 9px; }
 .auth-assistance a { color: #175fc5; font-weight: 600; }
+.demo-access { margin-top: 14px; padding: 13px; border: 1px dashed #cfd9e5; border-radius: 9px; background: #f5f8fc; }
+.demo-access-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.demo-access-heading > span { width: 29px; height: 29px; border-radius: 7px; display: grid; place-items: center; color: #175fc5; background: #e5effd; }
+.demo-access-heading strong, .demo-access-heading small { display: block; }
+.demo-access-heading strong { color: #334257; font-size: 9px; }
+.demo-access-heading small { margin-top: 2px; color: #8793a3; font-size: 8px; }
+.demo-account-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.demo-account-grid button { min-width: 0; padding: 8px 9px; border: 1px solid #dce4ee; border-radius: 7px; text-align: left; background: white; }
+.demo-account-grid button:hover { border-color: #8fb2e5; background: #f9fbff; }
+.demo-account-grid span, .demo-account-grid small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.demo-account-grid span { color: #2c3b51; font-size: 8px; font-weight: 700; }
+.demo-account-grid small { margin-top: 3px; color: #8792a2; font-size: 7px; }
 .auth-panel-footer { margin-top: 37px; display: flex; justify-content: center; align-items: center; gap: 9px; color: #98a2b0; font-size: 8px; }
 .auth-panel-footer i { width: 2px; height: 2px; border-radius: 50%; background: #bdc5cf; }
 
@@ -446,6 +458,7 @@ form input:disabled { background: #f3f5f7; color: #7d8898; }
   .auth-lock { display: none; }
   .auth-assistance { background: #f8fafc; }
   .auth-panel-footer { margin-top: 26px; }
+  .demo-account-grid { grid-template-columns: 1fr; }
   .topbar { height: 70px; padding: 0 14px; }
   .topbar-title > div span { display: none; }
   .topbar-title h1 { font-size: 15px; }

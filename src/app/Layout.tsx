@@ -39,13 +39,13 @@ const roleNav = {
     ["Notifications", "/company/notifications", Bell],
   ],
   supervisor: [
-    ["Overview", "/dashboard", LayoutDashboard],
+    ["Overview", "/supervisor/dashboard", LayoutDashboard],
     ["Assigned students", "/placement", Users],
     ["Logbook reviews", "/logbook", BookOpenText],
     ["Evaluations", "/applications", ClipboardCheck],
   ],
   administrator: [
-    ["Overview", "/dashboard", LayoutDashboard],
+    ["Overview", "/admin/dashboard", LayoutDashboard],
     ["Students & placements", "/placement", Users],
     ["Companies", "/opportunities", Building2],
     ["Programme reports", "/reports", FileText],
@@ -55,6 +55,8 @@ const roleNav = {
 const pageTitles: Record<string, string> = {
   "/dashboard": "Overview",
   "/company/dashboard": "Dashboard",
+  "/supervisor/dashboard": "Overview",
+  "/admin/dashboard": "Overview",
   "/company/postings": "My internship postings",
   "/company/postings/new": "Create internship posting",
   "/company/applications": "Applications",
@@ -75,7 +77,12 @@ export type OutletContext = {
 
 export default function Layout() {
   const location = useLocation();
-  const [role, setRole] = useState<Role>(() => location.pathname.startsWith("/company/") ? "company" : "student");
+  const [role, setRole] = useState<Role>(() => {
+    if (location.pathname.startsWith("/company/")) return "company";
+    if (location.pathname.startsWith("/supervisor/")) return "supervisor";
+    if (location.pathname.startsWith("/admin/")) return "administrator";
+    return "student";
+  });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
@@ -101,7 +108,7 @@ export default function Layout() {
         <div className="role-label">{role === "company" ? "COMPANY ACCOUNT" : "WORKSPACE"}</div>
         <nav className="main-nav" aria-label="Primary navigation">
           {roleNav[role].map(([label, path, Icon]) => (
-            <NavLink key={label} to={path} end={path === "/dashboard" || path === "/company/dashboard"} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
+            <NavLink key={label} to={path} end={path.endsWith("/dashboard") || path === "/dashboard"} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
               <Icon size={19} strokeWidth={1.9} /><span>{label}</span>
             </NavLink>
           ))}
@@ -120,7 +127,7 @@ export default function Layout() {
         <header className="topbar">
           <div className="topbar-title">
             <button className="menu-button" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={21} /></button>
-            <div><span>{role === "company" ? "mPharma Ghana · Recruitment" : "DCIT Internship Programme"}</span><h1>{pageTitles[location.pathname] || "Workspace"}</h1></div>
+            <div><span>{role === "company" ? "mPharma Ghana · Recruitment" : role === "supervisor" ? "Academic Supervision Workspace" : role === "administrator" ? "Department Administration" : "DCIT Internship Programme"}</span><h1>{pageTitles[location.pathname] || "Workspace"}</h1></div>
           </div>
           <div className="topbar-actions">
             <label className="top-search">

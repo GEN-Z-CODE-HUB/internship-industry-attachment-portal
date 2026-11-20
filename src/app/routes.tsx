@@ -10,6 +10,8 @@ export const router = createBrowserRouter([
     children: [
       { path: "dashboard", Component: Dashboard },
       { path: "company/dashboard", Component: Dashboard },
+      { path: "supervisor/dashboard", Component: Dashboard },
+      { path: "admin/dashboard", Component: Dashboard },
       { path: "company/postings", Component: Opportunities },
       { path: "company/postings/new", Component: CreatePosting },
       { path: "company/applications", Component: Applications },
