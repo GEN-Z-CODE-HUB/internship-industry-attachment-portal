@@ -1,0 +1,95 @@
+export type Role = "student" | "company" | "supervisor" | "administrator";
+
+export const opportunities = [
+  {
+    id: 1,
+    company: "mPharma",
+    initials: "mP",
+    color: "#0f766e",
+    title: "Software Engineering Intern",
+    location: "East Legon, Accra",
+    mode: "Hybrid",
+    duration: "3 months",
+    deadline: "18 Jun 2026",
+    tags: ["React", "TypeScript", "REST APIs"],
+    applicants: 24,
+    featured: true,
+  },
+  {
+    id: 2,
+    company: "Hubtel",
+    initials: "Hu",
+    color: "#2563eb",
+    title: "Product Design Intern",
+    location: "Kokomlemle, Accra",
+    mode: "On-site",
+    duration: "3 months",
+    deadline: "22 Jun 2026",
+    tags: ["Figma", "Research", "Prototyping"],
+    applicants: 18,
+    featured: true,
+  },
+  {
+    id: 3,
+    company: "Ghana Statistical Service",
+    initials: "GS",
+    color: "#b45309",
+    title: "Data Analytics Intern",
+    location: "Cantonments, Accra",
+    mode: "On-site",
+    duration: "4 months",
+    deadline: "30 Jun 2026",
+    tags: ["Python", "Power BI", "SQL"],
+    applicants: 31,
+    featured: false,
+  },
+  {
+    id: 4,
+    company: "Zeepay Ghana",
+    initials: "Zp",
+    color: "#7c3aed",
+    title: "Information Security Intern",
+    location: "Airport City, Accra",
+    mode: "Hybrid",
+    duration: "3 months",
+    deadline: "04 Jul 2026",
+    tags: ["Security", "Linux", "Networking"],
+    applicants: 15,
+    featured: false,
+  },
+  {
+    id: 5,
+    company: "AmaliTech Ghana",
+    initials: "AT",
+    color: "#be123c",
+    title: "Frontend Developer Intern",
+    location: "Takoradi, Western Region",
+    mode: "Remote",
+    duration: "6 months",
+    deadline: "08 Jul 2026",
+    tags: ["JavaScript", "CSS", "Git"],
+    applicants: 27,
+    featured: false,
+  },
+];
+
+export const applications = [
+  { company: "MTN Ghana", role: "Technology Intern", date: "02 Jun 2026", status: "Under review", tone: "amber" },
+  { company: "Hubtel", role: "Product Design Intern", date: "29 May 2026", status: "Shortlisted", tone: "green" },
+  { company: "Stanbic Bank Ghana", role: "Data & Insights Intern", date: "21 May 2026", status: "Interview", tone: "blue" },
+  { company: "Telecel Ghana", role: "Digital Operations Intern", date: "15 May 2026", status: "Not selected", tone: "slate" },
+];
+
+export const students = [
+  { name: "Akosua Mensah", programme: "BSc Computer Science", company: "Hubtel", progress: 76, status: "On track" },
+  { name: "Kwame Asante", programme: "BSc Information Technology", company: "mPharma", progress: 61, status: "On track" },
+  { name: "Nana Ama Ofori", programme: "BSc Computer Science", company: "Zeepay Ghana", progress: 48, status: "Needs review" },
+  { name: "Kofi Boateng", programme: "BSc Information Technology", company: "GCB Bank", progress: 83, status: "On track" },
+];
+
+export const roleLabels: Record<Role, string> = {
+  student: "Student",
+  company: "Company",
+  supervisor: "Academic Supervisor",
+  administrator: "Department Administrator",
+};
