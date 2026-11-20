@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  PlusCircle,
   Search,
   Settings,
   Users,
@@ -30,10 +31,12 @@ const roleNav = {
     ["Digital logbook", "/logbook", BookOpenText],
   ],
   company: [
-    ["Overview", "/dashboard", LayoutDashboard],
-    ["Opportunities", "/opportunities", BriefcaseBusiness],
-    ["Applications", "/applications", FileText],
-    ["Interns", "/placement", Users],
+    ["Dashboard", "/company/dashboard", LayoutDashboard],
+    ["My Internship Postings", "/company/postings", BriefcaseBusiness],
+    ["Create Posting", "/company/postings/new", PlusCircle],
+    ["Applications", "/company/applications", FileText],
+    ["Company Profile", "/company/profile", Building2],
+    ["Notifications", "/company/notifications", Bell],
   ],
   supervisor: [
     ["Overview", "/dashboard", LayoutDashboard],
@@ -51,11 +54,19 @@ const roleNav = {
 
 const pageTitles: Record<string, string> = {
   "/dashboard": "Overview",
+  "/company/dashboard": "Dashboard",
+  "/company/postings": "My internship postings",
+  "/company/postings/new": "Create internship posting",
+  "/company/applications": "Applications",
+  "/company/profile": "Company profile",
+  "/company/notifications": "Notifications",
   "/opportunities": "Internship opportunities",
+  "/create-posting": "Create internship posting",
   "/applications": "Applications",
   "/placement": "Placements",
   "/logbook": "Digital logbook",
   "/reports": "Programme reports",
+  "/notifications": "Notifications",
 };
 
 export type OutletContext = {
@@ -63,11 +74,11 @@ export type OutletContext = {
 };
 
 export default function Layout() {
-  const [role, setRole] = useState<Role>("student");
+  const location = useLocation();
+  const [role, setRole] = useState<Role>(() => location.pathname.startsWith("/company/") ? "company" : "student");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
-  const location = useLocation();
 
   useEffect(() => setMobileOpen(false), [location.pathname]);
   useEffect(() => {
@@ -87,20 +98,20 @@ export default function Layout() {
           <div><strong>Attaché</strong><span>Internship portal</span></div>
           <button className="mobile-close" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X size={20} /></button>
         </div>
-        <div className="role-label">WORKSPACE</div>
+        <div className="role-label">{role === "company" ? "COMPANY ACCOUNT" : "WORKSPACE"}</div>
         <nav className="main-nav" aria-label="Primary navigation">
           {roleNav[role].map(([label, path, Icon]) => (
-            <NavLink key={label} to={path} end={path === "/dashboard"} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
+            <NavLink key={label} to={path} end={path === "/dashboard" || path === "/company/dashboard"} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
               <Icon size={19} strokeWidth={1.9} /><span>{label}</span>
             </NavLink>
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <NavLink to="/settings" className="nav-item"><Settings size={19} /><span>Settings</span></NavLink>
+          {role !== "company" && <NavLink to="/settings" className="nav-item"><Settings size={19} /><span>Settings</span></NavLink>}
           <NavLink to="/" className="nav-item logout"><LogOut size={19} /><span>Sign out</span></NavLink>
           <div className="help-card">
             <CalendarDays size={20} />
-            <div><strong>Attachment period</strong><span>03 Jun – 30 Aug 2026</span></div>
+            <div><strong>{role === "company" ? "2026 recruitment cycle" : "Attachment period"}</strong><span>{role === "company" ? "5 active internship postings" : "03 Jun – 30 Aug 2026"}</span></div>
           </div>
         </div>
       </aside>
@@ -109,7 +120,7 @@ export default function Layout() {
         <header className="topbar">
           <div className="topbar-title">
             <button className="menu-button" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={21} /></button>
-            <div><span>DCIT Internship Programme</span><h1>{pageTitles[location.pathname] || "Workspace"}</h1></div>
+            <div><span>{role === "company" ? "mPharma Ghana · Recruitment" : "DCIT Internship Programme"}</span><h1>{pageTitles[location.pathname] || "Workspace"}</h1></div>
           </div>
           <div className="topbar-actions">
             <label className="top-search">

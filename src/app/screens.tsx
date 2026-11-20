@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpenText,
   BriefcaseBusiness,
   Building2,
@@ -20,6 +21,7 @@ import {
   GraduationCap,
   ListFilter,
   MapPin,
+  MessageSquare,
   MoreHorizontal,
   Plus,
   Search,
@@ -29,6 +31,7 @@ import {
   Star,
   TrendingUp,
   Upload,
+  UserCheck,
   Users,
   X,
 } from "lucide-react";
@@ -115,11 +118,89 @@ export function Dashboard() {
 }
 
 function CompanyDashboard() {
+  const postingRows = [
+    { position: "Software Engineering Intern", applications: 42, deadline: "18 Jun 2026", status: "Active", tone: "green" },
+    { position: "Product Design Intern", applications: 31, deadline: "22 Jun 2026", status: "Active", tone: "green" },
+    { position: "Data Analytics Intern", applications: 28, deadline: "30 Jun 2026", status: "Active", tone: "green" },
+    { position: "Quality Assurance Intern", applications: 19, deadline: "12 Jun 2026", status: "Closing soon", tone: "amber" },
+  ];
+  const activities = [
+    { initials: "AK", name: "Abena Kusi", action: "applied for Software Engineering Intern", time: "18 minutes ago", color: "blue" },
+    { initials: "KF", name: "Kojo Frimpong", action: "submitted an updated CV", time: "1 hour ago", color: "green" },
+    { initials: "MT", name: "Mawuli Tetteh", action: "accepted an interview invitation", time: "3 hours ago", color: "violet" },
+    { initials: "EN", name: "Esi Nyarko", action: "applied for Product Design Intern", time: "Yesterday", color: "amber" },
+  ];
+  const notices = [
+    { icon: Clock3, title: "Posting closes in 2 days", copy: "Quality Assurance Intern", time: "Today" },
+    { icon: UserCheck, title: "Interview confirmed", copy: "Mawuli Tetteh · 14 Jun", time: "2h" },
+    { icon: MessageSquare, title: "New message received", copy: "From the Department Coordinator", time: "5h" },
+  ];
   return (
-    <div className="page-stack">
-      <section className="welcome-row"><div><span className="eyebrow">COMPANY WORKSPACE</span><h2>Welcome back, Yaw.</h2><p>Here is how your internship recruitment is progressing this week.</p></div><button className="button primary"><Plus size={17} /> Post opportunity</button></section>
-      <section className="metrics-grid four"><MetricCard icon={BriefcaseBusiness} label="Active roles" value="6" note="2 closing soon" /><MetricCard icon={FileText} label="Applications" value="84" note="+12 this week" tone="blue" /><MetricCard icon={Users} label="Shortlisted" value="18" note="8 to review" tone="green" /><MetricCard icon={Clock3} label="Avg. response" value="2.4d" note="Within target" tone="amber" /></section>
-      <section className="dashboard-grid"><div className="card"><SectionHeader title="Recent applications" eyebrow="CANDIDATE PIPELINE" action={<Link to="/applications">Review all <ArrowRight size={15} /></Link>} /><CandidateTable /></div><aside className="card"><SectionHeader title="Hiring pipeline" eyebrow="THIS CYCLE" /><div className="funnel">{[["Applications",84,100],["Screened",51,61],["Shortlisted",18,22],["Interviews",9,11],["Offers",3,4]].map(([label,value,width])=><div key={String(label)}><span>{label}<strong>{value}</strong></span><i style={{width:`${width}%`}} /></div>)}</div></aside></section>
+    <div className="page-stack company-dashboard">
+      <section className="company-welcome">
+        <div>
+          <span className="eyebrow">WEDNESDAY, 10 JUNE</span>
+          <h2>Good morning, mPharma Ghana.</h2>
+          <p>Here’s an overview of your internship recruitment activity.</p>
+        </div>
+        <Link to="/company/postings/new" className="button primary company-create-button"><Plus size={17} /> Create Internship Posting</Link>
+      </section>
+
+      <section className="metrics-grid four company-metrics">
+        <MetricCard icon={BriefcaseBusiness} label="Active Internship Postings" value="5" note="1 closing this week" />
+        <MetricCard icon={FileText} label="Total Applications" value="128" note="+18 in the last 7 days" tone="blue" />
+        <MetricCard icon={Clock3} label="Applications Under Review" value="34" note="12 need a decision" tone="amber" />
+        <MetricCard icon={UserCheck} label="Students Accepted" value="12" note="Across 4 internship roles" tone="green" />
+      </section>
+
+      <section className="company-activity-grid">
+        <div className="card company-activity-card">
+          <SectionHeader title="Recent application activity" eyebrow="LATEST UPDATES" action={<Link to="/company/applications">View applications <ArrowRight size={15} /></Link>} />
+          <div className="company-activity-list">
+            {activities.map((activity) => (
+              <article key={`${activity.name}-${activity.action}`}>
+                <span className={`company-applicant-avatar ${activity.color}`}>{activity.initials}</span>
+                <div><p><strong>{activity.name}</strong> {activity.action}</p><time>{activity.time}</time></div>
+                <button aria-label={`View activity from ${activity.name}`}><ArrowUpRight size={17} /></button>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <aside className="card company-notifications-card">
+          <SectionHeader title="Recent notifications" eyebrow="STAY UPDATED" action={<Link to="/company/notifications">View all</Link>} />
+          <div className="company-notification-list">
+            {notices.map(({ icon: Icon, title, copy, time }) => (
+              <article key={title}>
+                <span><Icon size={17} /></span>
+                <div><strong>{title}</strong><p>{copy}</p></div>
+                <time>{time}</time>
+              </article>
+            ))}
+          </div>
+        </aside>
+      </section>
+
+      <section className="card company-postings-card">
+        <SectionHeader title="Active internship postings" eyebrow="RECRUITMENT PIPELINE" action={<Link to="/company/postings">Manage all postings <ArrowRight size={15} /></Link>} />
+        <div className="responsive-table">
+          <table className="company-postings-table">
+            <thead><tr><th>Position</th><th>Applications received</th><th>Application deadline</th><th>Posting status</th><th></th></tr></thead>
+            <tbody>
+              {postingRows.map((posting) => (
+                <tr key={posting.position}>
+                  <td><span className="posting-position"><i><BriefcaseBusiness size={15} /></i><strong>{posting.position}</strong></span></td>
+                  <td><span className="application-count"><strong>{posting.applications}</strong> applications</span></td>
+                  <td>{posting.deadline}</td>
+                  <td><Badge tone={posting.tone}>{posting.status}</Badge></td>
+                  <td><button className="more-button" aria-label={`More options for ${posting.position}`}><MoreHorizontal size={19} /></button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="company-table-footer"><span>Showing 4 of 5 active postings</span><Link to="/company/postings">View all postings <ArrowRight size={14} /></Link></div>
+      </section>
     </div>
   );
 }
@@ -230,7 +311,55 @@ export function Reports() {
   return <div className="page-stack"><section className="page-intro"><div><h2>Programme reports</h2><p>Review placement, participation and compliance data for the current cycle.</p></div><button className="button primary"><Download size={17}/> Generate report</button></section><div className="filter-bar"><select aria-label="Academic year"><option>2026/2027 academic year</option></select><select aria-label="Programme"><option>All programmes</option><option>BSc Computer Science</option><option>BSc Information Technology</option></select><select aria-label="Cycle"><option>June–August cycle</option></select></div><section className="metrics-grid four"><MetricCard icon={Users} label="Participation" value="396" note="92.5% registered"/><MetricCard icon={BriefcaseBusiness} label="Placement rate" value="78.8%" note="+6.2% vs 2025" tone="green"/><MetricCard icon={BookOpenText} label="Logbook compliance" value="86%" note="340 students" tone="blue"/><MetricCard icon={CircleAlert} label="Needs support" value="19" note="4.8% of students" tone="amber"/></section><section className="card report-list"><SectionHeader title="Available reports" eyebrow="EXPORTS"/>{[["Placement status report","Student placements grouped by programme, company and status."],["Supervisor allocation report","Supervisor assignments, workloads and unallocated students."],["Logbook compliance report","Submission frequency, missing entries and review status."],["Company participation report","Partner organisations, opportunities and hosted students."]].map(([a,b])=><div key={a}><span className="report-icon"><FileText size={20}/></span><p><strong>{a}</strong><small>{b}</small></p><button className="button tertiary"><Download size={16}/> Export CSV</button></div>)}</section></div>;
 }
 
+export function CreatePosting() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <div className="page-stack narrow">
+      <section className="page-intro"><div><h2>Create internship posting</h2><p>Publish a clear opportunity for eligible students in the attachment programme.</p></div></section>
+      {saved && <div className="auth-alert info" role="status"><CheckCircle2 size={18}/><div><strong>Draft saved</strong><p>Your internship posting has been saved and is ready for review.</p></div></div>}
+      <section className="card posting-form-card">
+        <SectionHeader title="Opportunity details" eyebrow="NEW POSTING" />
+        <form onSubmit={(event) => { event.preventDefault(); setSaved(true); }}>
+          <label>Position title<input required placeholder="e.g. Software Engineering Intern" /></label>
+          <div className="form-row"><label>Work arrangement<select><option>On-site</option><option>Hybrid</option><option>Remote</option></select></label><label>Application deadline<input required type="date" /></label></div>
+          <div className="form-row"><label>Number of openings<input required type="number" min="1" defaultValue="1" /></label><label>Duration<select><option>3 months</option><option>4 months</option><option>6 months</option></select></label></div>
+          <label>Role description<textarea required rows={6} placeholder="Describe the role, responsibilities and learning opportunities..." /></label>
+          <label>Required skills<input required placeholder="e.g. React, TypeScript, communication" /></label>
+          <div className="posting-form-actions"><Link className="button secondary" to="/company/dashboard">Cancel</Link><button className="button secondary" type="button" onClick={() => setSaved(true)}>Save draft</button><button className="button primary">Review posting</button></div>
+        </form>
+      </section>
+    </div>
+  );
+}
+
+export function NotificationsPage() {
+  const items = [
+    ["Applications", "12 new students applied to your active internship postings.", "18 minutes ago", "blue"],
+    ["Deadline reminder", "The Quality Assurance Intern posting closes in 2 days.", "Today, 8:30 AM", "amber"],
+    ["Interview confirmed", "Mawuli Tetteh accepted your interview invitation for 14 June.", "Yesterday", "green"],
+    ["Department message", "The Department Coordinator shared the 2026 attachment guidelines.", "08 Jun 2026", "blue"],
+  ];
+  return (
+    <div className="page-stack">
+      <section className="page-intro"><div><h2>Notifications</h2><p>Updates about candidates, postings and programme coordination.</p></div><button className="button secondary"><CheckCircle2 size={16}/> Mark all as read</button></section>
+      <section className="card notification-page-list">
+        {items.map(([title, copy, time, tone], index) => (
+          <article key={title} className={index < 2 ? "unread" : ""}>
+            <span className={`notification-page-icon ${tone}`}>{title === "Applications" ? <Users size={18}/> : title === "Interview confirmed" ? <UserCheck size={18}/> : title === "Department message" ? <MessageSquare size={18}/> : <Clock3 size={18}/>}</span>
+            <div><strong>{title}</strong><p>{copy}</p><time>{time}</time></div>
+            {index < 2 && <i aria-label="Unread" />}
+          </article>
+        ))}
+      </section>
+    </div>
+  );
+}
+
 export function Settings() {
+  const { role } = useOutletContext<OutletContext>();
+  if (role === "company") {
+    return <div className="page-stack narrow"><section className="page-intro"><div><h2>Company profile</h2><p>Manage the organisation details students see on internship postings.</p></div></section><section className="card settings-card"><SectionHeader title="Organisation details" eyebrow="COMPANY PROFILE"/><div className="profile-editor"><span className="company-logo xl">mP</span><div><button className="button secondary">Change logo</button><small>PNG or JPG. Recommended size: 400 × 400 px.</small></div></div><form><label>Company name<input defaultValue="mPharma Ghana"/></label><div className="form-row"><label>Industry<input defaultValue="Health technology"/></label><label>Company size<select defaultValue="201–500 employees"><option>51–200 employees</option><option>201–500 employees</option><option>501+ employees</option></select></label></div><label>Company email<input type="email" defaultValue="careers@mpharma.com"/></label><label>Office location<input defaultValue="East Legon, Accra"/></label><label>About the company<textarea rows={5} defaultValue="mPharma is a health technology company improving access to affordable healthcare across Africa."/></label><button className="button primary">Save company profile</button></form></section></div>;
+  }
   return <div className="page-stack narrow"><section className="page-intro"><div><h2>Account settings</h2><p>Manage your profile, communication preferences and account security.</p></div></section><section className="card settings-card"><SectionHeader title="Profile details" eyebrow="PERSONAL INFORMATION"/><div className="profile-editor"><span className="avatar large-avatar">AM</span><div><button className="button secondary">Change photo</button><small>JPG or PNG. Maximum 2 MB.</small></div></div><form><div className="form-row"><label>First name<input defaultValue="Ama"/></label><label>Last name<input defaultValue="Mensah"/></label></div><label>Email address<input type="email" defaultValue="ama.mensah@st.ug.edu.gh"/></label><label>Programme<input defaultValue="BSc Computer Science" disabled/></label><button className="button primary">Save changes</button></form></section></div>;
 }
 

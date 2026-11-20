@@ -357,6 +357,59 @@ form input:disabled { background: #f3f5f7; color: #7d8898; }
 .profile-editor > div small { display: block; color: #909aa8; font-size: 8px; margin-top: 6px; }
 .settings-card form .button { justify-self: start; margin-top: 4px; }
 
+/* Company workspace */
+.company-dashboard { gap: 20px; }
+.company-welcome { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.company-welcome h2 { margin: 5px 0 6px; color: #14253d; font-size: 24px; letter-spacing: -.035em; }
+.company-welcome p { margin: 0; color: #6f7c8f; font-size: 11px; }
+.company-create-button { min-height: 42px; padding-inline: 17px; }
+.company-metrics .metric-card { min-height: 118px; }
+.company-metrics .metric-meta span { min-height: 23px; line-height: 1.35; }
+.company-activity-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(290px, .8fr); gap: 17px; }
+.company-activity-card, .company-notifications-card, .company-postings-card { padding: 20px 22px; }
+.company-activity-list article { min-height: 58px; display: grid; grid-template-columns: 35px 1fr 28px; align-items: center; gap: 10px; border-top: 1px solid #edf0f3; }
+.company-activity-list article:first-child { border-top: 0; }
+.company-applicant-avatar { width: 33px; height: 33px; border-radius: 50%; display: grid; place-items: center; background: #eaf2ff; color: #175fc5; font-size: 8px; font-weight: 700; }
+.company-applicant-avatar.green { background: #e8f7f2; color: #08795b; }
+.company-applicant-avatar.violet { background: #f1ebff; color: #7047b8; }
+.company-applicant-avatar.amber { background: #fff4e5; color: #a75c00; }
+.company-activity-list p { margin: 0; color: #667388; font-size: 9px; line-height: 1.45; }
+.company-activity-list p strong { color: #29374d; font-size: 10px; }
+.company-activity-list time { display: block; margin-top: 3px; color: #9aa3b0; font-size: 8px; }
+.company-activity-list button { width: 28px; height: 28px; border: 0; border-radius: 6px; display: grid; place-items: center; color: #8490a1; background: transparent; }
+.company-activity-list button:hover { color: #175fc5; background: #f0f5fb; }
+.company-notification-list article { min-height: 67px; padding: 10px 0; display: grid; grid-template-columns: 33px 1fr auto; align-items: start; gap: 10px; border-top: 1px solid #edf0f3; }
+.company-notification-list article:first-child { border-top: 0; }
+.company-notification-list article > span { width: 31px; height: 31px; border-radius: 8px; display: grid; place-items: center; color: #175fc5; background: #edf4ff; }
+.company-notification-list strong { display: block; color: #2d3b51; font-size: 9px; }
+.company-notification-list p { margin: 3px 0 0; color: #8490a1; font-size: 8px; line-height: 1.4; }
+.company-notification-list time { color: #a0a8b4; font-size: 7px; white-space: nowrap; }
+.company-postings-card { padding-bottom: 0; overflow: hidden; }
+.company-postings-card .section-header { margin-bottom: 14px; }
+.company-postings-table { min-width: 720px; margin-inline: -22px; width: calc(100% + 44px); }
+.company-postings-table th:first-child, .company-postings-table td:first-child { padding-left: 22px; }
+.company-postings-table th:last-child, .company-postings-table td:last-child { padding-right: 22px; }
+.company-postings-table td { height: 59px; }
+.posting-position { display: flex !important; align-items: center; gap: 10px; }
+.posting-position i { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; color: #175fc5; background: #edf4ff; }
+.posting-position strong { color: #27354b; font-size: 9px; }
+.application-count { display: flex !important; align-items: baseline; gap: 4px; color: #8792a2 !important; font-size: 8px !important; }
+.application-count strong { color: #2d3b51; font-size: 11px; }
+.company-table-footer { min-height: 46px; display: flex; align-items: center; justify-content: space-between; color: #8b95a4; font-size: 8px; }
+.company-table-footer a { display: flex; align-items: center; gap: 5px; color: #175fc5; font-size: 9px; font-weight: 600; }
+.posting-form-card { padding: 24px; }
+.posting-form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 5px; }
+.notification-page-list { padding: 0; overflow: hidden; }
+.notification-page-list article { min-height: 82px; padding: 16px 20px; display: grid; grid-template-columns: 39px 1fr 8px; align-items: center; gap: 13px; border-bottom: 1px solid #edf0f3; }
+.notification-page-list article.unread { background: #fbfdff; }
+.notification-page-icon { width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; color: #175fc5; background: #edf4ff; }
+.notification-page-icon.green { color: #08795b; background: #e8f7f2; }
+.notification-page-icon.amber { color: #a75c00; background: #fff4e5; }
+.notification-page-list strong { display: block; color: #28364c; font-size: 10px; }
+.notification-page-list p { margin: 4px 0; color: #748094; font-size: 9px; }
+.notification-page-list time { color: #9aa3b0; font-size: 8px; }
+.notification-page-list article > i { width: 7px; height: 7px; border-radius: 50%; background: #2563eb; }
+
 @media (max-width: 1050px) {
   .auth-page { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); }
   .auth-story { padding-inline: 34px; }
@@ -364,6 +417,7 @@ form input:disabled { background: #f3f5f7; color: #7d8898; }
   .auth-panel-inner { width: min(390px, 100%); }
   .career-illustration { transform: scale(.88); transform-origin: center top; }
   .metrics-grid.four { grid-template-columns: repeat(2, 1fr); }
+  .company-activity-grid { grid-template-columns: 1fr; }
   .opportunity-row { grid-template-columns: 1fr; }
   .top-search { display: none; }
 }
@@ -397,6 +451,8 @@ form input:disabled { background: #f3f5f7; color: #7d8898; }
   .topbar-title h1 { font-size: 15px; }
   .page-content { padding: 20px 14px 35px; }
   .welcome-row, .page-intro { align-items: flex-start; flex-direction: column; }
+  .company-welcome { align-items: flex-start; flex-direction: column; }
+  .company-create-button { width: 100%; }
   .welcome-row h2, .page-intro h2 { font-size: 21px; }
   .metrics-grid.four, .metrics-grid.three { grid-template-columns: 1fr; }
   .metric-card { min-height: 95px; }
@@ -413,6 +469,8 @@ form input:disabled { background: #f3f5f7; color: #7d8898; }
   .entry-list article { grid-template-columns: 30px 1fr; }
   .entry-list article > div:last-child { grid-column: 2; }
   .form-row { grid-template-columns: 1fr; }
+  .posting-form-actions { flex-direction: column-reverse; }
+  .posting-form-actions .button { width: 100%; }
   .report-list > div:not(.section-header) { align-items: flex-start; flex-wrap: wrap; }
   .report-list .button { margin-left: 47px; }
   .programme-bars > div { grid-template-columns: 1fr 35px; }
