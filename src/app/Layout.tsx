@@ -23,26 +23,26 @@ import { roleLabels } from "./data";
 
 const roleNav = {
   student: [
-    ["Overview", "/", LayoutDashboard],
+    ["Overview", "/dashboard", LayoutDashboard],
     ["Find opportunities", "/opportunities", Search],
     ["My applications", "/applications", FileText],
     ["My placement", "/placement", BriefcaseBusiness],
     ["Digital logbook", "/logbook", BookOpenText],
   ],
   company: [
-    ["Overview", "/", LayoutDashboard],
+    ["Overview", "/dashboard", LayoutDashboard],
     ["Opportunities", "/opportunities", BriefcaseBusiness],
     ["Applications", "/applications", FileText],
     ["Interns", "/placement", Users],
   ],
   supervisor: [
-    ["Overview", "/", LayoutDashboard],
+    ["Overview", "/dashboard", LayoutDashboard],
     ["Assigned students", "/placement", Users],
     ["Logbook reviews", "/logbook", BookOpenText],
     ["Evaluations", "/applications", ClipboardCheck],
   ],
   administrator: [
-    ["Overview", "/", LayoutDashboard],
+    ["Overview", "/dashboard", LayoutDashboard],
     ["Students & placements", "/placement", Users],
     ["Companies", "/opportunities", Building2],
     ["Programme reports", "/reports", FileText],
@@ -50,7 +50,7 @@ const roleNav = {
 } as const;
 
 const pageTitles: Record<string, string> = {
-  "/": "Overview",
+  "/dashboard": "Overview",
   "/opportunities": "Internship opportunities",
   "/applications": "Applications",
   "/placement": "Placements",
@@ -90,14 +90,14 @@ export default function Layout() {
         <div className="role-label">WORKSPACE</div>
         <nav className="main-nav" aria-label="Primary navigation">
           {roleNav[role].map(([label, path, Icon]) => (
-            <NavLink key={label} to={path} end={path === "/"} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
+            <NavLink key={label} to={path} end={path === "/dashboard"} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
               <Icon size={19} strokeWidth={1.9} /><span>{label}</span>
             </NavLink>
           ))}
         </nav>
         <div className="sidebar-bottom">
           <NavLink to="/settings" className="nav-item"><Settings size={19} /><span>Settings</span></NavLink>
-          <button className="nav-item logout"><LogOut size={19} /><span>Sign out</span></button>
+          <NavLink to="/" className="nav-item logout"><LogOut size={19} /><span>Sign out</span></NavLink>
           <div className="help-card">
             <CalendarDays size={20} />
             <div><strong>Attachment period</strong><span>03 Jun – 30 Aug 2026</span></div>

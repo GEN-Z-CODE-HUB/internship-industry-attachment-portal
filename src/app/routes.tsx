@@ -1,13 +1,14 @@
 import { createBrowserRouter } from "react-router";
 import Layout from "./Layout";
+import SignIn from "./SignIn";
 import { Applications, Dashboard, Logbook, NotFound, Opportunities, Placement, Reports, Settings } from "./screens";
 
 export const router = createBrowserRouter([
+  { path: "/", Component: SignIn },
   {
-    path: "/",
     Component: Layout,
     children: [
-      { index: true, Component: Dashboard },
+      { path: "dashboard", Component: Dashboard },
       { path: "opportunities", Component: Opportunities },
       { path: "applications", Component: Applications },
       { path: "placement", Component: Placement },

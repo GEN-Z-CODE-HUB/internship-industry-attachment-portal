@@ -235,5 +235,5 @@ export function Settings() {
 }
 
 export function NotFound() {
-  return <div className="empty-state full"><CircleAlert size={32}/><h2>Page not found</h2><p>The page you are looking for does not exist in this workspace.</p><Link className="button primary" to="/">Return to overview</Link></div>;
+  return <div className="empty-state full"><CircleAlert size={32}/><h2>Page not found</h2><p>The page you are looking for does not exist in this workspace.</p><Link className="button primary" to="/dashboard">Return to overview</Link></div>;
 }
