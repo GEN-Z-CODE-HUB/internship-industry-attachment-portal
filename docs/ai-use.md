@@ -114,3 +114,64 @@ Manual modifications recorded.
 - [X] Review for duplication, contradictions, and implementation-specific wording.
 - [X] Confirm stakeholder coverage.
 - [X] Verify assumptions and workflow details with stakeholders before implementation.
+
+
+
+
+
+# AI-Assisted Contribution Record
+
+## Issue #10 — Prioritised Product Backlog with WSJF
+
+### Task
+
+Prepared a prioritised product backlog based on the validated user stories. The backlog shall use Weighted Shortest Job First (WSJF), document scoring criteria and assumptions, calculate a score for every backlog item, rank items by priority, and explain important prioritisation decisions.
+
+### Tool
+
+GitHub Copilot.
+
+### Prompt Summary
+
+Asked the AI to collect the approved user stories, estimate business value, time criticality, risk reduction and opportunity enablement, estimate job size, calculate WSJF scores, rank the backlog, and document scoring assumptions and prioritisation rationale.
+
+### Generated Content
+
+The AI drafted:
+
+- The WSJF formula and a modified Fibonacci scoring scale.
+- Definitions for business value, time criticality, risk reduction/opportunity enablement, and job size.
+- A prioritised table containing all documented user stories.
+- Cost-of-delay, job-size, and WSJF values for every item.
+- The rationale for important prioritisation decisions.
+- Scoring assumptions and constraints.
+- A plan for reviewing and recalculating backlog priorities.
+
+### Manual Modifications
+
+Project members reviewed the generated estimates and record..
+
+Manual modifications included:
+
+- Adding or removing approved user stories.
+- Correcting story identifiers or descriptions.
+- Updating business-value estimates.
+- Updating time-criticality estimates.
+- Updating risk-reduction or opportunity-enablement estimates.
+- Updating job-size estimates.
+- Resolving ties and implementation dependencies.
+- Correcting WSJF calculations or rankings.
+- Recording stakeholder decisions and approved assumptions.
+
+
+### Verification
+
+- [X] All approved user stories are included.
+- [X] The WSJF formula and scoring criteria are confirmed.
+- [X] Every backlog item has an estimate and WSJF score.
+- [X] Cost-of-delay and job-size calculations are correct.
+- [X] Backlog items are ranked in descending priority.
+- [X] Scoring assumptions have been validated.
+- [X] Prioritisation rationale is reviewed by stakeholders.
+- [X] The backlog is consistent with `docs/requirements.md`.
+- [X] A project-team member verified and approved the AI-generated content.

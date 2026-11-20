@@ -935,3 +935,119 @@ The following requirements define the operational and technical quality targets 
 - **Measurable Target:** **100%** of protected endpoints must reject unauthorized access (HTTP 403). Passwords hashed using bcrypt (cost factor ≥ 10).
 - **Assumptions:** JWT or session cookies handle authentication; middleware enforces role checks.
 - **Verification Method:** Automated integration tests attempting unauthorized access; SAST via GitHub Actions.
+
+
+
+# 5.Prioritised Product Backlog — WSJF
+
+**Related issue:** #10 — Prioritised Product Backlog with WSJF
+**Status:** Draft for stakeholder validation
+**Source:** User-story catalogue US-01–US-21
+
+## 5.1. Purpose
+
+This backlog ranks the documented user stories using Weighted Shortest Job First (WSJF). Scores are relative estimates for planning, not commitments or precise measures of value.
+
+The estimates below are provisional because stakeholder approval, departmental policies, and implementation details have not yet been confirmed.
+
+## 5.2. WSJF Scoring Criteria
+
+**WSJF = Cost of Delay ÷ Job Size**
+
+For this backlog:
+
+**Cost of Delay = Business Value + Time Criticality + Risk Reduction / Opportunity Enablement**
+
+Each factor uses a relative modified Fibonacci scale:
+
+| Score | Relative meaning |
+| ----: | ---------------- |
+|     1 | Very low         |
+|     2 | Low              |
+|     3 | Moderate-low     |
+|     5 | Moderate         |
+|     8 | High             |
+|    13 | Very high        |
+
+### Scoring dimensions
+
+- **Business Value (BV):** Contribution to stakeholder needs and the portal’s primary outcomes.
+- **Time Criticality (TC):** How much value is lost or delayed if the story is not delivered soon, for example because it blocks an academic attachment period or time-sensitive workflow.
+- **Risk Reduction / Opportunity Enablement (RR/OE):** Reduction of operational, privacy, or coordination risks, or enablement of other valuable work.
+- **Job Size (JS):** Relative effort, complexity, and uncertainty. A higher number means a larger job.
+
+Scores use the same scale for Cost of Delay components and Job Size. A higher WSJF score indicates higher relative priority.
+
+## 5.3. Prioritised Backlog
+
+Items with equal WSJF scores share the same priority rank. Ties should be resolved through stakeholder discussion, dependencies, and delivery sequencing.
+
+| Rank | Story ID | Backlog item                          | BV | TC | RR/OE | Cost of Delay | JS |           WSJF |
+| ---: | -------- | ------------------------------------- | -: | -: | ----: | ------------: | -: | -------------: |
+|    1 | US-09    | Assign an academic supervisor         |  8 |  8 |     8 |            24 |  3 | **8.00** |
+|    2 | US-01    | Register a student account            |  8 |  5 |     8 |            21 |  3 | **7.00** |
+|    2 | US-05    | Track application status              |  8 |  8 |     5 |            21 |  3 | **7.00** |
+|    2 | US-18    | Access an authorised document         |  8 |  5 |     8 |            21 |  3 | **7.00** |
+|    3 | US-02    | Manage a student profile              |  8 |  5 |     5 |            18 |  3 | **6.00** |
+|    3 | US-06    | Manage a company profile              |  8 |  5 |     5 |            18 |  3 | **6.00** |
+|    3 | US-13    | Track assigned-student progress       |  8 |  5 |     5 |            18 |  3 | **6.00** |
+|    4 | US-04    | Submit an internship application      | 13 |  8 |     8 |            29 |  5 | **5.80** |
+|    4 | US-07    | Manage internship opportunities       | 13 |  8 |     8 |            29 |  5 | **5.80** |
+|    5 | US-03    | Discover internship opportunities     | 13 |  8 |     5 |            26 |  5 | **5.20** |
+|    5 | US-08    | Review internship applications        | 13 |  8 |     5 |            26 |  5 | **5.20** |
+|    6 | US-11    | Review logbook entries                |  8 |  8 |     8 |            24 |  5 | **4.80** |
+|    6 | US-14    | Monitor department placement progress |  8 |  8 |     8 |            24 |  5 | **4.80** |
+|    7 | US-16    | Review an attachment report           |  5 |  3 |     5 |            13 |  3 | **4.33** |
+|    8 | US-12    | Complete a supervisor evaluation      |  8 |  5 |     8 |            21 |  5 | **4.20** |
+|    8 | US-17    | Upload a placement document           |  8 |  5 |     8 |            21 |  5 | **4.20** |
+|    9 | US-10    | Manage digital logbook entries        | 13 |  8 |     8 |            29 |  8 | **3.63** |
+|   10 | US-15    | Submit an attachment report           |  8 |  5 |     5 |            18 |  5 | **3.60** |
+|   10 | US-20    | View the department dashboard         |  8 |  5 |     5 |            18 |  5 | **3.60** |
+|   11 | US-19    | Receive workflow notifications        |  5 |  5 |     5 |            15 |  5 | **3.00** |
+|   12 | US-21    | Generate department reports           |  5 |  3 |     5 |            13 |  5 | **2.60** |
+
+## 5.4. Prioritisation Rationale
+
+- **US-09, supervisor assignment**, ranks highest because supervision is central to monitoring placements and enables supervisor workflows. Its priority depends on the department confirming assignment rules and the availability of placement records.
+- **US-01, US-05, and US-18** score equally. Account registration enables student access, status tracking provides visibility into applications, and controlled document access supports secure review. Delivery order should account for dependencies: a user must have an account and appropriate permissions before accessing records.
+- **US-02 and US-06** provide the profile information needed for students and companies to participate effectively. **US-13** is a relatively small step toward supervisor visibility of assigned students.
+- **US-04 and US-07** are high-value, time-sensitive workflows that connect student applications to company opportunities. Opportunity management must be available before students can apply.
+- **US-03 and US-08** support the discovery and review stages of the application process. Their relative order may change based on the team’s delivery dependencies.
+- **US-11 and US-14** support supervision and departmental oversight. They rank above some reporting work because timely progress visibility can help identify issues during an attachment period.
+- **US-12 and US-17** have notable risk-reduction value, particularly for keeping evaluation and placement evidence associated with the correct records.
+- **US-10** has high business value but also the largest estimated job size because creating, updating, and submitting logbook entries may involve several workflows and policy decisions.
+- **US-15 and US-20** have equal scores. Report submission supports completion of the student workflow; dashboards support administrator monitoring. Stakeholders should determine sequencing based on programme needs.
+- **US-19** is valuable across roles but is estimated to be less urgent than the workflows that produce the events being communicated.
+- **US-21** ranks lowest in this provisional estimate because reporting can depend on the availability and quality of the underlying placement, supervision, and evaluation data. This does not mean reporting is unnecessary; it means its value should be reassessed once reporting deadlines and requirements are confirmed.
+
+## 5.5. Scoring Assumptions and Constraints
+
+- Scores are initial relative estimates and are not based on measured delivery data.
+- The backlog includes all 21 stories in the current draft catalogue, US-01 through US-21. Confirm that these are the approved stories before treating the ranking as final.
+- Stakeholder representatives should validate business value, time criticality, risk reduction, and opportunity enablement.
+- Job-size estimates represent relative effort and uncertainty, not calendar days or person-hours.
+- The current estimate assumes that core account, company, opportunity, application, placement, and supervision workflows are within the initial project scope.
+- Stories may need to be split, combined, or rewritten as workflows and departmental policies are confirmed.
+- Technical dependencies and delivery sequencing may affect the implementation order even when the WSJF scores differ.
+- No ranking should be interpreted as approval to implement a story before its requirements and acceptance criteria are validated.
+
+## 5.6. Review and Reprioritisation Plan
+
+1. Confirm the approved user-story list and identifiers.
+2. Review the scoring scale with representatives from students, companies, academic supervisors, and department administrators.
+3. Validate each story’s business value, time criticality, risk reduction/opportunity enablement, and job size.
+4. Record stakeholder decisions and rationale for changed estimates.
+5. Identify implementation dependencies and revise sequencing where needed.
+6. Recalculate and review WSJF scores when scope, stakeholder needs, or estimates change.
+7. Keep this backlog consistent with the approved user stories in the requirements documentation.
+
+## 5.7. Acceptance Criteria Validation
+
+| Acceptance criterion                                                   | Evidence                                                                       |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| All approved user stories are included                                 | The draft includes US-01 through US-21; confirm against the approved catalogue |
+| WSJF scoring criteria are documented                                   | Section 2 defines the formula and scoring dimensions                           |
+| Each backlog item has a score                                          | Section 3 includes a WSJF score for every listed story                         |
+| Backlog items are ranked by priority                                   | Section 3 ranks items and identifies ties                                      |
+| Scoring assumptions are documented                                     | Section 5                                                                      |
+| Prioritised backlog is ready for inclusion in `docs/requirements.md` | Sections 1–7 provide the method, estimates, rationale, and validation plan    |
