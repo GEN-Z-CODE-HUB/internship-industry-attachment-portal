@@ -383,8 +383,6 @@ Stakeholders should validate requirements through these steps:
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | #5    | Stakeholder objectives, responsibilities, problems, interactions, requirements, assumptions, constraints, unresolved questions, and validation plan |
 
-
-
 # 3. User-Story Catalogue
 
 **Issue:** #6 — Develop User Stories and Gherkin Acceptance Criteria
@@ -883,7 +881,6 @@ Before implementation, stakeholders should confirm:
 
 ```
 
-
 ## 4. Operational and Technical Non-Functional Requirements (NFRs)
 
 The following requirements define the operational and technical quality targets for the platform. They are aligned with ISO/IEC 25010:2023 quality characteristics and are tailored to the proposed React/Node.js/Express/PostgreSQL technology stack.
@@ -935,8 +932,6 @@ The following requirements define the operational and technical quality targets 
 - **Measurable Target:** **100%** of protected endpoints must reject unauthorized access (HTTP 403). Passwords hashed using bcrypt (cost factor ≥ 10).
 - **Assumptions:** JWT or session cookies handle authentication; middleware enforces role checks.
 - **Verification Method:** Automated integration tests attempting unauthorized access; SAST via GitHub Actions.
-
-
 
 # 5.Prioritised Product Backlog — WSJF
 

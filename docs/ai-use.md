@@ -175,3 +175,51 @@ Manual modifications included:
 - [X] Prioritisation rationale is reviewed by stakeholders.
 - [X] The backlog is consistent with `docs/requirements.md`.
 - [X] A project-team member verified and approved the AI-generated content.
+
+
+
+
+## AI-Assisted Contribution Record — Issue #11
+
+### Task
+
+Support the preparation of an M1 requirements review and validation checklist for Issue #11.
+
+### AI Tool
+
+GitHub Copilot.
+
+### Prompt Summary
+
+Asked the AI to prepare a paste-ready requirements-quality-assurance checklist that verifies user-story count, Gherkin acceptance criteria, measurable NFRs, ISO 25010 quality characteristics, ambiguity and contradiction checks, stakeholder/story/NFR/backlog consistency, testability, review-comment resolution, and a final validation decision.
+
+### Generated Content
+
+The AI generated:
+
+- A requirements-validation scope checklist.
+- User-story completeness and quality checks.
+- Gherkin acceptance-criteria checks.
+- An NFR review table for at least six requirements.
+- ISO 25010 characteristic checks.
+- A traceability and consistency checklist.
+- An ambiguity, duplication, and contradiction log.
+- A review-comment resolution table.
+- A testability review table.
+- A final validation decision section.
+
+### Manual Modifications
+
+Project reviewers replaced placeholders, add actual findings, assign owners, record decisions, and mark verification results after reviewing the repository deliverables.
+
+### Verification
+
+- [ ] At least 12 approved user stories were checked.
+- [ ] Every checked story has complete Gherkin acceptance criteria.
+- [ ] At least six NFRs were checked for measurability.
+- [ ] ISO 25010 quality characteristics were identified.
+- [ ] Ambiguities, duplications, and contradictions were documented.
+- [ ] Stakeholder, story, NFR, and backlog consistency was reviewed.
+- [ ] Requirements and acceptance criteria were assessed for testability.
+- [ ] Review comments were addressed or recorded.
+- [ ] The final validation checklist was completed and approved.
