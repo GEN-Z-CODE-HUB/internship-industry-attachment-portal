@@ -102,7 +102,7 @@ export default function Layout() {
       <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
         <div className="brand">
           <div className="brand-mark"><GraduationCap size={22} /></div>
-          <div><strong>Attaché</strong><span>Internship portal</span></div>
+          <div><strong>UGIA</strong><span>Internship portal</span></div>
           <button className="mobile-close" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X size={20} /></button>
         </div>
         <div className="role-label">{role === "company" ? "COMPANY ACCOUNT" : "WORKSPACE"}</div>

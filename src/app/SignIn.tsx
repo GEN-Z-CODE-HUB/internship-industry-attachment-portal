@@ -23,10 +23,10 @@ type FieldErrors = {
 };
 
 const demoAccounts = [
-  { role: "Student", email: "student@attache.demo", password: "Student2026!", path: "/dashboard" },
-  { role: "Company", email: "company@attache.demo", password: "Company2026!", path: "/company/dashboard" },
-  { role: "Supervisor", email: "supervisor@attache.demo", password: "Supervisor2026!", path: "/supervisor/dashboard" },
-  { role: "Department Admin", email: "admin@attache.demo", password: "Admin2026!", path: "/admin/dashboard" },
+  { role: "Student", email: "student@ugia.demo", password: "Student2026!", path: "/dashboard" },
+  { role: "Company", email: "company@ugia.demo", password: "Company2026!", path: "/company/dashboard" },
+  { role: "Supervisor", email: "supervisor@ugia.demo", password: "Supervisor2026!", path: "/supervisor/dashboard" },
+  { role: "Department Admin", email: "admin@ugia.demo", password: "Admin2026!", path: "/admin/dashboard" },
 ] as const;
 
 export default function SignIn() {
@@ -74,7 +74,7 @@ export default function SignIn() {
         <div className="auth-story-glow two" />
         <header className="auth-brand">
           <span className="auth-brand-mark"><GraduationCap size={25} /></span>
-          <span><strong>Attaché</strong><small>Internship Management Portal</small></span>
+          <span><strong>UGIA</strong><small>Internship Management Portal</small></span>
         </header>
 
         <div className="auth-story-copy">
@@ -119,7 +119,7 @@ export default function SignIn() {
         <div className="auth-panel-inner">
           <div className="auth-mobile-brand">
             <span className="auth-brand-mark"><GraduationCap size={22} /></span>
-            <span><strong>Attaché</strong><small>Internship Management Portal</small></span>
+            <span><strong>UGIA</strong><small>Internship Management Portal</small></span>
           </div>
 
           <div className="auth-card">
