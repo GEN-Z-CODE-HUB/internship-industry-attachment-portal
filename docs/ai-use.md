@@ -28,3 +28,13 @@
 #### 4. Modifications Made to Generated Output
 - Aligned the stakeholder list to explicitly include **Workplace / Company Supervisors** alongside Students, Company Representatives, Academic Supervisors, and Department Administrators so it matches our approved kickoff scope.
 - Replaced placeholder issue references in the PR description with the actual GitHub Issue number under `https://github.com/GEN-Z-CODE-HUB` and verified open departmental validation questions (authentication flow, company decision workflow, and supervisor assignment rules)[cite: 4].
+
+### M1-06: Prioritize Product Backlog Using WSJF (Issue #10)
+- **Task/File:** `docs/requirements.md` (Backlog section)
+- **AI Tool Used:** Claude (Anthropic)
+- **Prompt Summary:** Drafted 6 representative user stories and calculated WSJF scores based on standard agile prioritization principles.
+- **Verification:** 
+  - Reviewed the WSJF formula to ensure Cost of Delay (BV+TC+RR) is correctly divided by Job Size.
+  - Validated that the reasoning aligns with the project scope (Auth and Posting are highest priority).
+  - Checked that the Fibonacci sequence was used for Job Sizing.
+- **Modifications:** Manually formatted the Markdown table and adjusted the reasoning to align with the DCIT 415 capstone requirements.
