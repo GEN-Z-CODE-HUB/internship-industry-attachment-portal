@@ -390,6 +390,11 @@ The following requirements define the operational and technical quality targets 
 
 ### NFR-01: Performance Efficiency (Response Time)
 
+## 4. Operational and Technical Non-Functional Requirements (NFRs)
+
+The following requirements define the operational and technical quality targets for the platform. They are aligned with ISO/IEC 25010:2023 quality characteristics and are tailored to the proposed React/Node.js/Express/PostgreSQL technology stack.
+
+### NFR-01: Performance Efficiency (Response Time)
 - **ISO 25010 Characteristic:** Performance Efficiency (Time Behaviour)
 - **Requirement:** The system must process and respond to standard API requests within an acceptable timeframe under normal load.
 - **Measurable Target:** 95th percentile (p95) response time must be **≤ 500ms** for standard GET endpoints (e.g., viewing postings), and **≤ 1000ms** for complex aggregated dashboard queries.
@@ -434,4 +439,5 @@ The following requirements define the operational and technical quality targets 
 - **Requirement:** The system must strictly enforce role-based access to protect sensitive data (CVs, evaluations) in compliance with Act 843.
 - **Measurable Target:** **100%** of protected endpoints must reject unauthorized access (HTTP 403). Passwords hashed using bcrypt (cost factor ≥ 10).
 - **Assumptions:** JWT or session cookies handle authentication; middleware enforces role checks.
+- **Verification Method:** Automated integration tests attempting unauthorized access; SAST via GitHub Actions.
 - **Verification Method:** Automated integration tests attempting unauthorized access; SAST via GitHub Actions.
