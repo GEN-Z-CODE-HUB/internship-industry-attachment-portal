@@ -1,13 +1,13 @@
-# Stakeholder Analysis and Requirements Elicitation
+# 2. Stakeholder Analysis and Requirements Elicitation
 
 **Issue:** #5
 **Milestone:** M1 — Requirements Engineering
 
-## 1. Purpose
+## 2.1 Purpose
 
 This document identifies stakeholders for the Internship and Industrial Attachment Portal, their objectives and responsibilities, the problems they experience, their expected platform interactions, and the requirements arising from those needs.
 
-## 2. Main Problem
+## 2.2 Main Problem
 
 Internship and industrial attachment coordination involves students, companies, academic supervisors, and department administrators using disconnected processes.
 
@@ -15,9 +15,10 @@ Existing coordination can involve fragmented communication, manual document hand
 
 The platform should centralise the attachment lifecycle while providing role-specific access and traceable records.
 
-## 3. Primary Stakeholders
+## 2.3 Primary Stakeholders
 
-### 3.1 Students
+### 2.3.1 Students
+
 
 **Objectives**
 
@@ -72,7 +73,7 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - Students shall be able to maintain, submit, and review their logbooks.
 - Students shall receive updates for application, placement, and logbook events.
 
-### 3.2 Companies
+### 2.3.2 Companies
 
 **Objectives**
 
@@ -125,7 +126,7 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - Companies shall be able to confirm placements.
 - Companies shall only access information associated with their authorised opportunities.
 
-### 3.3 Academic Supervisors
+### 2.3.3 Academic Supervisors
 
 **Objectives**
 
@@ -177,7 +178,7 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - Supervisors shall be able to record supervision activity.
 - Supervisors shall be able to complete and submit evaluations.
 
-### 3.4 Department Administrators
+### 2.3.4 Department Administrators
 
 **Objectives**
 
@@ -233,7 +234,8 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - Administrators shall be able to assign supervisors.
 - Administrators shall be able to generate departmental reports.
 
-## 4. Stakeholder Interaction Summary
+## 2.4. Stakeholder Interaction Summary
+
 
 | Stakeholder              | Primary Entry Point  | Key Activities                                               | Main Outputs                                  |
 | ------------------------ | -------------------- | ------------------------------------------------------------ | --------------------------------------------- |
@@ -242,9 +244,10 @@ The platform should centralise the attachment lifecycle while providing role-spe
 | Academic Supervisor      | Supervisor dashboard | Monitor students, review logbooks, evaluate performance      | Feedback, supervision records and evaluations |
 | Department Administrator | Department dashboard | Configure programmes, assign supervisors, monitor activity   | Reports, assignments and programme summaries  |
 
-## 5. Shared Requirements
+## 2.5. Shared Requirements
 
-### 5.1 Functional Requirements
+### 2.5.1 Functional Requirements
+
 
 - The system shall support secure authentication and role-based access.
 - Students shall be able to search and apply for published opportunities.
@@ -258,7 +261,8 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - The system shall record important status changes.
 - The system shall notify stakeholders of relevant workflow events.
 
-### 5.2 Non-Functional Requirements
+### 2.5.2 Non-Functional Requirements
+
 
 - Role-based access shall prevent unauthorised access to records.
 - Personal, academic, application, and evaluation data shall be handled securely.
@@ -269,7 +273,8 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - The system shall be maintainable and supportable through modular components.
 - Activity logs shall support audit and troubleshooting.
 
-## 6. Assumptions
+## 2.6. Assumptions
+
 
 - Each user belongs to one of the primary stakeholder groups or is assigned another authorised role.
 - Each placement belongs to an academic department.
@@ -282,7 +287,8 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - Synthetic data shall be used in development and demonstration environments.
 - Requirements not confirmed by stakeholders are proposals rather than approved decisions.
 
-## 7. Constraints
+## 2.7. Constraints
+
 
 - The initial release shall remain within the confirmed project scope.
 - Real student records, CVs, credentials, and evaluation data shall not be committed to the repository.
@@ -292,7 +298,8 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - Departmental policies may require configuration rather than hard-coded implementation.
 - The final technology and deployment stack shall follow approved project decisions.
 
-## 8. Out of Scope for the Initial Release
+## 2.8. Out of Scope for the Initial Release
+
 
 The following items are not confirmed requirements:
 
@@ -305,7 +312,8 @@ The following items are not confirmed requirements:
 - Placement decisions without human approval.
 - Organisation-wide reporting outside authorised departmental scope.
 
-## 9. Unresolved Questions
+## 2.9. Unresolved Questions
+
 
 1. What exact eligibility rules apply to each programme or department?
 2. How are company accounts verified before opportunities can be published?
@@ -326,6 +334,7 @@ The following items are not confirmed requirements:
 17. What offline or low-connectivity behaviour is required?
 18. How will access be revoked for suspended or graduated users?
 
+## 2.10. Stakeholder Validation Plan
 ## 10. Stakeholder Validation Plan
 
 Stakeholders should validate requirements through these steps:
@@ -351,7 +360,7 @@ Stakeholders should validate requirements through these steps:
 - Resolved or owned unanswered questions.
 - Confirmation of scope boundaries.
 
-## 11. Requirement Priorities
+## 2.11. Requirement Priorities
 
 | Requirement                                 | Priority | Primary Stakeholders                |
 | ------------------------------------------- | -------- | ----------------------------------- |

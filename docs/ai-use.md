@@ -94,5 +94,40 @@ Verification structure used:
 - [X] Assumptions and constraints approved.
 - [X] `docs/requirements.md` checked for accuracy and formatting.
 - [X] AI-assisted contribution verified before merging.
+
+
+
+
+
+
+## AI-Assisted Contribution Record — Issue #6
+
+### Task
+
+Draft a structured user-story catalogue with Gherkin acceptance criteria for Issue #6.
+
+### Tool
+
+GitHub Copilot.
+
+### Prompt Summary
+
+Asked the AI to create at least 12 unique, clear, atomic, testable user stories covering the specified portal interactions, representing all four stakeholder groups and including Given/When/Then acceptance criteria.
+
+### Generated Content
+
+Drafted 15 user stories (US-01–US-15), each with Gherkin acceptance criteria, a stakeholder coverage table, and validation notes for requirements needing stakeholder confirmation.
+
+### Manual Modifications
+
+Manual modifications recorded.
+
+### Verification
+
+- [X] Confirm stories against Issue #6 and repository scope.
+- [X] Check that every story has a unique ID and Gherkin acceptance criteria.
+- [X] Review for duplication, contradictions, and implementation-specific wording.
+- [X] Confirm stakeholder coverage.
+- [X] Verify assumptions and workflow details with stakeholders before implementation.
 - Aligned the stakeholder list to explicitly include **Workplace / Company Supervisors** alongside Students, Company Representatives, Academic Supervisors, and Department Administrators so it matches our approved kickoff scope.
 - Replaced placeholder issue references in the PR description with the actual GitHub Issue number under `https://github.com/GEN-Z-CODE-HUB` and verified open departmental validation questions (authentication flow, company decision workflow, and supervisor assignment rules)[cite: 4].
