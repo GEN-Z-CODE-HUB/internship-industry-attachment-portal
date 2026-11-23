@@ -1,3 +1,404 @@
+# 2. Stakeholder Analysis and Requirements Elicitation
+
+**Issue:** #5
+**Milestone:** M1 — Requirements Engineering
+
+## 2.1 Purpose
+
+This document identifies stakeholders for the Internship and Industrial Attachment Portal, their objectives and responsibilities, the problems they experience, their expected platform interactions, and the requirements arising from those needs.
+
+## 2.2 Main Problem
+
+Internship and industrial attachment coordination involves students, companies, academic supervisors, and department administrators using disconnected processes.
+
+Existing coordination can involve fragmented communication, manual document handling, inconsistent application tracking, limited placement visibility, and difficulty maintaining and reporting logbook, supervision, and evaluation records.
+
+The platform should centralise the attachment lifecycle while providing role-specific access and traceable records.
+
+## 2.3 Primary Stakeholders
+
+### 2.3.1 Students
+
+
+**Objectives**
+
+- Discover suitable internship opportunities.
+- Submit applications and supporting documents.
+- Track application and placement status.
+- Maintain a digital attachment logbook.
+- Receive feedback and complete required evaluations.
+
+**Responsibilities**
+
+- Maintain accurate profile and academic information.
+- Search for and apply to suitable opportunities.
+- Submit required documents.
+- Maintain timely and accurate logbook entries.
+- Respond to placement and supervisor communications.
+
+**Current Problems**
+
+- Opportunities may be communicated through disconnected channels.
+- Eligibility and application requirements may be unclear.
+- It can be difficult to track application or placement status.
+- Logbooks and supporting evidence may be maintained manually or through separate tools.
+- Feedback may be delayed or difficult to retain.
+- Students may receive inconsistent placement updates.
+
+**Expected Interactions**
+
+- Register and authenticate.
+- View and search internship opportunities.
+- Submit, update, or withdraw applications.
+- Upload supporting documents.
+- Track application status.
+- Create and submit logbook entries.
+- View supervisor feedback and evaluation records.
+- Receive relevant notifications.
+
+**Needs and Expectations**
+
+- A central, searchable catalogue of opportunities.
+- Clear eligibility, requirements, and deadlines.
+- Secure document submission.
+- Visible application and placement history.
+- A simple logbook workflow.
+- Timely status updates and feedback.
+- Appropriate protection of personal information.
+
+**Key Requirements**
+
+- Students shall be able to search and view eligible internship opportunities.
+- Students shall be able to submit and track applications.
+- Students shall be able to maintain, submit, and review their logbooks.
+- Students shall receive updates for application, placement, and logbook events.
+
+### 2.3.2 Companies
+
+**Objectives**
+
+- Publish internship opportunities.
+- Review student applications.
+- Select suitable applicants.
+- Record placement outcomes.
+- Communicate with students and the university.
+
+**Responsibilities**
+
+- Maintain accurate organisational profiles.
+- Publish complete and current vacancy information.
+- Review applications within agreed timelines.
+- Record applicant decisions and confirmed placements.
+- Protect applicant information and follow departmental requirements.
+
+**Current Problems**
+
+- Opportunity publication may be manual or inconsistent.
+- Applications may arrive through separate communication channels.
+- Applicant information may be incomplete or difficult to organise.
+- Placement status may not be centrally visible.
+- It can be difficult to maintain an audit trail of decisions.
+
+**Expected Interactions**
+
+- Register and authenticate as an authorised organisation.
+- Maintain company profile information.
+- Create, edit, publish, and close opportunities.
+- View applications associated with those opportunities.
+- Update applicant or placement outcomes.
+- Communicate approved placement information.
+- View only authorised student records.
+
+**Needs and Expectations**
+
+- A clear opportunity-management workflow.
+- Structured applicant information.
+- Secure access to relevant documents.
+- Visible application and placement statuses.
+- Notifications for new applications or required actions.
+- A traceable history of published opportunities and decisions.
+
+**Key Requirements**
+
+- Companies shall be able to publish and manage internship opportunities.
+- Companies shall be able to view and review authorised applications.
+- Companies shall be able to record or update application outcomes.
+- Companies shall be able to confirm placements.
+- Companies shall only access information associated with their authorised opportunities.
+
+### 2.3.3 Academic Supervisors
+
+**Objectives**
+
+- Monitor assigned students during attachment periods.
+- Review logbook submissions.
+- Provide feedback.
+- Record supervision activities.
+- Complete student evaluations.
+
+**Responsibilities**
+
+- Review assigned student records.
+- Provide timely, constructive feedback.
+- Record supervision interactions and interventions.
+- Complete evaluations according to departmental requirements.
+- Escalate concerns through approved departmental processes.
+
+**Current Problems**
+
+- Student records may be fragmented or inaccessible.
+- Logbooks may be difficult to locate or verify.
+- Feedback and supervision activity may not be recorded consistently.
+- It may be difficult to identify overdue or incomplete submissions.
+- Evaluation evidence may be inconsistent or unavailable.
+
+**Expected Interactions**
+
+- Authenticate and view assigned students.
+- Review placement and logbook information.
+- Provide feedback or request revisions.
+- Record supervision activity.
+- Complete required evaluations.
+- View deadlines and outstanding tasks.
+
+**Needs and Expectations**
+
+- A clear list of assigned students.
+- Complete and chronological placement records.
+- Efficient logbook-review workflows.
+- Visible submission deadlines and status.
+- Traceable feedback and evaluation records.
+- Alerts for overdue or incomplete work.
+
+**Key Requirements**
+
+- Supervisors shall be able to view their assigned students.
+- Supervisors shall be able to review submitted logbook entries.
+- Supervisors shall be able to provide feedback and request revisions.
+- Supervisors shall be able to record supervision activity.
+- Supervisors shall be able to complete and submit evaluations.
+
+### 2.3.4 Department Administrators
+
+**Objectives**
+
+- Coordinate departmental attachment programmes.
+- Monitor applications and placements.
+- Assign academic supervisors.
+- Maintain accurate programme information.
+- Produce departmental reports.
+
+**Responsibilities**
+
+- Configure approved academic periods and programme rules.
+- Manage authorised users and role assignments.
+- Monitor applications and placement status.
+- Assign supervisors to students.
+- Investigate exceptions and incomplete records.
+- Produce reports for academic and operational use.
+
+**Current Problems**
+
+- Placement records may be incomplete or inconsistent.
+- Programme status may require manual aggregation.
+- Supervisor assignments may be difficult to track.
+- Supervisors or students may miss deadlines.
+- Reports may require repeated manual reconciliation.
+- Multiple disconnected records may refer to the same student or placement.
+
+**Expected Interactions**
+
+- Manage approved users and role assignments.
+- Configure department programmes and deadlines.
+- Monitor application, placement, logbook, and evaluation status.
+- Assign supervisors.
+- View dashboards and summaries.
+- Export or generate authorised reports.
+- Review exceptions and incomplete records.
+
+**Needs and Expectations**
+
+- Centralised and accurate programme data.
+- Role-based access control.
+- Configurable academic periods and deadlines.
+- Current programme dashboards.
+- Filterable and exportable reports.
+- An auditable history of important changes.
+- Clear processes for duplicate or incomplete records.
+
+**Key Requirements**
+
+- Administrators shall be able to manage authorised users and roles.
+- Administrators shall be able to configure programme periods and deadlines.
+- Administrators shall be able to monitor placement, supervision, and evaluation status.
+- Administrators shall be able to assign supervisors.
+- Administrators shall be able to generate departmental reports.
+
+## 2.4. Stakeholder Interaction Summary
+
+
+| Stakeholder              | Primary Entry Point  | Key Activities                                               | Main Outputs                                  |
+| ------------------------ | -------------------- | ------------------------------------------------------------ | --------------------------------------------- |
+| Student                  | Student dashboard    | Search, apply, submit logbooks, receive feedback             | Applications, placement records, logbooks     |
+| Company                  | Company dashboard    | Publish opportunities, review applicants, confirm placements | Vacancy records and placement decisions       |
+| Academic Supervisor      | Supervisor dashboard | Monitor students, review logbooks, evaluate performance      | Feedback, supervision records and evaluations |
+| Department Administrator | Department dashboard | Configure programmes, assign supervisors, monitor activity   | Reports, assignments and programme summaries  |
+
+## 2.5. Shared Requirements
+
+### 2.5.1 Functional Requirements
+
+
+- The system shall support secure authentication and role-based access.
+- Students shall be able to search and apply for published opportunities.
+- Companies shall be able to publish and manage opportunities.
+- Companies shall be able to review authorised applications.
+- Administrators shall be able to confirm placements and assign supervisors.
+- Students shall be able to create and submit digital logbook entries.
+- Supervisors shall be able to review logbooks and provide feedback.
+- Supervisors shall be able to submit student evaluations.
+- Administrators shall be able to monitor and report programme activity.
+- The system shall record important status changes.
+- The system shall notify stakeholders of relevant workflow events.
+
+### 2.5.2 Non-Functional Requirements
+
+
+- Role-based access shall prevent unauthorised access to records.
+- Personal, academic, application, and evaluation data shall be handled securely.
+- Uploaded documents shall be validated and protected.
+- Supported interfaces shall be responsive and accessible.
+- Validation and error messages shall be clear.
+- Important operations shall be protected by appropriate authentication and session controls.
+- The system shall be maintainable and supportable through modular components.
+- Activity logs shall support audit and troubleshooting.
+
+## 2.6. Assumptions
+
+
+- Each user belongs to one of the primary stakeholder groups or is assigned another authorised role.
+- Each placement belongs to an academic department.
+- A student may require one assigned academic supervisor, subject to departmental policy.
+- Student and company access will be restricted to records relevant to that stakeholder.
+- Academic supervisors will access only records for assigned students.
+- Department administrators will be limited to authorised departmental information.
+- Department-specific eligibility, deadlines, document requirements, and evaluation forms may vary and should be configurable.
+- Ghana’s Data Protection Act, 2012 (Act 843) should be considered when handling personal information.
+- Synthetic data shall be used in development and demonstration environments.
+- Requirements not confirmed by stakeholders are proposals rather than approved decisions.
+
+## 2.7. Constraints
+
+
+- The initial release shall remain within the confirmed project scope.
+- Real student records, CVs, credentials, and evaluation data shall not be committed to the repository.
+- External system integration is not confirmed for the initial release.
+- Automated placement decisions are out of scope.
+- The implementation shall follow repository architecture and contribution policies.
+- Departmental policies may require configuration rather than hard-coded implementation.
+- The final technology and deployment stack shall follow approved project decisions.
+
+## 2.8. Out of Scope for the Initial Release
+
+
+The following items are not confirmed requirements:
+
+- Automated student recruitment or rejection.
+- Payroll and salary management.
+- Automated employment contract generation.
+- Electronic signatures.
+- External student-information-system integration.
+- AI-assisted CV matching.
+- Placement decisions without human approval.
+- Organisation-wide reporting outside authorised departmental scope.
+
+## 2.9. Unresolved Questions
+
+
+1. What exact eligibility rules apply to each programme or department?
+2. How are company accounts verified before opportunities can be published?
+3. Can companies access applicant documents before a formal application is reviewed?
+4. Is every student assigned one supervisor, or can supervision be shared?
+5. Must logbook entries be approved by a supervisor, company representative, or both?
+6. What logbook fields and supporting evidence are mandatory?
+7. What evaluation form, rating scale, and approval process are required?
+8. Which application statuses must be represented by the system?
+9. May students withdraw applications after placement confirmation?
+10. What deadlines and reminder schedules apply?
+11. Who may correct submitted records, and under what conditions?
+12. What report formats and data exports are required?
+13. How long must application, placement, logbook, and evaluation records be retained?
+14. Which notification channels are required?
+15. Must the platform integrate with existing university systems?
+16. How will the system handle students with multiple placements or attachment periods?
+17. What offline or low-connectivity behaviour is required?
+18. How will access be revoked for suspended or graduated users?
+
+## 2.10. Stakeholder Validation Plan
+## 10. Stakeholder Validation Plan
+
+Stakeholders should validate requirements through these steps:
+
+1. Hold discovery sessions with representatives of all four primary stakeholder groups.
+2. Present each stakeholder’s proposed workflow using realistic scenarios.
+3. Ask stakeholders to confirm objectives, responsibilities, problems, and required outputs.
+4. Document agreed requirements and reject or revise unsupported proposals.
+5. Validate role-based access and information boundaries.
+6. Obtain approval for assumptions, priorities, and out-of-scope items.
+7. Prototype or diagram key workflows where practical.
+8. Ask each stakeholder to confirm that acceptance scenarios reflect their needs.
+9. Record decisions and unresolved questions with an owner and target resolution date.
+10. Obtain final stakeholder and project-team approval before implementation decisions proceed.
+
+### Suggested Stakeholder Session Outputs
+
+- Approved stakeholder list.
+- Confirmed role responsibilities.
+- Approved needs and expectations.
+- Confirmed priority and mandatory requirements.
+- Approved workflow examples.
+- Resolved or owned unanswered questions.
+- Confirmation of scope boundaries.
+
+## 2.11. Requirement Priorities
+
+| Requirement                                 | Priority | Primary Stakeholders                |
+| ------------------------------------------- | -------- | ----------------------------------- |
+| Secure authentication and role-based access | Must     | All                                 |
+| Opportunity publishing                      | Must     | Companies, students                 |
+| Application submission and tracking         | Must     | Students, companies                 |
+| Placement confirmation                      | Must     | Administrators, companies, students |
+| Digital logbooks                            | Must     | Students, supervisors               |
+| Supervisor feedback                         | Must     | Supervisors, students               |
+| Student evaluations                         | Must     | Supervisors, administrators         |
+| Department dashboards and reports           | Must     | Administrators                      |
+| Status notifications                        | Should   | All                                 |
+| CV-to-internship matching                   | Could    | Students, companies                 |
+| External system integration                 | Could    | Administrators                      |
+
+## 12. Acceptance Criteria Validation
+
+| Acceptance Criterion                                         | Evidence                                                      |
+| ------------------------------------------------------------ | ------------------------------------------------------------- |
+| All four stakeholder groups are documented                   | Section 3                                                     |
+| Each stakeholder has clearly defined needs and expectations  | Sections 3.1–3.4                                             |
+| The main problem is documented                               | Section 2                                                     |
+| Assumptions and unresolved questions are recorded            | Sections 6 and 9                                              |
+| Findings are ready for inclusion in `docs/requirements.md` | This document is structured for direct review and integration |
+
+## 13. Traceability
+
+| Issue | Documented Deliverable                                                                                                                              |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #5    | Stakeholder objectives, responsibilities, problems, interactions, requirements, assumptions, constraints, unresolved questions, and validation plan |
+
+
+## 4. Operational and Technical Non-Functional Requirements (NFRs)
+
+The following requirements define the operational and technical quality targets for the platform. They are aligned with ISO/IEC 25010:2023 quality characteristics and are tailored to the proposed React/Node.js/Express/PostgreSQL technology stack.
+
+### NFR-01: Performance Efficiency (Response Time)
+
 ## 4. Operational and Technical Non-Functional Requirements (NFRs)
 
 The following requirements define the operational and technical quality targets for the platform. They are aligned with ISO/IEC 25010:2023 quality characteristics and are tailored to the proposed React/Node.js/Express/PostgreSQL technology stack.
@@ -10,6 +411,7 @@ The following requirements define the operational and technical quality targets 
 - **Verification Method:** Automated load testing using k6 in the CI/CD pipeline; API response time logging in the staging environment.
 
 ### NFR-02: Reliability (Availability)
+
 - **ISO 25010 Characteristic:** Reliability (Availability)
 - **Requirement:** The system must remain operational and accessible during core university working hours.
 - **Measurable Target:** **99.5% uptime** during core hours (08:00 – 18:00 GMT, Monday–Friday).
@@ -17,6 +419,7 @@ The following requirements define the operational and technical quality targets 
 - **Verification Method:** Uptime monitoring service (e.g., UptimeRobot) pinging the `/health` endpoint every 5 minutes.
 
 ### NFR-03: Scalability & Capacity
+
 - **ISO 25010 Characteristic:** Performance Efficiency (Capacity)
 - **Requirement:** The system shall handle peak application periods (e.g., when major internship postings go live) without crashing.
 - **Measurable Target:** The system must support **at least 500 concurrent users** while maintaining CPU utilization below 70% on the application server. File uploads (CVs) must support up to **5MB per file**.
@@ -24,6 +427,7 @@ The following requirements define the operational and technical quality targets 
 - **Verification Method:** Stress testing (ramping up to 500 virtual users) using k6; architectural review to confirm statelessness.
 
 ### NFR-04: Reliability (Backup & Recovery)
+
 - **ISO 25010 Characteristic:** Reliability (Recoverability)
 - **Requirement:** The system must protect against data loss and recover quickly from failures.
 - **Measurable Target:** Automated database backups daily. Recovery Point Objective (RPO) **≤ 24 hours**; Recovery Time Objective (RTO) **≤ 2 hours**.
@@ -31,6 +435,7 @@ The following requirements define the operational and technical quality targets 
 - **Verification Method:** Documented runbook; executing a quarterly restore drill in the staging environment.
 
 ### NFR-05: Maintainability & Operational Monitoring
+
 - **ISO 25010 Characteristic:** Maintainability (Modularity, Testability) & Operability
 - **Requirement:** The system must provide structured logs and health checks for rapid diagnosis.
 - **Measurable Target:** API exposes a `/health` endpoint returning HTTP 200. All API errors logged in structured JSON format within **100ms**. Codebase maintains **≥ 70% branch coverage**.
@@ -38,143 +443,10 @@ The following requirements define the operational and technical quality targets 
 - **Verification Method:** CI pipeline enforces coverage gate; test `/health` endpoint manually and via uptime monitors.
 
 ### NFR-06: Security (Access Control)
+
 - **ISO 25010 Characteristic:** Security (Confidentiality, Integrity)
 - **Requirement:** The system must strictly enforce role-based access to protect sensitive data (CVs, evaluations) in compliance with Act 843.
 - **Measurable Target:** **100%** of protected endpoints must reject unauthorized access (HTTP 403). Passwords hashed using bcrypt (cost factor ≥ 10).
 - **Assumptions:** JWT or session cookies handle authentication; middleware enforces role checks.
 - **Verification Method:** Automated integration tests attempting unauthorized access; SAST via GitHub Actions.
-
-- ## 5. Security, Privacy and Access-Control Requirements
-
-_Issue M1-03 (#7). These requirements complement NFR-06 (Security: Access Control) in Section 4 and extend it to cover all five roles, document and logbook protection, auditability, secure development and Act 843._
-
-
-### 5.1 Purpose and Scope
-
-This section defines the security, privacy and access-control requirements of the platform. It covers the stakeholder roles, authentication and authorisation, protection of uploaded documents, logbooks and student information, auditability, secure development checks, and compliance with Ghana's Data Protection Act, 2012 (Act 843).
-
-### 5.2 Stakeholder Roles
-
-The issue refers to four stakeholder groups (students, companies, supervisors, department administrators). The team charter identifies five personas because "supervisors" covers two different responsibilities. This document therefore treats the two supervisor types separately.
-
-| Role | Description |
-|---|---|
-| Student | Applies for placements, uploads documents, completes the digital logbook, tracks placement status |
-| Host Company | Posts opportunities, reviews applicants, confirms placements, assigns a workplace supervisor |
-| Workplace / Company Supervisor | Supervises assigned students at the company, signs logbook entries, submits workplace assessments |
-| Academic Supervisor | Oversees assigned students for the department, reviews logbooks, submits academic grading |
-| Department Coordinator / Administrator | Manages users, approves placements, assigns academic supervisors, oversees the programme and audit records |
-
-### 5.3 Access-Control Requirements
-
-#### 5.3.1 Principles
-- **AC-01:** Access shall follow the principle of least privilege: each role receives only the permissions needed for its tasks.
-- **AC-02:** Access control shall be enforced on the server for every request, not only hidden in the user interface.
-- **AC-03:** Access shall be denied by default; permissions must be explicitly granted.
-- **AC-04:** The system shall combine role-based access control (RBAC) with attribute-based rules (ABAC). The role sets the type of access, and attributes such as record ownership, company affiliation and supervisor assignment limit which records can be accessed.
-
-#### 5.3.2 Permission Matrix
-
-| Action | Student | Host Company | Workplace Supervisor | Academic Supervisor | Dept. Coordinator / Admin |
-|---|---|---|---|---|---|
-| Register / manage own account | Yes | Yes | Yes | Yes | Yes |
-| View and edit own profile | Yes | Own company only | Own only | Own only | All profiles |
-| Upload / replace own documents | Yes | No | No | No | No |
-| View student CVs and documents | Own only | Only applicants to their listings | Only assigned students | Only assigned students | All |
-| Post internship listings | No | Yes (own) | No | No | Approve / remove |
-| Apply for listings | Yes | No | No | No | No |
-| Accept / reject applicants | No | Own listings only | No | No | Override |
-| Assign workplace supervisor | No | Yes (own placements) | No | No | Yes |
-| Assign academic supervisor | No | No | No | No | Yes |
-| Create / edit own logbook entries | Yes (own, until signed) | No | No | No | No |
-| Sign logbook entries | No | No | Assigned students | Review / countersign (assigned students) | View only |
-| Submit workplace assessment | No | No | Assigned students | No | View all |
-| Submit academic grading | No | No | No | Assigned students | Finalise / view all |
-| View analytics dashboards | No | Own listings summary | No | Assigned cohort | All |
-| View audit logs | No | No | No | No | Yes |
-| Create, suspend or delete users | No | No | No | No | Yes |
-
-> **Note:** This matrix is a proposed baseline. Confirm details with the team (for example, who countersigns logbooks and how grading is finalised).
-
-### 5.4 Authentication and Authorisation Requirements
-
-- **AUTH-01:** Every user shall authenticate with a unique account before accessing protected features.
-- **AUTH-02:** Passwords shall be stored only as salted hashes using a strong algorithm (bcrypt or Argon2). Plain-text passwords shall never be stored or logged.
-- **AUTH-03:** Passwords shall be at least 8 characters long.
-- **AUTH-04:** Accounts shall be temporarily locked after 5 consecutive failed login attempts.
-- **AUTH-05:** Sessions shall expire after 30 minutes of inactivity.
-- **AUTH-06:** Password reset shall use a single-use, time-limited link sent to the registered email address.
-- **AUTH-07:** Host company, workplace supervisor and academic supervisor accounts shall be verified or approved by a department coordinator/administrator before gaining access to student data.
-- **AUTH-08:** Authorisation shall be role-based (RBAC), extended with attribute checks (ABAC) as stated in AC-04.
-- **AUTH-09:** Users shall not be able to access another user's records by changing identifiers in a URL or request.
-
-### 5.5 Protection of Uploaded Documents, Logbooks and Student Information
-
-- **DOC-01:** All data in transit shall be encrypted using TLS 1.2 or higher.
-- **DOC-02:** Uploaded documents and personal data shall be encrypted at rest.
-- **DOC-03:** Uploads shall be restricted to approved file types (PDF, DOCX) and a maximum size of 5 MB.
-- **DOC-04:** Uploaded files shall be checked for type and scanned for malicious content before being stored.
-- **DOC-05:** Documents shall be stored outside the public web directory and served only through authorised, access-checked requests.
-- **DOC-06:** Document links shall not be publicly guessable and shall expire or require authentication.
-- **DOC-07:** Student documents and logbooks shall be visible only to the roles and individuals permitted in the access matrix (Section 5.3.2).
-- **DOC-08:** Once a logbook entry is signed, it shall not be editable. Any correction shall create a new, traceable entry.
-- **DOC-09:** Personal data shall be retained only as long as needed for the programme, then archived or deleted according to a retention policy agreed with the department.
-- **DOC-10:** Regular backups shall be taken and stored securely, with access restricted to administrators.
-
-### 5.6 Auditability and Accountability
-
-- **AUD-01:** The system shall log security-relevant events: logins (successful and failed), logouts, password changes, document uploads, views and downloads, application status changes, placement decisions, logbook signing, assessment and grade submissions, role or permission changes, and account creation, suspension or deletion.
-- **AUD-02:** Each log entry shall record the user ID, role, action, affected record, timestamp and outcome.
-- **AUD-03:** Audit logs shall be tamper-resistant: they cannot be edited or deleted through the application, and they are visible only to department coordinators/administrators.
-- **AUD-04:** Audit logs shall be retained for at least 12 months.
-- **AUD-05:** Logs shall not contain passwords or full document contents.
-
-### 5.7 Secure Development and Verification Requirements
-
-- **SDV-01:** Every pull request shall pass automated static application security testing (SAST) in the CI pipeline.
-- **SDV-02:** Dependencies shall be checked for known vulnerabilities (software composition analysis, SCA) in CI.
-- **SDV-03:** Repositories shall be scanned for committed secrets (passwords, API keys, tokens). Secrets shall be kept in environment configuration, never in source code.
-- **SDV-04:** Threats shall be analysed using STRIDE and recorded in THREAT_MODEL.md, and the mitigations shall trace back to the requirements in this document.
-
-### 5.8 Data Protection Requirements (Ghana Data Protection Act, 2012, Act 843)
-
-The platform processes personal data of students and staff, so it shall support the principles of Act 843:
-
-- **DP-01 (Lawful and fair processing / consent):** The system shall obtain and record the user's consent, with a clear privacy notice, before collecting personal data.
-- **DP-02 (Purpose specification and minimality):** Only data needed for placement, logbook tracking and assessment shall be collected, and it shall be used only for that purpose.
-- **DP-03 (Data-subject rights):** Users shall be able to view and request correction or deletion of their personal data. Requests shall be handled within 30 days.
-- **DP-04 (Security safeguards):** Appropriate technical and organisational measures (Sections 5.4 to 5.7) shall protect personal data against loss, unauthorised access and disclosure.
-- **DP-05 (Disclosure to third parties):** Student data shall be shared with a company only for opportunities the student has applied to.
-- **DP-06 (Breach handling):** A documented procedure shall exist for detecting, recording and reporting a personal-data breach to the affected users and the relevant authority.
-- **DP-07 (Registration and accountability):** The institution or project owner shall confirm its obligations as a data controller under Act 843, including any registration with the Data Protection Commission.
-
-> **Note:** Confirm the compliance obligations with the department or institution's data-protection contact before final sign-off.
-
-### 5.9 Measurable Non-Functional Requirements (ISO/IEC 25010)
-
-| ID | ISO 25010 Characteristic | Requirement | Measurable Target | Verification Method |
-|---|---|---|---|---|
-| NFR-SEC-01 | Security – Confidentiality | Role- and attribute-based access control on every protected endpoint | 100% of protected endpoints enforce role checks; unauthorised requests return HTTP 403 | Automated permission tests covering all five roles; 0 failures |
-| NFR-SEC-02 | Security – Authenticity | Secure authentication | Passwords hashed with bcrypt/Argon2; minimum 8 characters; lockout after 5 failed attempts; session timeout at 30 min idle | Code review and security test cases; all pass |
-| NFR-SEC-03 | Security – Confidentiality & Integrity | Protection of uploaded documents and data | TLS 1.2+ on 100% of connections; data encrypted at rest; only PDF/DOCX ≤ 5 MB accepted | Configuration inspection and upload tests (valid and invalid files) |
-| NFR-SEC-04 | Security – Accountability | Audit logging | 100% of defined security events logged with user, time and action; logs retained ≥ 12 months | Log inspection during system testing; sample of events traced end to end |
-| NFR-SEC-05 | Security – Integrity / Non-repudiation | Tamper-resistant audit trail and signed logbooks | 0 application paths that allow editing or deleting audit logs or signed logbook entries | Review and negative testing as a non-admin and as an admin |
-| NFR-SEC-06 | Security – Integrity (secure development) | Automated security scanning in CI | 100% of pull requests run SAST, SCA and secret scans; merge blocked on high or critical findings; 0 unresolved high/critical findings at milestone | GitHub Actions run history and scan reports |
-| NFR-PRI-01 | Compliance (Act 843) | Consent and data-subject rights | Consent recorded before 100% of personal-data collection; access/correction/deletion requests handled within 30 days | Walkthrough testing and compliance checklist review |
-
-### 5.10 Verification Summary
-
-| Area | Primary Method |
-|---|---|
-| Access control | Automated permission tests and manual penetration-style checks |
-| Authentication | Code review, test cases, lockout and timeout tests |
-| Document and logbook protection | Configuration inspection, upload tests, access tests |
-| Auditability | Log inspection and traceability checks |
-| Secure development | CI scan results (SAST, SCA, secrets) |
-| Data protection | Checklist review against Act 843 principles |
-
-### 5.11 Assumptions and Open Items
-
-- The five roles and the permission matrix in Section 5.3.2 are proposed and require team confirmation.
-- Numeric targets (password length, lockout threshold, timeout, retention) are reasonable defaults and may be adjusted by the team or department policy.
-- Legal obligations under Act 843 should be confirmed with the institution's data-protection contact.
+- **Verification Method:** Automated integration tests attempting unauthorized access; SAST via GitHub Actions.
