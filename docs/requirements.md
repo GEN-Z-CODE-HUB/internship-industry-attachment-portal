@@ -878,7 +878,6 @@ Before implementation, stakeholders should confirm:
 | No duplicate or contradictory stories exist | Coverage reviewed in Sections 4 and 5 |
 
 ```
-
 ```
 
 ## 4. Operational and Technical Non-Functional Requirements (NFRs)
