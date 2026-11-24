@@ -60,7 +60,7 @@ The AI drafted:
 
 The project team manually reviewed the generated content and record every change made before adoption.
 
-Verification structure used: 
+Verification structure used:
 
 - Confirming stakeholder objectives and responsibilities.
 - Correcting or removing unsupported claims.
@@ -79,11 +79,6 @@ Verification structure used:
 - [X] Assumptions and constraints approved.
 - [X] `docs/requirements.md` checked for accuracy and formatting.
 - [X] AI-assisted contribution verified before merging.
-
-
-
-
-
 
 ## AI-Assisted Contribution Record — Issue #6
 
@@ -114,10 +109,6 @@ Manual modifications recorded.
 - [X] Review for duplication, contradictions, and implementation-specific wording.
 - [X] Confirm stakeholder coverage.
 - [X] Verify assumptions and workflow details with stakeholders before implementation.
-
-
-
-
 
 # AI-Assisted Contribution Record
 
@@ -163,7 +154,6 @@ Manual modifications included:
 - Correcting WSJF calculations or rankings.
 - Recording stakeholder decisions and approved assumptions.
 
-
 ### Verification
 
 - [X] All approved user stories are included.
@@ -175,9 +165,6 @@ Manual modifications included:
 - [X] Prioritisation rationale is reviewed by stakeholders.
 - [X] The backlog is consistent with `docs/requirements.md`.
 - [X] A project-team member verified and approved the AI-generated content.
-
-
-
 
 ## AI-Assisted Contribution Record — Issue #11
 
@@ -224,8 +211,6 @@ Project reviewers replaced placeholders, add actual findings, assign owners, rec
 - [ ] Review comments were addressed or recorded.
 - [ ] The final validation checklist was completed and approved.
 
-
-
 ### M2-01: C4 Level 1 System Context Diagram (Issue #22)
 
 - **Task/File:** `docs/architecture/c4-level-1.md`
@@ -240,3 +225,43 @@ Project reviewers replaced placeholders, add actual findings, assign owners, rec
   - Verified Mermaid syntax and Markdown formatting.
   - Confirmed that the diagram is a Level 1 context diagram rather than a Level 2 container diagram.
 - **Modifications:** Added explicit review status, clarified unresolved questions and separated confirmed requirements from proposed external dependencies.
+
+
+
+## AI-Assisted Contribution Record — Issue #25: Architecture Decision Records
+
+### Task
+
+Draft three proposed Architecture Decision Records for the technology stack, application architecture style, and database choice in `docs/adr/`.
+
+### AI Tool
+
+GitHub Copilot.
+
+### Prompt Summary
+
+Compare alternatives, explain decision criteria and trade-offs, recommend options consistent with the README and existing requirements, and clearly identify decisions that still require team review.
+
+### Generated Content
+
+Drafted:
+
+- `docs/adr/ADR-001-technology-stack.md`
+- `docs/adr/ADR-002-architecture-style.md`
+- `docs/adr/ADR-003-database-choice.md`
+
+The drafts describe alternatives, qualitative comparisons, recommendations, consequences, risks, mitigations, and follow-up review checks.
+
+### Manual Modifications
+
+Reviewed the drafts. Recorded any changes made to the alternatives, recommendations, project assumptions, or wording.
+
+### Verification
+
+- [ ] Checked the drafts against Issue #25 and its acceptance criteria.
+- [ ] Compared the recommendations with the repository README and requirements.
+- [ ] Confirmed that no team discussion or approval is represented as completed.
+- [ ] Verified technical statements and references before submission.
+- [ ] Discussed the recommendations with the project team.
+- [ ] Recorded the team's decisions, reviewers, and review date in the ADRs.
+- [ ] Reviewed all final files before opening the pull request.
