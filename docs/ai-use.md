@@ -223,3 +223,20 @@ Project reviewers replaced placeholders, add actual findings, assign owners, rec
 - [ ] Requirements and acceptance criteria were assessed for testability.
 - [ ] Review comments were addressed or recorded.
 - [ ] The final validation checklist was completed and approved.
+
+
+
+### M2-01: C4 Level 1 System Context Diagram (Issue #22)
+
+- **Task/File:** `docs/architecture/c4-level-1.md`
+- **AI Tool Used:** GitHub Copilot
+- **Prompt Summary:** Asked the AI to convert the approved stakeholder and requirements context into a C4 Level 1 system context diagram, identify actors and external systems, distinguish confirmed scope from proposed integrations, and document assumptions and unresolved questions.
+- **Generated Output:** Drafted the system boundary, five-actor context model, Mermaid C4-style diagram, information-exchange table, confirmed/proposed integration distinctions, assumptions, unresolved questions and team-review checklist.
+- **Manual Verification:**
+  - Compared the actor list against the stakeholder analysis and existing context-map documentation.
+  - Removed unsupported claims about completed stakeholder approval.
+  - Marked unconfirmed university, document-storage and notification integrations as proposed.
+  - Checked actor responsibilities against the requirements in `docs/requirements.md`.
+  - Verified Mermaid syntax and Markdown formatting.
+  - Confirmed that the diagram is a Level 1 context diagram rather than a Level 2 container diagram.
+- **Modifications:** Added explicit review status, clarified unresolved questions and separated confirmed requirements from proposed external dependencies.
