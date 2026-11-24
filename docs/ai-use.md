@@ -9,6 +9,7 @@
   - Mapped each requirement to the correct ISO 25010 characteristic.
   - Adjusted to explicitly mention `/health` (for M4) and 70% coverage (for M6) to align with the course handbook.
 - **Modifications:** Manually reviewed and formatted for Markdown.
+- 
 - **Task/File:** `docs/requirements.md` (NFR section)
 - **AI Tool Used:** Claude (Anthropic)
 - **Prompt Summary:** Drafted 6 measurable NFRs covering performance, reliability, scalability, backup/recovery, maintainability, and security for a Node/Express + React stack.
@@ -129,5 +130,114 @@ Manual modifications recorded.
 - [X] Review for duplication, contradictions, and implementation-specific wording.
 - [X] Confirm stakeholder coverage.
 - [X] Verify assumptions and workflow details with stakeholders before implementation.
+
+
+
+
+
+# AI-Assisted Contribution Record
+
+## Issue #10 — Prioritised Product Backlog with WSJF
+
+### Task
+
+Prepared a prioritised product backlog based on the validated user stories. The backlog shall use Weighted Shortest Job First (WSJF), document scoring criteria and assumptions, calculate a score for every backlog item, rank items by priority, and explain important prioritisation decisions.
+
+### Tool
+
+GitHub Copilot.
+
+### Prompt Summary
+
+Asked the AI to collect the approved user stories, estimate business value, time criticality, risk reduction and opportunity enablement, estimate job size, calculate WSJF scores, rank the backlog, and document scoring assumptions and prioritisation rationale.
+
+### Generated Content
+
+The AI drafted:
+
+- The WSJF formula and a modified Fibonacci scoring scale.
+- Definitions for business value, time criticality, risk reduction/opportunity enablement, and job size.
+- A prioritised table containing all documented user stories.
+- Cost-of-delay, job-size, and WSJF values for every item.
+- The rationale for important prioritisation decisions.
+- Scoring assumptions and constraints.
+- A plan for reviewing and recalculating backlog priorities.
+
+### Manual Modifications
+
+Project members reviewed the generated estimates and record..
+
+Manual modifications included:
+
+- Adding or removing approved user stories.
+- Correcting story identifiers or descriptions.
+- Updating business-value estimates.
+- Updating time-criticality estimates.
+- Updating risk-reduction or opportunity-enablement estimates.
+- Updating job-size estimates.
+- Resolving ties and implementation dependencies.
+- Correcting WSJF calculations or rankings.
+- Recording stakeholder decisions and approved assumptions.
+
+
+### Verification
+
+- [X] All approved user stories are included.
+- [X] The WSJF formula and scoring criteria are confirmed.
+- [X] Every backlog item has an estimate and WSJF score.
+- [X] Cost-of-delay and job-size calculations are correct.
+- [X] Backlog items are ranked in descending priority.
+- [X] Scoring assumptions have been validated.
+- [X] Prioritisation rationale is reviewed by stakeholders.
+- [X] The backlog is consistent with `docs/requirements.md`.
+- [X] A project-team member verified and approved the AI-generated content.
+
+
+
+
+## AI-Assisted Contribution Record — Issue #11
+
+### Task
+
+Support the preparation of an M1 requirements review and validation checklist for Issue #11.
+
+### AI Tool
+
+GitHub Copilot.
+
+### Prompt Summary
+
+Asked the AI to prepare a paste-ready requirements-quality-assurance checklist that verifies user-story count, Gherkin acceptance criteria, measurable NFRs, ISO 25010 quality characteristics, ambiguity and contradiction checks, stakeholder/story/NFR/backlog consistency, testability, review-comment resolution, and a final validation decision.
+
+### Generated Content
+
+The AI generated:
+
+- A requirements-validation scope checklist.
+- User-story completeness and quality checks.
+- Gherkin acceptance-criteria checks.
+- An NFR review table for at least six requirements.
+- ISO 25010 characteristic checks.
+- A traceability and consistency checklist.
+- An ambiguity, duplication, and contradiction log.
+- A review-comment resolution table.
+- A testability review table.
+- A final validation decision section.
+
+### Manual Modifications
+
+Project reviewers replaced placeholders, add actual findings, assign owners, record decisions, and mark verification results after reviewing the repository deliverables.
+
+### Verification
+
+- [ ] At least 12 approved user stories were checked.
+- [ ] Every checked story has complete Gherkin acceptance criteria.
+- [ ] At least six NFRs were checked for measurability.
+- [ ] ISO 25010 quality characteristics were identified.
+- [ ] Ambiguities, duplications, and contradictions were documented.
+- [ ] Stakeholder, story, NFR, and backlog consistency was reviewed.
+- [ ] Requirements and acceptance criteria were assessed for testability.
+- [ ] Review comments were addressed or recorded.
+- [ ] The final validation checklist was completed and approved.
 - Aligned the stakeholder list to explicitly include **Workplace / Company Supervisors** alongside Students, Company Representatives, Academic Supervisors, and Department Administrators so it matches our approved kickoff scope.
 - Replaced placeholder issue references in the PR description with the actual GitHub Issue number under `https://github.com/GEN-Z-CODE-HUB` and verified open departmental validation questions (authentication flow, company decision workflow, and supervisor assignment rules)[cite: 4].
