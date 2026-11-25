@@ -1,3 +1,4 @@
+
 ### M1-04: Operational and Technical NFRs (Issue #8)
 
 - **Task/File:** `docs/requirements.md` (NFR section)
@@ -228,6 +229,11 @@ Project reviewers replaced placeholders, add actual findings, assign owners, rec
 
 
 
+## AI-Assisted Contribution Record — Issue #23: C4 Level 2 Container Architecture
+
+### Task
+
+Draft `docs/architecture/c4-level-2.md` for Issue #23, including the C4 Level 2 container diagram and the technology, communication, storage, security and scalability explanations.
 ## AI-Assisted Contribution Record — Issue #25: Architecture Decision Records
 
 ### Task
@@ -240,6 +246,38 @@ GitHub Copilot.
 
 ### Prompt Summary
 
+Asked for a repository-grounded C4 Level 2 architecture draft based on the project context map, requirements, non-functional requirements, proposed technology stack and modular monolith direction.
+
+### Generated Content
+
+The AI drafted:
+
+- A proposed C4 Level 2 container diagram using Mermaid.
+- Major-container responsibility descriptions.
+- Technology justifications.
+- Communication paths and data exchanges.
+- Data-storage responsibility boundaries.
+- Security, privacy, scalability and maintainability considerations.
+- Alternative architecture and container decisions.
+- Requirements traceability and a team-review checklist.
+
+### Manual Modifications
+
+I reviewed the draft. Recorded every change made to container names, technologies, communication paths, storage responsibilities or team decisions.
+
+### Verification
+
+- [ ] Compared the architecture with `docs/architecture/context-map.md`.
+- [ ] Compared the architecture with the functional requirements and user stories.
+- [ ] Checked that it covers NFR-01 through NFR-06.
+- [ ] Confirmed that the diagram follows C4 Level 2 conventions.
+- [ ] Confirmed that external integrations remain clearly marked as unconfirmed.
+- [ ] Verified that PostgreSQL is identified as the system of record.
+- [ ] Verified that object-storage, Redis and worker responsibilities are clearly separated.
+- [ ] Confirmed that no security decisions are represented as already approved.
+- [ ] Reviewed Mermaid syntax in GitHub preview.
+- [ ] Presented the proposed architecture to the team.
+- [ ] Recorded team decisions and reviewer names before final integration.
 Compare alternatives, explain decision criteria and trade-offs, recommend options consistent with the README and existing requirements, and clearly identify decisions that still require team review.
 
 ### Generated Content
