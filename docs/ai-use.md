@@ -234,6 +234,11 @@ Project reviewers replaced placeholders, add actual findings, assign owners, rec
 ### Task
 
 Draft `docs/architecture/c4-level-2.md` for Issue #23, including the C4 Level 2 container diagram and the technology, communication, storage, security and scalability explanations.
+## AI-Assisted Contribution Record — Issue #25: Architecture Decision Records
+
+### Task
+
+Draft three proposed Architecture Decision Records for the technology stack, application architecture style, and database choice in `docs/adr/`.
 
 ### AI Tool
 
@@ -273,3 +278,28 @@ I reviewed the draft. Recorded every change made to container names, technologie
 - [ ] Reviewed Mermaid syntax in GitHub preview.
 - [ ] Presented the proposed architecture to the team.
 - [ ] Recorded team decisions and reviewer names before final integration.
+Compare alternatives, explain decision criteria and trade-offs, recommend options consistent with the README and existing requirements, and clearly identify decisions that still require team review.
+
+### Generated Content
+
+Drafted:
+
+- `docs/adr/ADR-001-technology-stack.md`
+- `docs/adr/ADR-002-architecture-style.md`
+- `docs/adr/ADR-003-database-choice.md`
+
+The drafts describe alternatives, qualitative comparisons, recommendations, consequences, risks, mitigations, and follow-up review checks.
+
+### Manual Modifications
+
+Reviewed the drafts. Recorded any changes made to the alternatives, recommendations, project assumptions, or wording.
+
+### Verification
+
+- [ ] Checked the drafts against Issue #25 and its acceptance criteria.
+- [ ] Compared the recommendations with the repository README and requirements.
+- [ ] Confirmed that no team discussion or approval is represented as completed.
+- [ ] Verified technical statements and references before submission.
+- [ ] Discussed the recommendations with the project team.
+- [ ] Recorded the team's decisions, reviewers, and review date in the ADRs.
+- [ ] Reviewed all final files before opening the pull request.
