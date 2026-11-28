@@ -1,4 +1,3 @@
-
 ### M1-04: Operational and Technical NFRs (Issue #8)
 
 - **Task/File:** `docs/requirements.md` (NFR section)
@@ -227,13 +226,12 @@ Project reviewers replaced placeholders, add actual findings, assign owners, rec
   - Confirmed that the diagram is a Level 1 context diagram rather than a Level 2 container diagram.
 - **Modifications:** Added explicit review status, clarified unresolved questions and separated confirmed requirements from proposed external dependencies.
 
-
-
 ## AI-Assisted Contribution Record — Issue #23: C4 Level 2 Container Architecture
 
 ### Task
 
 Draft `docs/architecture/c4-level-2.md` for Issue #23, including the C4 Level 2 container diagram and the technology, communication, storage, security and scalability explanations.
+
 ## AI-Assisted Contribution Record — Issue #25: Architecture Decision Records
 
 ### Task
@@ -278,7 +276,7 @@ I reviewed the draft. Recorded every change made to container names, technologie
 - [ ] Reviewed Mermaid syntax in GitHub preview.
 - [ ] Presented the proposed architecture to the team.
 - [ ] Recorded team decisions and reviewer names before final integration.
-Compare alternatives, explain decision criteria and trade-offs, recommend options consistent with the README and existing requirements, and clearly identify decisions that still require team review.
+  Compare alternatives, explain decision criteria and trade-offs, recommend options consistent with the README and existing requirements, and clearly identify decisions that still require team review.
 
 ### Generated Content
 
@@ -303,3 +301,41 @@ Reviewed the drafts. Recorded any changes made to the alternatives, recommendati
 - [ ] Discussed the recommendations with the project team.
 - [ ] Recorded the team's decisions, reviewers, and review date in the ADRs.
 - [ ] Reviewed all final files before opening the pull request.
+
+## AI Usage Record — M2-03: C4 Level 3 Component Architecture
+
+**Task:** Design C4 Level 3 Component Architecture
+**Issue:** M2-03
+**AI tool:** ChatGPT (OpenAI)
+
+### 1. Prompt
+
+Identify logical components, defining component responsibilities, documenting interactions, establishing security boundaries, and prepare the Markdown documentation for my review.
+
+### 2. AI-Generated Output
+
+ChatGPT assisted in drafting:
+
+- The Mermaid C4 Level 3 component diagram.
+- Component descriptions and responsibilities.
+- Component interactions and business workflows.
+- Data ownership and persistence boundaries.
+- Security and authorisation considerations.
+- Technology and integration mapping.
+- Error handling, reliability, and testability considerations.
+- Requirements traceability and outstanding architectural decisions.
+
+### 3. Review and Verification
+
+The generated architecture was reviewed against the project's agreed technology stack, requirements, existing Level 2 architecture, and confirmed stakeholder workflows.
+
+The following project-specific decisions were explicitly applied during review:
+
+- FastAPI and Python 3.11+ are used as the agreed backend stack.
+- The architecture follows a modular monolith approach.
+- Company Representative is the only company-side role.
+- University Supervisor confirms or rejects company registrations and prepares and submits reports.
+- University Administrator has read-only access to submitted reports.
+- Application acceptance, interview scheduling, interview outcome, and formal placement are separate workflow stages.
+- Formal placement is a distinct action performed by the Company Representative after a successful interview.
+- Unconfirmed logbook review permissions and external integrations are not presented as established requirements.
