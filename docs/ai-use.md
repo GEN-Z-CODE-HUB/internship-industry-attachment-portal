@@ -339,3 +339,53 @@ The following project-specific decisions were explicitly applied during review:
 - Application acceptance, interview scheduling, interview outcome, and formal placement are separate workflow stages.
 - Formal placement is a distinct action performed by the Company Representative after a successful interview.
 - Unconfirmed logbook review permissions and external integrations are not presented as established requirements.
+
+## AI Usage Record — M2-05: Quality-Attribute Scenarios
+
+**Task:** Identify and Develop Quality-Attribute Scenarios
+**Issue:** M2-05 (#26)
+**AI tool:** ChatGPT (OpenAI)
+**Purpose:** Requirements analysis, architecture research, and documentation assistance.
+
+### 1. Prompt
+
+Analyze the non-functional requirements and translating them into measurable quality-attribute scenarios.
+
+- Identifying relevant quality attributes.
+- Structuring scenarios using source, stimulus, environment, artifact, response, and response measure.
+- Researching architectural implications.
+- Developing realistic portal-specific scenarios.
+- Mapping scenarios to existing non-functional requirements.
+- Identifying additional quality targets requiring team validation.
+
+### 2. AI-Generated Output
+
+AI assistance was used to prepare:
+
+- Performance efficiency scenarios.
+- Reliability, availability, and recovery scenarios.
+- Security scenarios.
+- Usability and accessibility scenarios.
+- Maintainability scenarios.
+- Scalability scenarios.
+- Acceptance-target summary.
+- Architectural implications and verification methods.
+- Requirements traceability and outstanding questions.
+
+### 3. Review and Verification
+
+The generated documentt was reviewed against the revised requirements document, particularly Section 6 containing NFR-01 through NFR-06.
+
+The existing measurable targets were retained:
+
+- p95 response time of 500 ms for standard reads.
+- p95 response time of 1,000 ms for complex report/dashboard queries.
+- 99.5% monthly availability during defined university operating hours.
+- Support for up to 500 concurrent virtual users with CPU below 70%.
+- Daily database backups, RPO of 24 hours or less, and RTO of 2 hours or less.
+- At least 70% domain-code branch coverage.
+- Server-side role-based access control and secure authentication.
+
+### 4. Modifications and Limitations
+
+Additional usability, accessibility, background-task, and permission-testing criteria were identified as proposed targets because the requirements document does not specify numerical acceptance criteria for every quality attribute.
