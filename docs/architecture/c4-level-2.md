@@ -1,5 +1,6 @@
 # C4 Level 2 — Container Architecture
 
+
 **Issue:** #23 — M2-02: Design C4 Level 2 — Container Architecture
 **Milestone:** M2 — Architecture and Design
 **Status:** Approved
@@ -200,6 +201,23 @@ The target of at least 500 concurrent users in the NFRs requires load testing be
 | Secure and restricted document access    | API Application and Object Storage                                            |
 | 500-user scalability target              | Confirm the major containers and their responsibilities.                      |
 
+| Requirement area                         | Supporting container(s)                                                             |
+| ---------------------------------------- | ----------------------------------------------------------------------------------- |
+| Authentication and role-based access     | Web Application and API Application                                                 |
+| Company profiles and opportunities       | Web Application, API Application and PostgreSQL                                     |
+| Student applications and status tracking | Web Application, API Application and PostgreSQL                                     |
+| Application documents                    | Web Application, API Application and Object Storage                                 |
+| Placements and supervisor assignment     | Web Application, API Application and PostgreSQL                                     |
+| Digital logbooks                         | Web Application, API Application, PostgreSQL and Object Storage for evidence        |
+| Logbook feedback and evaluations         | Web Application, API Application and PostgreSQL                                     |
+| Department dashboards and reports        | Web Application, API Application, PostgreSQL and Background Worker                  |
+| Workflow notifications                   | API Application, Redis/Job Store, Background Worker and Notification Provider       |
+| Secure and restricted document access    | API Application and Object Storage                                                  |
+| 500-user scalability target              | Stateless API instances, Redis cache, worker separation and PostgreSQL optimisation |
+
+## 13. Team Review Checklist
+
+- [ ] Confirm the major containers and their responsibilities.
 - [ ] Confirm or revise the proposed technology choices.
 - [ ] Confirm the API communication contract.
 - [ ] Confirm PostgreSQL as the system of record.
@@ -209,4 +227,4 @@ The target of at least 500 concurrent users in the NFRs requires load testing be
 - [ ] Verify security boundaries and role-based access requirements.
 - [ ] Discuss availability and scaling expectations.
 - [ ] Record review comments and final decisions.
-- [ ] Update ADRs and diagrams if a container or data respo
+- [ ] Update ADRs and diagrams if a container or data responsibility changes.
