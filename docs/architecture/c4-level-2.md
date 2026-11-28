@@ -1,5 +1,5 @@
-
 # C4 Level 2 — Container Architecture
+
 
 **Issue:** #23 — M2-02: Design C4 Level 2 — Container Architecture
 **Milestone:** M2 — Architecture and Design
@@ -186,6 +186,20 @@ The target of at least 500 concurrent users in the NFRs requires load testing be
 | Fully synchronous notification and report processing         | Long-running work may delay API requests and make peak application periods less predictable.                                                        |
 
 ## 12. Requirements Traceability
+
+| Requirement area                         | Supporting container(s)                                                       |
+| ---------------------------------------- | ----------------------------------------------------------------------------- |
+| Authentication and role-based access     | Web Application and API Application                                           |
+| Company profiles and opportunities       | Web Application, API Application and PostgreSQL                               |
+| Student applications and status tracking | Web Application, API Application and PostgreSQL                               |
+| Application documents                    | Web Application, API Application and Object Storage                           |
+| Placements and supervisor assignment     | Web Application, API Application and PostgreSQL                               |
+| Digital logbooks                         | Web Application, API Application, PostgreSQL and Object Storage for evidence  |
+| Logbook feedback and evaluations         | git statusWeb Application, API Application and PostgreSQL                     |
+| Department dashboards and reports        | Web Application, API Application, PostgreSQL and Background Worker            |
+| Workflow notifications                   | API Application, Redis/Job Store, Background Worker and Notification Provider |
+| Secure and restricted document access    | API Application and Object Storage                                            |
+| 500-user scalability target              | Confirm the major containers and their responsibilities.                      |
 
 | Requirement area                         | Supporting container(s)                                                             |
 | ---------------------------------------- | ----------------------------------------------------------------------------------- |
