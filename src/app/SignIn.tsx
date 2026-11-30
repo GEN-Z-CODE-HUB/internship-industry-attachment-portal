@@ -24,9 +24,9 @@ type FieldErrors = {
 
 const demoAccounts = [
   { role: "Student", email: "student@ugia.demo", password: "Student2026!", path: "/dashboard" },
-  { role: "Company", email: "company@ugia.demo", password: "Company2026!", path: "/company/dashboard" },
-  { role: "Supervisor", email: "supervisor@ugia.demo", password: "Supervisor2026!", path: "/supervisor/dashboard" },
-  { role: "Department Admin", email: "admin@ugia.demo", password: "Admin2026!", path: "/admin/dashboard" },
+  { role: "Company Representative", email: "company@ugia.demo", password: "Company2026!", path: "/company/dashboard" },
+  { role: "University Supervisor", email: "supervisor@ugia.demo", password: "Supervisor2026!", path: "/supervisor/dashboard" },
+  { role: "University Administrator", email: "admin@ugia.demo", password: "Admin2026!", path: "/admin/dashboard" },
 ] as const;
 
 export default function SignIn() {

@@ -9,46 +9,51 @@ import {
   ClipboardCheck,
   FileText,
   GraduationCap,
+  Library,
   LayoutDashboard,
   LogOut,
   Menu,
   PlusCircle,
+  RotateCcw,
   Search,
   Settings,
   Users,
   X,
 } from "lucide-react";
-import { NavLink, Outlet, useLocation } from "react-router";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import type { Role } from "./data";
 import { roleLabels } from "./data";
+import { useDemoState } from "./DemoState";
 
 const roleNav = {
   student: [
     ["Overview", "/dashboard", LayoutDashboard],
     ["Find opportunities", "/opportunities", Search],
     ["My applications", "/applications", FileText],
+    ["Interviews", "/interviews", CalendarDays],
     ["My placement", "/placement", BriefcaseBusiness],
     ["Digital logbook", "/logbook", BookOpenText],
+    ["Notifications", "/notifications", Bell],
   ],
   company: [
     ["Dashboard", "/company/dashboard", LayoutDashboard],
     ["My Internship Postings", "/company/postings", BriefcaseBusiness],
     ["Create Posting", "/company/postings/new", PlusCircle],
     ["Applications", "/company/applications", FileText],
+    ["Interviews", "/company/interviews", CalendarDays],
+    ["Formal Placements", "/company/placements", BriefcaseBusiness],
     ["Company Profile", "/company/profile", Building2],
     ["Notifications", "/company/notifications", Bell],
   ],
   supervisor: [
-    ["Overview", "/supervisor/dashboard", LayoutDashboard],
-    ["Assigned students", "/placement", Users],
-    ["Logbook reviews", "/logbook", BookOpenText],
-    ["Evaluations", "/applications", ClipboardCheck],
+    ["Dashboard", "/supervisor/dashboard", LayoutDashboard],
+    ["Company Registrations", "/supervisor/companies", Building2],
+    ["Students & Placements", "/supervisor/placements", Users],
+    ["Reports", "/supervisor/reports", FileText],
   ],
   administrator: [
-    ["Overview", "/admin/dashboard", LayoutDashboard],
-    ["Students & placements", "/placement", Users],
-    ["Companies", "/opportunities", Building2],
-    ["Programme reports", "/reports", FileText],
+    ["Dashboard", "/admin/dashboard", LayoutDashboard],
+    ["Submitted Reports", "/admin/reports", Library],
   ],
 } as const;
 
@@ -60,6 +65,8 @@ const pageTitles: Record<string, string> = {
   "/company/postings": "My internship postings",
   "/company/postings/new": "Create internship posting",
   "/company/applications": "Applications",
+  "/company/interviews": "Interviews",
+  "/company/placements": "Formal placements",
   "/company/profile": "Company profile",
   "/company/notifications": "Notifications",
   "/opportunities": "Internship opportunities",
@@ -69,6 +76,11 @@ const pageTitles: Record<string, string> = {
   "/logbook": "Digital logbook",
   "/reports": "Programme reports",
   "/notifications": "Notifications",
+  "/interviews": "Interviews",
+  "/supervisor/companies": "Company registrations",
+  "/supervisor/placements": "Students & placements",
+  "/supervisor/reports": "Reports management",
+  "/admin/reports": "Submitted reports",
 };
 
 export type OutletContext = {
@@ -77,6 +89,8 @@ export type OutletContext = {
 
 export default function Layout() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { resetDemo } = useDemoState();
   const [role, setRole] = useState<Role>(() => {
     if (location.pathname.startsWith("/company/")) return "company";
     if (location.pathname.startsWith("/supervisor/")) return "supervisor";
@@ -114,7 +128,7 @@ export default function Layout() {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          {role !== "company" && <NavLink to="/settings" className="nav-item"><Settings size={19} /><span>Settings</span></NavLink>}
+          {role === "student" && <NavLink to="/settings" className="nav-item"><Settings size={19} /><span>Settings</span></NavLink>}
           <NavLink to="/" className="nav-item logout"><LogOut size={19} /><span>Sign out</span></NavLink>
           <div className="help-card">
             <CalendarDays size={20} />
@@ -143,12 +157,19 @@ export default function Layout() {
               </button>
               {profileOpen && (
                 <div className="profile-menu">
-                  <span className="menu-heading">Preview workspace as</span>
+                  <span className="menu-heading">Demo role switcher</span>
                   {(Object.keys(roleLabels) as Role[]).map((item) => (
-                    <button key={item} className={role === item ? "selected" : ""} onClick={() => { setRole(item); setProfileOpen(false); }}>
+                    <button key={item} className={role === item ? "selected" : ""} onClick={() => {
+                      setRole(item);
+                      setProfileOpen(false);
+                      navigate(item === "student" ? "/dashboard" : item === "company" ? "/company/dashboard" : item === "supervisor" ? "/supervisor/dashboard" : "/admin/dashboard");
+                    }}>
                       <span>{roleLabels[item]}</span>{role === item && <i />}
                     </button>
                   ))}
+                  <button className="reset-demo-button" onClick={() => { resetDemo(); setProfileOpen(false); navigate("/dashboard"); }}>
+                    <span><RotateCcw size={14}/> Reset demo data</span>
+                  </button>
                 </div>
               )}
             </div>
