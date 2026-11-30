@@ -148,7 +148,7 @@ export default function Layout() {
               <Search size={17} /><input aria-label="Search portal" placeholder="Search portal..." />
               <kbd>⌘ K</kbd>
             </label>
-            <button className="icon-button notification" aria-label="Notifications"><Bell size={19} /><i /></button>
+            <button className="icon-button notification" aria-label="Notifications" onClick={() => navigate(role === "company" ? "/company/notifications" : role === "student" ? "/notifications" : role === "administrator" ? "/admin/reports" : "/supervisor/dashboard")}><Bell size={19} /><i /></button>
             <div className="profile-wrap" ref={profileRef}>
               <button className="profile-button" onClick={() => setProfileOpen((value) => !value)} aria-expanded={profileOpen}>
                 <span className="avatar">{role === "student" ? "AM" : role === "company" ? "YA" : role === "supervisor" ? "DO" : "EA"}</span>

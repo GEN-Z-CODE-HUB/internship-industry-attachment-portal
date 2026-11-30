@@ -241,7 +241,7 @@ a { color: inherit; text-decoration: none; }
 .badge-amber { color: #a75c00 !important; background: #fff4e5; }
 .badge-slate { color: #596579 !important; background: #f0f3f6; }
 
-.filter-bar { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 11px; display: flex; gap: 9px; }
+.filter-bar { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 11px; display: flex; flex-wrap: wrap; gap: 9px; }
 .search-field { height: 39px; flex: 1; min-width: 200px; border: 1px solid #dce2e9; border-radius: 7px; display: flex; align-items: center; color: #8792a3; padding: 0 11px; }
 .search-field input { width: 100%; height: 100%; border: 0; outline: 0; padding: 0 9px; background: transparent; font-size: 11px; }
 .search-field.small { max-width: 280px; height: 36px; }
@@ -497,6 +497,15 @@ form input:disabled { background: #f3f5f7; color: #7d8898; }
 .workflow-status.green { color: #08795b; background: #e8f7f2; }
 .workflow-status.amber { color: #a75c00; background: #fff4e5; }
 .workflow-status.red { color: #b42318; background: #fff0ef; }
+.workflow-status.slate { color: #536176; background: #edf0f3; }
+.table-action-group { display: flex; align-items: center; gap: 10px; }
+.full-button { width: 100%; margin-top: 10px; }
+.student-placement-summary { padding: 14px 16px; display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 12px; border: 1px solid #dce4ed; border-radius: 10px; background: white; }
+.student-placement-summary > span { width: 37px; height: 37px; border-radius: 8px; display: grid; place-items: center; color: #657286; background: #edf1f5; }
+.student-placement-summary.confirmed { border-color: #c9e7dd; background: #f7fcfa; }
+.student-placement-summary.confirmed > span { color: #08795b; background: #e3f5ef; }
+.student-placement-summary strong { color: #2c3a50; font-size: 10px; }
+.student-placement-summary p { margin: 4px 0 0; color: #788597; font-size: 8px; line-height: 1.5; }
 .table-action { border: 0; display: inline-flex; align-items: center; gap: 5px; color: #175fc5; background: transparent; font-size: 9px; font-weight: 600; white-space: nowrap; }
 .application-detail-hero { padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
 .application-detail-hero p { margin: 0; color: #748195; font-size: 9px; }
@@ -657,6 +666,8 @@ form input:disabled { background: #f3f5f7; color: #7d8898; }
   .admin-recent article { grid-template-columns: 34px 1fr 20px; }
   .admin-recent time { display: none; }
   .company-create-button { width: 100%; }
+  .student-placement-summary { grid-template-columns: 36px 1fr; }
+  .student-placement-summary .button { grid-column: 1 / 3; width: 100%; }
   .welcome-row h2, .page-intro h2 { font-size: 21px; }
   .metrics-grid.four, .metrics-grid.three { grid-template-columns: 1fr; }
   .metric-card { min-height: 95px; }

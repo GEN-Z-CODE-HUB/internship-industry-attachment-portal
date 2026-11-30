@@ -19,6 +19,7 @@ import {
   Info,
   MapPin,
   MessageSquare,
+  Pencil,
   Plus,
   Search,
   Send,
@@ -34,12 +35,14 @@ import type { DemoApplication, DemoReport } from "./DemoState";
 import { useDemoState } from "./DemoState";
 
 function Status({ children }: { children: string }) {
-  const tone = children === "Accepted" || children === "Confirmed" || children === "Passed"
+  const tone = children === "Accepted" || children === "Confirmed" || children === "Passed" || children === "Active"
     ? "green"
     : children === "Rejected" || children === "Not Passed"
       ? "red"
-      : children === "Pending Review" || children === "Under Review" || children === "Pending"
+      : children === "Pending Review" || children === "Under Review" || children === "Pending" || children === "Draft"
         ? "amber"
+        : children === "Closed"
+          ? "slate"
         : "blue";
   return <span className={`workflow-status ${tone}`}>{children}</span>;
 }
@@ -148,6 +151,32 @@ export function StudentPlacementPage() {
   const { placements } = useDemoState();
   const placement = placements.find((item) => item.student === "Ama Mensah");
   return <div className="page-stack"><section className="page-intro"><div><h2>My placement</h2><p>Formal placement information created by your host company.</p></div>{placement && <Status>{placement.status}</Status>}</section>{placement ? <><section className="card placement-detail"><span className="company-logo xl">mP</span><div><span>HOST COMPANY</span><h2>{placement.company}</h2><p>{placement.position}</p></div><Status>{placement.status}</Status></section><section className="card detail-list"><h3>Placement details</h3><dl><div><dt>Start date</dt><dd>{placement.startDate}</dd></div><div><dt>End date</dt><dd>{placement.endDate}</dd></div><div><dt>Placement status</dt><dd>{placement.status}</dd></div><div><dt>Instructions</dt><dd>{placement.instructions}</dd></div></dl><div className="information-note"><Info size={18}/><p>This formal placement was created by the Company Representative after the interview process.</p></div></section></> : <EmptyState icon={BriefcaseBusiness} title="No formal placement yet" copy="An accepted application is not a placement. Your formal placement will appear here only after the company completes the interview process and explicitly creates it." action={<Link className="button secondary" to="/applications">View application progress</Link>}/>}</div>;
+}
+
+const companyPostings = [
+  { id: "software-engineering", title: "Software Engineering Intern", applications: 42, deadline: "18 Jun 2026", status: "Active", location: "East Legon, Accra", openings: 3 },
+  { id: "product-design", title: "Product Design Intern", applications: 31, deadline: "22 Jun 2026", status: "Active", location: "East Legon, Accra", openings: 2 },
+  { id: "data-analytics", title: "Data Analytics Intern", applications: 28, deadline: "30 Jun 2026", status: "Active", location: "East Legon, Accra", openings: 2 },
+  { id: "quality-assurance", title: "Quality Assurance Intern", applications: 19, deadline: "12 Jun 2026", status: "Closed", location: "East Legon, Accra", openings: 1 },
+  { id: "product-operations", title: "Product Operations Intern", applications: 0, deadline: "15 Jul 2026", status: "Draft", location: "Accra", openings: 2 },
+];
+
+export function CompanyPostingsPage() {
+  const [tab, setTab] = useState("All");
+  const [query, setQuery] = useState("");
+  const filtered = companyPostings.filter((posting) => (tab === "All" || posting.status === tab) && posting.title.toLowerCase().includes(query.toLowerCase()));
+  return <div className="page-stack"><section className="page-intro"><div><h2>Internship postings</h2><p>Create, publish and manage your company’s internship opportunities.</p></div><Link className="button primary" to="/company/postings/new"><Plus size={16}/> Create posting</Link></section><section className="metrics-grid four"><article className="metric-card"><span className="metric-icon"><BriefcaseBusiness size={20}/></span><div className="metric-meta"><span>All Postings</span><strong>{companyPostings.length}</strong><small>Across all statuses</small></div></article><article className="metric-card"><span className="metric-icon tone-green"><CheckCircle2 size={20}/></span><div className="metric-meta"><span>Active</span><strong>3</strong><small>Accepting applications</small></div></article><article className="metric-card"><span className="metric-icon tone-amber"><FileText size={20}/></span><div className="metric-meta"><span>Drafts</span><strong>1</strong><small>Not visible to students</small></div></article><article className="metric-card"><span className="metric-icon tone-blue"><Clock3 size={20}/></span><div className="metric-meta"><span>Closed</span><strong>1</strong><small>Application period ended</small></div></article></section><div className="workflow-tabs">{["All","Active","Draft","Closed"].map((item)=><button key={item} className={tab===item?"active":""} onClick={()=>setTab(item)}>{item} <b>{item==="All"?5:item==="Active"?3:1}</b></button>)}</div><div className="filter-bar"><label className="search-field"><Search size={17}/><input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Search internship postings..."/></label><select aria-label="Sort postings"><option>Most recent</option><option>Deadline soonest</option><option>Most applications</option></select></div><section className="card workflow-table-card"><div className="responsive-table"><table><thead><tr><th>Position</th><th>Applications</th><th>Openings</th><th>Deadline</th><th>Status</th><th></th></tr></thead><tbody>{filtered.map((posting)=><tr key={posting.id}><td><strong>{posting.title}</strong><span>{posting.location}</span></td><td>{posting.applications}</td><td>{posting.openings}</td><td>{posting.deadline}</td><td><Status>{posting.status}</Status></td><td><div className="table-action-group"><Link className="table-action" to={`/company/postings/${posting.id}`}>View</Link><Link className="table-action" to={`/company/postings/${posting.id}/edit`}><Pencil size={13}/> Edit</Link></div></td></tr>)}</tbody></table></div>{!filtered.length&&<EmptyState icon={Search} title="No postings found" copy="Try another status tab or search term."/>}</section></div>;
+}
+
+export function CompanyPostingDetailsPage() {
+  const { id } = useParams();
+  const location = useLocation();
+  const editing = location.pathname.endsWith("/edit");
+  const posting = companyPostings.find((item) => item.id === id) || companyPostings[0];
+  const [saved, setSaved] = useState(false);
+  const [postingStatus, setPostingStatus] = useState(posting.status);
+  if (editing) return <div className="page-stack narrow-workflow"><div className="breadcrumb"><Link to={`/company/postings/${posting.id}`}><ArrowLeft size={14}/> Posting details</Link><ChevronRight size={13}/><span>Edit</span></div>{saved&&<div className="auth-alert info" role="status"><CheckCircle2 size={18}/><div><strong>Posting updated</strong><p>Your changes have been saved successfully.</p></div></div>}<section className="card posting-form-card"><div className="workflow-heading"><span>EDIT POSTING</span><h2>{posting.title}</h2><p>Update the opportunity information and publishing details.</p></div><form onSubmit={(event)=>{event.preventDefault();setSaved(true)}}><label>Position title<input required defaultValue={posting.title}/></label><label>Opportunity description<textarea required rows={5} defaultValue="Join mPharma’s engineering team and contribute to digital products that improve access to healthcare across Africa."/></label><label>Responsibilities<textarea required rows={5} defaultValue="Support feature delivery, test implementations, document progress and participate in engineering planning sessions."/></label><label>Requirements<textarea required rows={5} defaultValue="Current Computer Science or Information Technology student with foundational JavaScript and web development knowledge."/></label><div className="form-row"><label>Number of positions<input type="number" min="1" defaultValue={posting.openings}/></label><label>Application deadline<input type="date" defaultValue="2026-06-18"/></label></div><label>Location<input defaultValue={posting.location}/></label><div className="workflow-actions"><Link className="button secondary" to={`/company/postings/${posting.id}`}>Cancel</Link><button className="button primary">Save changes</button></div></form></section></div>;
+  return <div className="page-stack workflow-page"><div className="breadcrumb"><Link to="/company/postings"><ArrowLeft size={14}/> Internship postings</Link><ChevronRight size={13}/><span>{posting.title}</span></div>{postingStatus==="Closed"&&posting.status!=="Closed"&&<div className="auth-alert info" role="status"><CheckCircle2 size={18}/><div><strong>Posting closed</strong><p>The opportunity is no longer accepting applications.</p></div></div>}<section className="card application-detail-hero"><div><span>INTERNSHIP POSTING</span><h2>{posting.title}</h2><p>mPharma Ghana · {posting.location}</p></div><Status>{postingStatus}</Status></section><div className="workflow-two-column"><section className="card rich-content"><h3>Opportunity description</h3><p>Join mPharma’s product and engineering organisation to contribute to practical healthcare technology projects while learning from experienced professionals.</p><h3>Responsibilities</h3><ul><li>Support assigned feature and quality-improvement work.</li><li>Participate in planning, documentation and team reviews.</li><li>Research implementation options and communicate progress.</li></ul><h3>Requirements</h3><ul><li>Current Computer Science or Information Technology student.</li><li>Foundational JavaScript, web development and Git knowledge.</li><li>Strong communication and collaboration skills.</li></ul></section><aside className="card opportunity-facts"><h3>Posting information</h3><dl><div><dt>Applications</dt><dd>{posting.applications}</dd></div><div><dt>Available positions</dt><dd>{posting.openings}</dd></div><div><dt>Deadline</dt><dd>{posting.deadline}</dd></div><div><dt>Status</dt><dd>{postingStatus}</dd></div></dl><Link className="button primary full-button" to={`/company/postings/${posting.id}/edit`}><Pencil size={15}/> Edit posting</Link>{postingStatus==="Active"&&<button className="button secondary full-button" onClick={()=>setPostingStatus("Closed")}>Close posting</button>}</aside></div></div>;
 }
 
 export function CompanyApplicationsPage() {

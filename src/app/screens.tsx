@@ -23,6 +23,7 @@ import {
   MapPin,
   MessageSquare,
   MoreHorizontal,
+  Pencil,
   Plus,
   Search,
   Send,
@@ -60,12 +61,13 @@ function SectionHeader({ title, eyebrow, action }: { title: string; eyebrow?: st
 
 export function Dashboard() {
   const { role } = useOutletContext<OutletContext>();
-  const { applications: demoApplications } = useDemoState();
+  const { applications: demoApplications, placements } = useDemoState();
   if (role === "company") return <CompanyDashboard />;
   const studentApplications = demoApplications.filter((item) => item.student === "Ama Mensah");
   const pending = studentApplications.filter((item) => item.status === "Submitted" || item.status === "Under Review").length;
   const accepted = studentApplications.filter((item) => item.status === "Accepted").length;
   const rejected = studentApplications.filter((item) => item.status === "Rejected").length;
+  const currentPlacement = placements.find((item) => item.student === "Ama Mensah");
 
   return (
     <div className="page-stack">
@@ -78,6 +80,11 @@ export function Dashboard() {
         <MetricCard icon={Clock3} label="Pending Applications" value={String(pending)} note="Submitted or under review" tone="amber" />
         <MetricCard icon={CheckCircle2} label="Accepted Applications" value={String(accepted)} note="Interview may be required" tone="green" />
         <MetricCard icon={CircleAlert} label="Rejected Applications" value={String(rejected)} note="Completed decisions" tone="blue" />
+      </section>
+      <section className={`student-placement-summary ${currentPlacement ? "confirmed" : ""}`}>
+        <span><BriefcaseBusiness size={19}/></span>
+        <div><strong>{currentPlacement ? "Formal placement confirmed" : "No formal placement yet"}</strong><p>{currentPlacement ? `${currentPlacement.position} · ${currentPlacement.company} · ${currentPlacement.startDate}–${currentPlacement.endDate}` : "Application acceptance is not a placement. Confirmed details will appear after a company explicitly creates one."}</p></div>
+        <Link className="button secondary" to="/placement">View placement</Link>
       </section>
 
       <section className="dashboard-grid">
@@ -218,14 +225,28 @@ export function Opportunities() {
   const { role } = useOutletContext<OutletContext>();
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState("All work modes");
-  const filtered = useMemo(() => opportunities.filter((item) => `${item.title} ${item.company} ${item.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase()) && (mode === "All work modes" || item.mode === mode)), [query, mode]);
+  const [category, setCategory] = useState("All categories");
+  const [location, setLocation] = useState("All locations");
+  const [deadline, setDeadline] = useState("Any deadline");
+  const filtered = useMemo(() => opportunities.filter((item) => {
+    const searchable = `${item.title} ${item.company} ${item.tags.join(" ")}`.toLowerCase();
+    const categoryMatch = category === "All categories"
+      || (category === "Software & IT" && item.tags.some((tag) => ["React", "TypeScript", "JavaScript", "CSS", "Git", "Linux", "Networking", "Security"].includes(tag)))
+      || (category === "Design" && item.tags.includes("Figma"))
+      || (category === "Data & Analytics" && item.tags.some((tag) => ["Python", "Power BI", "SQL"].includes(tag)));
+    const locationMatch = location === "All locations" || item.location.includes(location);
+    const deadlineMatch = deadline === "Any deadline" || (deadline === "Closing this month" && item.deadline.includes("Jun")) || (deadline === "Closing in July" && item.deadline.includes("Jul"));
+    return searchable.includes(query.toLowerCase()) && (mode === "All work modes" || item.mode === mode) && categoryMatch && locationMatch && deadlineMatch;
+  }), [query, mode, category, location, deadline]);
   return (
     <div className="page-stack">
       <section className="page-intro"><div><h2>{role === "company" ? "Manage opportunities" : role === "administrator" ? "Partner companies & opportunities" : "Discover your next opportunity"}</h2><p>{role === "company" ? "Create, publish and monitor your open internship roles." : "Explore verified internships from organisations across Ghana."}</p></div>{role === "company" && <button className="button primary"><Plus size={17}/> New opportunity</button>}</section>
       <div className="filter-bar">
         <label className="search-field"><Search size={18}/><input value={query} onChange={(e)=>setQuery(e.target.value)} placeholder="Search roles, companies or skills..." /></label>
+        <select value={category} onChange={(e)=>setCategory(e.target.value)} aria-label="Category"><option>All categories</option><option>Software & IT</option><option>Design</option><option>Data & Analytics</option></select>
+        <select value={location} onChange={(e)=>setLocation(e.target.value)} aria-label="Location"><option>All locations</option><option>Accra</option><option>Takoradi</option></select>
         <select value={mode} onChange={(e)=>setMode(e.target.value)} aria-label="Work mode"><option>All work modes</option><option>On-site</option><option>Hybrid</option><option>Remote</option></select>
-        <button className="button secondary"><SlidersHorizontal size={17}/> More filters</button>
+        <select value={deadline} onChange={(e)=>setDeadline(e.target.value)} aria-label="Application deadline"><option>Any deadline</option><option>Closing this month</option><option>Closing in July</option></select>
       </div>
       <div className="results-line"><span><strong>{filtered.length}</strong> opportunities found</span><button>Most relevant <ChevronDown size={15}/></button></div>
       <section className="opportunity-list">
@@ -236,7 +257,7 @@ export function Opportunities() {
             <div className="opportunity-side"><span>Applications close</span><strong>{item.deadline}</strong><small>{item.applicants} applicants</small><Link to={role === "company" ? `/opportunities/${item.id}` : `/opportunities/${item.id}`} className="button primary">{role === "company" ? "View posting" : "View opportunity"} <ArrowRight size={16}/></Link></div>
           </article>
         ))}
-        {!filtered.length && <div className="empty-state"><Search size={28}/><h3>No opportunities match those filters</h3><p>Try a broader keyword or clear your work mode filter.</p><button className="button secondary" onClick={()=>{setQuery("");setMode("All work modes")}}>Clear filters</button></div>}
+        {!filtered.length && <div className="empty-state"><Search size={28}/><h3>No opportunities match those filters</h3><p>Try a broader keyword or reset the discovery filters.</p><button className="button secondary" onClick={()=>{setQuery("");setMode("All work modes");setCategory("All categories");setLocation("All locations");setDeadline("Any deadline")}}>Clear filters</button></div>}
       </section>
     </div>
   );
@@ -244,12 +265,38 @@ export function Opportunities() {
 
 export function Logbook() {
   const [modal, setModal] = useState(false);
-  const entries = [["Week 2 · Day 3","10 Jun 2026","User research synthesis and affinity mapping","Draft"],["Week 2 · Day 2","09 Jun 2026","Wireframing the merchant dashboard","Saved"],["Week 2 · Day 1","08 Jun 2026","Design system onboarding and product review","Saved"],["Week 1 · Day 5","05 Jun 2026","Usability testing observation session","Saved"]];
+  const [entries, setEntries] = useState([
+    { period: "Week 2 · Day 3", date: "10 Jun 2026", title: "User research synthesis and affinity mapping", details: "Worked with the product team to synthesise research findings and document key learning outcomes.", status: "Draft" },
+    { period: "Week 2 · Day 2", date: "09 Jun 2026", title: "Wireframing the merchant dashboard", details: "Created responsive wireframes and documented design decisions with the product team.", status: "Saved" },
+    { period: "Week 2 · Day 1", date: "08 Jun 2026", title: "Design system onboarding and product review", details: "Reviewed interface standards, reusable components and accessibility requirements.", status: "Saved" },
+    { period: "Week 1 · Day 5", date: "05 Jun 2026", title: "Usability testing observation session", details: "Observed a moderated usability session and summarised participant feedback.", status: "Saved" },
+  ]);
+  const [editing, setEditing] = useState<number | null>(null);
+  const [entryTitle, setEntryTitle] = useState("");
+  const [entryDetails, setEntryDetails] = useState("");
+  const [savedNotice, setSavedNotice] = useState("");
+  const openEntry = (index: number | null) => {
+    setEditing(index);
+    setEntryTitle(index === null ? "" : entries[index].title);
+    setEntryDetails(index === null ? "" : entries[index].details);
+    setModal(true);
+  };
+  const saveEntry = (draft = false) => {
+    if (!entryTitle.trim() || !entryDetails.trim()) return;
+    if (editing === null) {
+      setEntries((current) => [{ period: "Week 2 · Day 4", date: "11 Jun 2026", title: entryTitle, details: entryDetails, status: draft ? "Draft" : "Saved" }, ...current]);
+    } else {
+      setEntries((current) => current.map((entry, index) => index === editing ? { ...entry, title: entryTitle, details: entryDetails, status: draft ? "Draft" : "Saved" } : entry));
+    }
+    setSavedNotice(draft ? "Logbook draft saved." : "Logbook entry saved.");
+    setModal(false);
+  };
   return (
-    <div className="page-stack"><section className="page-intro"><div><h2>Your internship logbook</h2><p>Record daily activities and learning experiences throughout your placement.</p></div><button className="button primary" onClick={()=>setModal(true)}><Plus size={17}/> Add entry</button></section>
-      <section className="metrics-grid three"><MetricCard icon={BookOpenText} label="Total entries" value="6" note="Across 2 weeks"/><MetricCard icon={CheckCircle2} label="Saved entries" value="5" note="In your logbook" tone="green"/><MetricCard icon={Clock3} label="Drafts" value="1" note="Continue editing" tone="amber"/></section>
-      <section className="card logbook-card"><div className="logbook-head"><div><button className="icon-button"><ChevronLeft size={18}/></button><strong>June 2026</strong><button className="icon-button"><ChevronRight size={18}/></button></div><button className="button tertiary"><CalendarDays size={16}/> Calendar view</button></div><div className="entry-list">{entries.map((entry)=><article key={entry[0]}><div className={`entry-status ${entry[3].toLowerCase()}`}>{entry[3]==="Saved"?<Check size={16}/>:<FileText size={15}/>}</div><div><span>{entry[0]} · {entry[1]}</span><h3>{entry[2]}</h3><p>Worked with the product team and documented key learnings, decisions and follow-up actions from the session.</p><div className="tag-row"><Badge>Product design</Badge><Badge>Collaboration</Badge></div></div><div><Badge tone={entry[3]==="Saved"?"green":"slate"}>{entry[3]}</Badge><button className="more-button"><MoreHorizontal size={18}/></button></div></article>)}</div></section>
-      {modal&&<div className="modal-layer" role="dialog" aria-modal="true" aria-labelledby="entry-title"><button className="modal-backdrop" onClick={()=>setModal(false)} aria-label="Close modal"/><div className="modal"><div className="modal-header"><div><span>LOGBOOK ENTRY</span><h2 id="entry-title">Add today’s activity</h2></div><button onClick={()=>setModal(false)}><X size={20}/></button></div><form onSubmit={(e)=>{e.preventDefault();setModal(false)}}><label>Date<input type="date" defaultValue="2026-06-10"/></label><label>Activity title<input required placeholder="What did you work on?"/></label><label>Activities and key learnings<textarea required rows={5} placeholder="Describe your tasks, outcomes and what you learned..."/></label><div className="form-row"><label>Hours spent<input type="number" min="1" max="12" defaultValue="8"/></label><label>Category<select><option>Product design</option><option>Software development</option><option>Research</option><option>Meetings</option></select></label></div><div className="modal-actions"><button type="button" className="button secondary" onClick={()=>setModal(false)}>Save as draft</button><button className="button primary">Save entry</button></div></form></div></div>}
+    <div className="page-stack"><section className="page-intro"><div><h2>Your internship logbook</h2><p>Record daily activities and learning experiences throughout your placement.</p></div><button className="button primary" onClick={()=>openEntry(null)}><Plus size={17}/> Add entry</button></section>
+      {savedNotice && <div className="auth-alert info" role="status"><CheckCircle2 size={18}/><div><strong>Saved successfully</strong><p>{savedNotice}</p></div></div>}
+      <section className="metrics-grid three"><MetricCard icon={BookOpenText} label="Total entries" value={String(entries.length)} note="Across 2 weeks"/><MetricCard icon={CheckCircle2} label="Saved entries" value={String(entries.filter((entry)=>entry.status==="Saved").length)} note="In your logbook" tone="green"/><MetricCard icon={Clock3} label="Drafts" value={String(entries.filter((entry)=>entry.status==="Draft").length)} note="Continue editing" tone="amber"/></section>
+      <section className="card logbook-card"><div className="logbook-head"><div><button className="icon-button"><ChevronLeft size={18}/></button><strong>June 2026</strong><button className="icon-button"><ChevronRight size={18}/></button></div><button className="button tertiary"><CalendarDays size={16}/> Calendar view</button></div><div className="entry-list">{entries.map((entry,index)=><article key={`${entry.date}-${entry.title}`}><div className={`entry-status ${entry.status.toLowerCase()}`}>{entry.status==="Saved"?<Check size={16}/>:<FileText size={15}/>}</div><div><span>{entry.period} · {entry.date}</span><h3>{entry.title}</h3><p>{entry.details}</p><div className="tag-row"><Badge>Product design</Badge><Badge>Collaboration</Badge></div></div><div><Badge tone={entry.status==="Saved"?"green":"slate"}>{entry.status}</Badge><button className="more-button" onClick={()=>openEntry(index)} aria-label={`Edit ${entry.title}`}><Pencil size={16}/></button></div></article>)}</div></section>
+      {modal&&<div className="modal-layer" role="dialog" aria-modal="true" aria-labelledby="entry-title"><button className="modal-backdrop" onClick={()=>setModal(false)} aria-label="Close modal"/><div className="modal"><div className="modal-header"><div><span>LOGBOOK ENTRY</span><h2 id="entry-title">{editing === null ? "Add today’s activity" : "Edit logbook entry"}</h2></div><button onClick={()=>setModal(false)}><X size={20}/></button></div><form onSubmit={(e)=>{e.preventDefault();saveEntry(false)}}><label>Date<input type="date" defaultValue="2026-06-10"/></label><label>Activity title<input required value={entryTitle} onChange={(event)=>setEntryTitle(event.target.value)} placeholder="What did you work on?"/></label><label>Activities and key learnings<textarea required rows={5} value={entryDetails} onChange={(event)=>setEntryDetails(event.target.value)} placeholder="Describe your tasks, outcomes and what you learned..."/></label><div className="form-row"><label>Hours spent<input type="number" min="1" max="12" defaultValue="8"/></label><label>Category<select><option>Product design</option><option>Software development</option><option>Research</option><option>Meetings</option></select></label></div><div className="modal-actions"><button type="button" className="button secondary" onClick={()=>saveEntry(true)}>Save as draft</button><button className="button primary">Save entry</button></div></form></div></div>}
     </div>
   );
 }
@@ -303,10 +350,11 @@ export function NotificationsPage() {
 
 export function Settings() {
   const { role } = useOutletContext<OutletContext>();
+  const [profileSaved, setProfileSaved] = useState(false);
   if (role === "company") {
-    return <div className="page-stack narrow"><section className="page-intro"><div><h2>Company profile</h2><p>Manage the organisation details students see on internship postings.</p></div><Badge tone="green">Confirmed</Badge></section><div className="information-note"><ShieldCheck size={18}/><p>Registration confirmed by a University Supervisor. Your opportunities can display verified status.</p></div><section className="card settings-card"><SectionHeader title="Organisation details" eyebrow="COMPANY PROFILE"/><div className="profile-editor"><span className="company-logo xl">mP</span><div><button className="button secondary">Change logo</button><small>PNG or JPG. Recommended size: 400 × 400 px.</small></div></div><form><label>Company name<input defaultValue="mPharma Ghana"/></label><div className="form-row"><label>Industry<input defaultValue="Health technology"/></label><label>Registration number<input defaultValue="CS0987652018"/></label></div><label>Company description<textarea rows={5} defaultValue="mPharma is a health technology company improving access to affordable healthcare across Africa."/></label><div className="form-row"><label>Company email<input type="email" defaultValue="careers@mpharma.com"/></label><label>Phone number<input defaultValue="+233 30 290 4475"/></label></div><div className="form-row"><label>Website<input defaultValue="https://mpharma.com"/></label><label>Office location<input defaultValue="East Legon, Accra"/></label></div><button className="button primary">Save company profile</button></form></section></div>;
+    return <div className="page-stack narrow"><section className="page-intro"><div><h2>Company profile</h2><p>Manage the organisation details students see on internship postings.</p></div><Badge tone="green">Confirmed</Badge></section>{profileSaved&&<div className="auth-alert info" role="status"><CheckCircle2 size={18}/><div><strong>Profile updated</strong><p>Your company information has been saved.</p></div></div>}<div className="information-note"><ShieldCheck size={18}/><p>Registration confirmed by a University Supervisor. Your opportunities can display verified status.</p></div><section className="card settings-card"><SectionHeader title="Organisation details" eyebrow="COMPANY PROFILE"/><div className="profile-editor"><span className="company-logo xl">mP</span><div><button className="button secondary">Change logo</button><small>PNG or JPG. Recommended size: 400 × 400 px.</small></div></div><form onSubmit={(event)=>{event.preventDefault();setProfileSaved(true)}}><label>Company name<input defaultValue="mPharma Ghana"/></label><div className="form-row"><label>Industry<input defaultValue="Health technology"/></label><label>Registration number<input defaultValue="CS0987652018"/></label></div><label>Company description<textarea rows={5} defaultValue="mPharma is a health technology company improving access to affordable healthcare across Africa."/></label><div className="form-row"><label>Company email<input type="email" defaultValue="careers@mpharma.com"/></label><label>Phone number<input defaultValue="+233 30 290 4475"/></label></div><div className="form-row"><label>Website<input defaultValue="https://mpharma.com"/></label><label>Office location<input defaultValue="East Legon, Accra"/></label></div><button className="button primary">Save company profile</button></form></section></div>;
   }
-  return <div className="page-stack narrow"><section className="page-intro"><div><h2>Account settings</h2><p>Manage your profile, communication preferences and account security.</p></div></section><section className="card settings-card"><SectionHeader title="Profile details" eyebrow="PERSONAL INFORMATION"/><div className="profile-editor"><span className="avatar large-avatar">AM</span><div><button className="button secondary">Change photo</button><small>JPG or PNG. Maximum 2 MB.</small></div></div><form><div className="form-row"><label>First name<input defaultValue="Ama"/></label><label>Last name<input defaultValue="Mensah"/></label></div><label>Email address<input type="email" defaultValue="ama.mensah@st.ug.edu.gh"/></label><label>Programme<input defaultValue="BSc Computer Science" disabled/></label><button className="button primary">Save changes</button></form></section></div>;
+  return <div className="page-stack narrow"><section className="page-intro"><div><h2>Account settings</h2><p>Manage your profile, communication preferences and account security.</p></div></section>{profileSaved&&<div className="auth-alert info" role="status"><CheckCircle2 size={18}/><div><strong>Profile updated</strong><p>Your personal information has been saved.</p></div></div>}<section className="card settings-card"><SectionHeader title="Profile details" eyebrow="PERSONAL INFORMATION"/><div className="profile-editor"><span className="avatar large-avatar">AM</span><div><button className="button secondary">Change photo</button><small>JPG or PNG. Maximum 2 MB.</small></div></div><form onSubmit={(event)=>{event.preventDefault();setProfileSaved(true)}}><div className="form-row"><label>First name<input defaultValue="Ama"/></label><label>Last name<input defaultValue="Mensah"/></label></div><label>Email address<input type="email" defaultValue="ama.mensah@st.ug.edu.gh"/></label><label>Programme<input defaultValue="BSc Computer Science" disabled/></label><button className="button primary">Save changes</button></form></section></div>;
 }
 
 export function NotFound() {
