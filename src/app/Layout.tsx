@@ -14,7 +14,6 @@ import {
   LogOut,
   Menu,
   PlusCircle,
-  RotateCcw,
   Search,
   Settings,
   Users,
@@ -23,7 +22,6 @@ import {
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import type { Role } from "./data";
 import { roleLabels } from "./data";
-import { useDemoState } from "./DemoState";
 
 const roleNav = {
   student: [
@@ -90,13 +88,12 @@ export type OutletContext = {
 export default function Layout() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { resetDemo } = useDemoState();
-  const [role, setRole] = useState<Role>(() => {
+  const role: Role = (() => {
     if (location.pathname.startsWith("/company/")) return "company";
     if (location.pathname.startsWith("/supervisor/")) return "supervisor";
     if (location.pathname.startsWith("/admin/")) return "administrator";
     return "student";
-  });
+  })();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
@@ -157,19 +154,9 @@ export default function Layout() {
               </button>
               {profileOpen && (
                 <div className="profile-menu">
-                  <span className="menu-heading">Demo role switcher</span>
-                  {(Object.keys(roleLabels) as Role[]).map((item) => (
-                    <button key={item} className={role === item ? "selected" : ""} onClick={() => {
-                      setRole(item);
-                      setProfileOpen(false);
-                      navigate(item === "student" ? "/dashboard" : item === "company" ? "/company/dashboard" : item === "supervisor" ? "/supervisor/dashboard" : "/admin/dashboard");
-                    }}>
-                      <span>{roleLabels[item]}</span>{role === item && <i />}
-                    </button>
-                  ))}
-                  <button className="reset-demo-button" onClick={() => { resetDemo(); setProfileOpen(false); navigate("/dashboard"); }}>
-                    <span><RotateCcw size={14}/> Reset demo data</span>
-                  </button>
+                  <span className="menu-heading">{roleLabels[role]}</span>
+                  {(role === "student" || role === "company") && <button onClick={() => { setProfileOpen(false); navigate(role === "company" ? "/company/profile" : "/settings"); }}><span>Account profile</span></button>}
+                  <button onClick={() => { setProfileOpen(false); navigate("/"); }}><span>Sign out</span></button>
                 </div>
               )}
             </div>

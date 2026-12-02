@@ -11,26 +11,16 @@ import {
   GraduationCap,
   LockKeyhole,
   Mail,
-  KeyRound,
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { useNavigate } from "react-router";
 
 type FieldErrors = {
   email?: string;
   password?: string;
 };
 
-const demoAccounts = [
-  { role: "Student", email: "student@ugia.demo", password: "Student2026!", path: "/dashboard" },
-  { role: "Company Representative", email: "company@ugia.demo", password: "Company2026!", path: "/company/dashboard" },
-  { role: "University Supervisor", email: "supervisor@ugia.demo", password: "Supervisor2026!", path: "/supervisor/dashboard" },
-  { role: "University Administrator", email: "admin@ugia.demo", password: "Admin2026!", path: "/admin/dashboard" },
-] as const;
-
 export default function SignIn() {
-  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -59,11 +49,6 @@ export default function SignIn() {
       return;
     }
 
-    const account = demoAccounts.find((item) => item.email === email.trim().toLowerCase() && item.password === password);
-    if (account) {
-      navigate(account.path);
-      return;
-    }
     setAuthError("We couldn't sign you in with those details. Check your email and password, then try again.");
   };
 
@@ -209,28 +194,6 @@ export default function SignIn() {
               <p><strong>Need access to the portal?</strong> Accounts are provisioned by your department or organisation. <a href="mailto:internships@ug.edu.gh">Contact the department</a> for assistance.</p>
             </div>
 
-            <div className="demo-access">
-              <div className="demo-access-heading">
-                <span><KeyRound size={16} /></span>
-                <div><strong>Temporary preview accounts</strong><small>Select an account to fill its sign-in details.</small></div>
-              </div>
-              <div className="demo-account-grid">
-                {demoAccounts.map((account) => (
-                  <button
-                    type="button"
-                    key={account.role}
-                    onClick={() => {
-                      setEmail(account.email);
-                      setPassword(account.password);
-                      setErrors({});
-                      clearAuthState();
-                    }}
-                  >
-                    <span>{account.role}</span><small>{account.email}</small>
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
 
           <footer className="auth-panel-footer">
