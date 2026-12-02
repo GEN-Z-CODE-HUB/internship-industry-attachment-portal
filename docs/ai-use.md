@@ -389,3 +389,44 @@ The existing measurable targets were retained:
 ### 4. Modifications and Limitations
 
 Additional usability, accessibility, background-task, and permission-testing criteria were identified as proposed targets because the requirements document does not specify numerical acceptance criteria for every quality attribute.
+
+## AI-Assisted Contribution Record — Issue #27: System Availability Estimate
+
+### Task
+
+Prepared `docs/architecture/availability-estimate.md` for M2-06, covering availability concepts, the 99.5% target, monthly and operating-hour downtime calculations, measurement period, critical components, external dependencies, failure scenarios, recovery, redundancy, monitoring, assumptions, and limitations.
+
+### AI Tool
+
+GitHub Copilot.
+
+### Prompt Summary
+
+Draft a repository-grounded availability estimate using the existing requirements and architecture documents, and to align the work with the issue acceptance criteria and contribution guide.
+
+### Generated Content
+
+The AI drafted:
+
+- A 99.5% monthly availability proposal for university operating hours.
+- A monthly operating-hour downtime estimate.
+- Availability measurement methodology and a 5-minute `/health` check.
+- Critical components and external dependency analysis.
+- Failure scenarios and recovery requirements.
+- RPO, RTO, backup, redundancy, and monitoring considerations.
+- Assumptions, limitations, team-review questions, and acceptance criteria.
+
+### Manual Modifications
+
+This document was reviewed to check and change the target, measurement window, downtime calculations, component list, and recovery assumptions.
+
+### Verification
+
+- [ ] Compared the estimate with NFR-02 and NFR-04 in `docs/requirements.md`.
+- [ ] Verified the 99.5% operating-hour downtime calculation.
+- [ ] Confirmed the measurement period and planned-maintenance policy.
+- [ ] Reviewed critical components and external dependencies against the C4 and context documents.
+- [ ] Verified backup, RPO, RTO, monitoring, and recovery statements.
+- [ ] Added or corrected any team decisions that differ from the draft.
+- [ ] Checked Markdown formatting and relative file references.
+- [ ] Presented the estimate to the team for discussion.
