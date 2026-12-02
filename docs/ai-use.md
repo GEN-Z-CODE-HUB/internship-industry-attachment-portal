@@ -430,6 +430,7 @@ This document was reviewed to check and change the target, measurement window, d
 - [ ] Added or corrected any team decisions that differ from the draft.
 - [ ] Checked Markdown formatting and relative file references.
 - [ ] Presented the estimate to the team for discussion.
+<<<<<<< HEAD
 
 ## AI-Assisted Contribution Record — Issue #28: Coding Standards and Quality Tooling
 
@@ -484,3 +485,5 @@ Before submission, the team verified the following:
 - [ ] Existing placeholders and source structure are handled appropriately.
 - [ ] Documentation is readable and technically accurate.
 - [ ] AI-generated content was reviewed before submission.
+=======
+>>>>>>> 086b26868dd022c93fd20bbca5c0fd66dadb242e
