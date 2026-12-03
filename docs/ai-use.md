@@ -430,3 +430,60 @@ This document was reviewed to check and change the target, measurement window, d
 - [ ] Added or corrected any team decisions that differ from the draft.
 - [ ] Checked Markdown formatting and relative file references.
 - [ ] Presented the estimate to the team for discussion.
+<<<<<<< HEAD
+
+## AI-Assisted Contribution Record — Issue #28: Coding Standards and Quality Tooling
+
+### Task
+
+Prepare the M3-01 coding standards contribution for Issue #28:
+
+- Document frontend and backend conventions.
+- Select and configure linting and formatting tools.
+- Add documented commands for code-quality checks.
+- Ensure the guidance matches the repository's current structure.
+
+### AI Tool
+
+GitHub Copilot.
+
+### Prompt Summary
+
+Asked GitHub Copilot to draft repository-grounded coding standards for React, TypeScript, and FastAPI/Python, including naming conventions, file organisation, component structure, error handling, documentation, linting, formatting, testing, and pull-request workflows.
+
+### Generated Content
+
+AI assistance was used to prepare:
+
+- `docs/CODING_STANDARDS.md`.
+- ESLint and Prettier configuration guidance.
+- npm scripts for frontend linting, formatting, and type checking.
+- Ruff and optional Mypy/Pytest configuration.
+- Backend formatting and lint commands.
+- Pull-request and CI verification instructions.
+- Security, testing, exception, and documentation practices.
+
+### Manual Review and Modifications
+
+Before submission, the team verified the following:
+
+- Verify that no frontend or backend implementation files have been overlooked.
+- Confirm that proposed package names and scripts match the final project structure.
+- Ensure only supported ESLint configuration syntax is committed.
+- Validate that Ruff and Prettier settings are compatible with the repository.
+- Remove or adjust instructions that do not correspond to the implemented codebase.
+- Test every documented command locally.
+- Record the actual configuration files and versions added.
+
+### Verification
+
+- [ ] `docs/CODING_STANDARDS.md` contains the required standards.
+- [ ] Frontend linting and formatting tools are configured.
+- [ ] Backend linting and formatting tools are configured.
+- [ ] npm scripts are documented and execute successfully.
+- [ ] Backend commands execute without configuration errors.
+- [ ] Existing placeholders and source structure are handled appropriately.
+- [ ] Documentation is readable and technically accurate.
+- [ ] AI-generated content was reviewed before submission.
+=======
+>>>>>>> 086b26868dd022c93fd20bbca5c0fd66dadb242e
