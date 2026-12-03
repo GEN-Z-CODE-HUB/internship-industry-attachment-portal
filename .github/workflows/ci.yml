@@ -1,1 +1,51 @@
 
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-analysis:
+    name: Static analysis
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run SonarCloud
+        if: ${{ secrets.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  radon:
+    name: Radon Python complexity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Radon when Python exists
+        shell: bash
+        run: |
+          if find src tests -name "*.py" -print -quit 2>/dev/null | grep -q .; then
+            python -m pip install radon
+            radon cc -s -j src tests > radon-cyclomatic.json
+            radon mi -s -j src tests > radon-maintainability.json
+          else
+            echo "No Python source found; Radon analysis was not applicable."
+          fi
