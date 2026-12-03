@@ -12,7 +12,7 @@ The repository is at a planning/documentation stage rather than an implemented a
 The most significant quality risks are:
 
 1. `src/backend` and `src/frontend` contain setup placeholders instead of implementation.
-2. `Dockerfile`, `docker-compose.yml`, and `.github/workflows/ci.yml` are empty.
+2. `Dockerfile` and `docker-compose.yml` are empty; CI currently runs only optional SonarCloud and conditional Radon analysis, with no application build, lint, or test checks.
 3. The `tests` directory contains placeholders rather than executable tests.
 4. SonarCloud configuration is now present, but a SonarCloud project and `SONAR_TOKEN` must be enabled by a repository maintainer before hosted analysis can run.
 
@@ -77,15 +77,15 @@ No SonarCloud findings are claimed as results without an executed, authenticated
 
 **Impact:** Static checks cannot assess real logic, input handling, authentication, authorization, persistence, or API behaviour. Core quality and security risks remain unknown until implementation begins.
 
-**Immediate improvement:** Replace setup placeholders with actual project scaffolding, and establish the selected frontend/backend structure from the approved architecture ADR.
+**Immediate improvement:** Resolve the stack decision with the project team, then replace setup placeholders with scaffolding for the team-approved frontend/backend structure.
 
-### 2. Container and CI configuration is empty
+### 2. Container configuration is empty and CI validation is incomplete
 
-**Evidence:** `Dockerfile`, `docker-compose.yml`, and `.github/workflows/ci.yml` contain no executable configuration.
+**Evidence:** `Dockerfile` and `docker-compose.yml` contain no executable configuration. `.github/workflows/ci.yml` runs SonarCloud only when `SONAR_TOKEN` is configured and Radon only when Python files are present; it does not build, lint, type-check, or test application code.
 
-**Impact:** Developers cannot build or run a documented containerized environment, and no baseline CI quality gate exists outside the newly added analysis workflow.
+**Impact:** Developers cannot build or run a documented containerized environment, and application changes have no CI build, lint, type-check, test, or coverage gate.
 
-**Immediate improvement:** Implement a reproducible build, define the local service topology, and add build, lint, test, coverage, and analysis jobs.
+**Immediate improvement:** Implement a reproducible build, define the local service topology, and add stack-appropriate build, lint, type-check, test, and coverage jobs.
 
 ### 3. Test directories contain placeholders
 
