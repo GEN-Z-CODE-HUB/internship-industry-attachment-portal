@@ -509,3 +509,29 @@ Prepared `docs/M3-CODE-QUALITY-SUMMARY.md` with deliverable status, evidence, li
 - Checked the status of the coding-standards and technical-debt pull requests and searched for a refactoring pull request.
 - Recorded unresolved stack guidance and missing review evidence as blockers rather than completed work.
 - [ ] Project team reviews the M3 summary and confirms the remaining actions.
+
+## AI-Assisted Contribution Record — Issue #30: Technical Debt Register
+
+### Task
+
+Review the repository for technical debt and document each evidenced item with its location, priority, impact, remediation, and immediate/deferred disposition in `docs/TECHNICAL_DEBT_REGISTER.md`.
+
+### AI Tool
+
+GitHub Copilot.
+
+### Prompt Summary
+
+Asked for a repository-grounded technical-debt review for Issue #30, using `CONTRIBUTING.md` and the Issue #29 static-analysis report, without claiming source-level findings where no application code exists.
+
+### Generated Content
+
+Drafted the technical-debt register, including the conflicting backend stack guidance, missing implementation and executable tests, incomplete CI validation, absent container/dependency setup, and observed documentation defects.
+
+### Manual Review and Verification
+
+- Checked the current tracked source, test, dependency, container, and workflow files.
+- Cross-checked stack claims against the README, ADR-001, and coding standards.
+- Confirmed that the CI workflow now contains optional SonarCloud and conditional Radon steps, correcting the older report's description.
+- Did not infer duplication, complexity, runtime error-handling, or dependency findings without source/dependency files.
+- [ ] Project member reviews and approves the debt priorities and remediation order.

@@ -81,7 +81,7 @@ No SonarCloud findings are claimed as results without an executed, authenticated
 
 ### 2. Container configuration is empty and CI validation is incomplete
 
-**Evidence:** `Dockerfile` and `docker-compose.yml` contain no executable configuration. `.github/workflows/ci.yml` runs SonarCloud only when `SONAR_TOKEN` is configured and Radon only when Python files are present; it does not build, lint, type-check, or test application code.
+**Evidence:** `Dockerfile` and `docker-compose.yml` contain no executable configuration. `.github/workflows/ci.yml` now runs SonarCloud only when `SONAR_TOKEN` is configured and Radon only when Python files are present; it does not build, lint, type-check, or test application code.
 
 **Impact:** Developers cannot build or run a documented containerized environment, and application changes have no CI build, lint, type-check, test, or coverage gate.
 
