@@ -535,3 +535,27 @@ Drafted the technical-debt register, including the conflicting backend stack gui
 - Confirmed that the CI workflow now contains optional SonarCloud and conditional Radon steps, correcting the older report's description.
 - Did not infer duplication, complexity, runtime error-handling, or dependency findings without source/dependency files.
 - [ ] Project member reviews and approves the debt priorities and remediation order.
+
+## AI-Assisted Contribution Record — M4-01: FastAPI Backend Dockerfile
+
+### Task
+
+Create a Docker image for the FastAPI backend and provide the minimal runnable backend scaffold needed to verify the container entrypoint.
+
+### AI Tool
+
+GitHub Copilot.
+
+### Prompt Summary
+
+Asked to implement the M4-01 FastAPI backend Dockerfile on `develop`, following repository contribution guidance.
+
+### Generated Content
+
+Added a root Dockerfile and Docker build-context exclusions, pinned backend runtime and development requirements, a minimal FastAPI app with a health endpoint, a focused health test, and backend build/run instructions.
+
+### Manual Review and Verification
+
+- Confirmed the repository architecture identifies FastAPI/Python 3.11+ for the API.
+- Ran Python compilation and the backend health endpoint test successfully.
+- Docker tooling was unavailable in the environment, so an image build and container smoke test could not be run.
