@@ -1,28 +1,10 @@
 ### M1-04: Operational and Technical NFRs (Issue #8)
-- **Task/File:** `docs/requirements.md` (NFR section)
-- **AI Tool Used:** Claude (Anthropic)
-- **Prompt Summary:** Drafted 6 measurable NFRs covering performance, reliability, scalability, backup/recovery, maintainability, and security for a Node/Express + React stack.
-- **Verification:** 
-  - Targets (e.g., 99.5% uptime, 500ms p95 latency) were reviewed against standard baselines for web apps.
-  - Mapped each requirement to the correct ISO 25010 characteristic.
-  - Adjusted to explicitly mention `/health` (for M4) and 70% coverage (for M6) to align with the course handbook.
-- **Modifications:** Manually reviewed and formatted for Markdown.
-
 
 - **Task/File:** `docs/requirements.md` (NFR section)
 - **AI Tool Used:** Claude (Anthropic)
 - **Prompt Summary:** Drafted 6 measurable NFRs covering performance, reliability, scalability, backup/recovery, maintainability, and security for a Node/Express + React stack.
 - **Verification:**
 
-  - Targets (e.g., 99.5% uptime, 500ms p95 latency) were reviewed against standard baselines for web apps.
-  - Mapped each requirement to the correct ISO 25010 characteristic.
-  - Adjusted to explicitly mention `/health` (for M4) and 70% coverage (for M6) to align with the course handbook.
-- **Modifications:** Manually reviewed and formatted for Markdown.
-- 
-- **Task/File:** `docs/requirements.md` (NFR section)
-- **AI Tool Used:** Claude (Anthropic)
-- **Prompt Summary:** Drafted 6 measurable NFRs covering performance, reliability, scalability, backup/recovery, maintainability, and security for a Node/Express + React stack.
-- **Verification:** 
   - Targets (e.g., 99.5% uptime, 500ms p95 latency) were reviewed against standard baselines for web apps.
   - Mapped each requirement to the correct ISO 25010 characteristic.
   - Adjusted to explicitly mention `/health` (for M4) and 70% coverage (for M6) to align with the course handbook.
@@ -44,12 +26,6 @@
 
 #### 3. Manual Verification Performed
 
-> "analyze my pr : PR: M1-05 — Add System Context Map [...] and this is my issue: Objective: Create a system context map showing the boundaries of the Internship & Industrial Attachment Portal and its interactions with external actors and systems [...] now write the context-map file let me review it"
-
-#### 2. Generated Output Summary
-- Generated a structured Markdown specification (`docs/architecture/system-context-map.md`) defining the portal system boundary, external stakeholder groups, data exchanges, a Mermaid `flowchart LR` diagram, and a section distinguishing confirmed scope from unconfirmed external dependencies.
-
-#### 3. Manual Verification Performed
 - **Diagram Rendering & Syntax:** Verified the Mermaid `flowchart LR` block renders cleanly in GitHub Markdown preview without syntax errors, with a distinct `subgraph` system boundary box and labeled bidirectional edges.
 - **Requirements & Kickoff Alignment:** Cross-checked all external actors and information exchanges against the DCIT 415 Capstone Project Handbook (Option P10) and the approved November 15, 2026 kickoff meeting minutes.
 - **Dependency Boundary Audit:** Verified that unapproved integrations (UG SSO, Email/SMS services, external document storage, and University Student Information System) are isolated with dashed arrows (`-.->`) and explicitly marked `(Unconfirmed)` rather than treated as active integrations.
@@ -107,9 +83,6 @@ Verification structure used:
 
 
 
-
-
-
 ## AI-Assisted Contribution Record — Issue #6
 
 ### Task
@@ -139,9 +112,6 @@ Manual modifications recorded.
 - [X] Review for duplication, contradictions, and implementation-specific wording.
 - [X] Confirm stakeholder coverage.
 - [X] Verify assumptions and workflow details with stakeholders before implementation.
-
-
-
 
 
 # AI-Assisted Contribution Record

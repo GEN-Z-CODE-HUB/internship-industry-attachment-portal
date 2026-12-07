@@ -1,5 +1,3 @@
-## 4. Operational and Technical Non-Functional Requirements (NFRs)
-
 # 2. Stakeholder Analysis and Requirements Elicitation
 
 **Issue:** #5
@@ -263,9 +261,18 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - The system shall record important status changes.
 - The system shall notify stakeholders of relevant workflow events.
 
+### 2.5.2 Non-Functional Requirements
+
+- Role-based access shall prevent unauthorised access to records.
+- Personal, academic, application, and evaluation data shall be handled securely.
+- Uploaded documents shall be validated and protected.
+- Supported interfaces shall be responsive and accessible.
+- Validation and error messages shall be clear.
+- Important operations shall be protected by appropriate authentication and session controls.
+- The system shall be maintainable and supportable through modular components.
+- Activity logs shall support audit and troubleshooting.
 
 ## 2.6. Assumptions
-
 
 - Each user belongs to one of the primary stakeholder groups or is assigned another authorised role.
 - Each placement belongs to an academic department.
@@ -366,7 +373,7 @@ Stakeholders should validate requirements through these steps:
 | CV-to-internship matching                   | Could    | Students, companies                 |
 | External system integration                 | Could    | Administrators                      |
 
-## 12. Acceptance Criteria Validation
+## 2.12. Acceptance Criteria Validation
 
 | Acceptance Criterion                                         | Evidence                                                      |
 | ------------------------------------------------------------ | ------------------------------------------------------------- |
@@ -376,7 +383,7 @@ Stakeholders should validate requirements through these steps:
 | Assumptions and unresolved questions are recorded            | Sections 6 and 9                                              |
 | Findings are ready for inclusion in `docs/requirements.md` | This document is structured for direct review and integration |
 
-## 13. Traceability
+## 2.13. Traceability
 
 | Issue | Documented Deliverable                                                                                                                              |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -885,11 +892,6 @@ The following requirements define the operational and technical quality targets 
 
 ### NFR-01: Performance Efficiency (Response Time)
 
-## 4. Operational and Technical Non-Functional Requirements (NFRs)
-
-The following requirements define the operational and technical quality targets for the platform. They are aligned with ISO/IEC 25010:2023 quality characteristics and are tailored to the proposed React/Node.js/Express/PostgreSQL technology stack.
-
-### NFR-01: Performance Efficiency (Response Time)
 - **ISO 25010 Characteristic:** Performance Efficiency (Time Behaviour)
 - **Requirement:** The system must process and respond to standard API requests within an acceptable timeframe under normal load.
 - **Measurable Target:** 95th percentile (p95) response time must be **≤ 500ms** for standard GET endpoints (e.g., viewing postings), and **≤ 1000ms** for complex aggregated dashboard queries.
