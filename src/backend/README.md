@@ -17,4 +17,4 @@ docker build -t internship-portal-api .
 docker run --rm -p 8000:8000 -e DATABASE_URL="postgresql://user:password@host:5432/database" internship-portal-api
 ```
 
-The image installs the pinned backend requirements, runs as a non-root user, and starts Uvicorn bound to all container interfaces. It does not configure production secrets or worker settings.
+The image installs the hash-locked runtime dependencies from `requirements.lock`, runs as a non-root user, and starts Uvicorn bound to all container interfaces. Regenerate the lock after changing `requirements.txt` with `pip-compile --generate-hashes --output-file requirements.lock requirements.txt` from `src/backend`. The image does not configure production secrets or worker settings.
