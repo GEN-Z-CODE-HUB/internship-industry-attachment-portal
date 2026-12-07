@@ -19,6 +19,7 @@ The platform should centralise the attachment lifecycle while providing role-spe
 
 ### 2.3.1 Students
 
+
 **Objectives**
 
 - Discover suitable internship opportunities.
@@ -235,6 +236,7 @@ The platform should centralise the attachment lifecycle while providing role-spe
 
 ## 2.4. Stakeholder Interaction Summary
 
+
 | Stakeholder              | Primary Entry Point  | Key Activities                                               | Main Outputs                                  |
 | ------------------------ | -------------------- | ------------------------------------------------------------ | --------------------------------------------- |
 | Student                  | Student dashboard    | Search, apply, submit logbooks, receive feedback             | Applications, placement records, logbooks     |
@@ -245,6 +247,7 @@ The platform should centralise the attachment lifecycle while providing role-spe
 ## 2.5. Shared Requirements
 
 ### 2.5.1 Functional Requirements
+
 
 - The system shall support secure authentication and role-based access.
 - Students shall be able to search and apply for published opportunities.
@@ -284,6 +287,7 @@ The platform should centralise the attachment lifecycle while providing role-spe
 
 ## 2.7. Constraints
 
+
 - The initial release shall remain within the confirmed project scope.
 - Real student records, CVs, credentials, and evaluation data shall not be committed to the repository.
 - External system integration is not confirmed for the initial release.
@@ -293,6 +297,7 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - The final technology and deployment stack shall follow approved project decisions.
 
 ## 2.8. Out of Scope for the Initial Release
+
 
 The following items are not confirmed requirements:
 
@@ -306,6 +311,7 @@ The following items are not confirmed requirements:
 - Organisation-wide reporting outside authorised departmental scope.
 
 ## 2.9. Unresolved Questions
+
 
 1. What exact eligibility rules apply to each programme or department?
 2. How are company accounts verified before opportunities can be published?
@@ -1045,3 +1051,4 @@ Items with equal WSJF scores share the same priority rank. Ties should be resolv
 | Backlog items are ranked by priority                                   | Section 3 ranks items and identifies ties                                      |
 | Scoring assumptions are documented                                     | Section 5                                                                      |
 | Prioritised backlog is ready for inclusion in `docs/requirements.md` | Sections 1–7 provide the method, estimates, rationale, and validation plan    |
+- **Verification Method:** Automated integration tests attempting unauthorized access; SAST via GitHub Actions.

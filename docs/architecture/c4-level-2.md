@@ -228,3 +228,4 @@ The target of at least 500 concurrent users in the NFRs requires load testing be
 - [ ] Discuss availability and scaling expectations.
 - [ ] Record review comments and final decisions.
 - [ ] Update ADRs and diagrams if a container or data responsibility changes.
+
