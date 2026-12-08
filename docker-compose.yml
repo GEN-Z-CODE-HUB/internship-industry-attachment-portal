@@ -15,7 +15,9 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   api:
-    build: .
+    build:
+      context: ./src/backend
+      dockerfile: Dockerfile
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-portal}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment or .env file}@db:5432/${POSTGRES_DB:-internship_portal}
     ports:

@@ -9,6 +9,35 @@ permissions:
   contents: read
 
 jobs:
+  backend-container:
+    name: Backend container
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ci-test-password
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Build and start API with PostgreSQL
+        run: docker compose up --build --detach
+
+      - name: Verify API health
+        run: |
+          for attempt in $(seq 1 30); do
+            if response=$(curl --fail --silent http://localhost:8000/health); then
+              printf '%s' "$response" | python -c 'import json, sys; assert json.load(sys.stdin) == {"status": "healthy", "api": "healthy", "database": "connected"}'
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+
+      - name: Stop services
+        if: always()
+        run: docker compose down --volumes
+
   static-analysis:
     name: Static analysis
     runs-on: ubuntu-latest

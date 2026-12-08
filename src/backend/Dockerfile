@@ -9,10 +9,10 @@ WORKDIR /app
 
 RUN addgroup --system app && adduser --system --ingroup app app
 
-COPY src/backend/requirements.lock ./
+COPY requirements.lock ./
 RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements.lock
 
-COPY src/backend/app ./app
+COPY app ./app
 
 USER app
 

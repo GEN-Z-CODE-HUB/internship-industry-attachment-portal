@@ -13,7 +13,7 @@ The API is available at `http://localhost:8000`; interactive API documentation i
 To run the image outside Compose, provide a reachable PostgreSQL `DATABASE_URL`:
 
 ```sh
-docker build -t internship-portal-api .
+docker build -t internship-portal-api -f src/backend/Dockerfile src/backend
 docker run --rm -p 8000:8000 -e DATABASE_URL="postgresql://user:password@host:5432/database" internship-portal-api
 ```
 
