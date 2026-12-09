@@ -583,65 +583,44 @@ All milestone artefacts will be committed to the repository.
 
 ## 17. Getting Started
 
-The following instructions describe the intended local development workflow. They will be updated once the technology stack and initial application setup are implemented.
-
 ### Prerequisites
 
-Expected development tools:
-
 - Git
-- Node.js (version to be finalised)
-- npm
-- Docker
-- Docker Compose
-- PostgreSQL (if running outside Docker)
-- Visual Studio Code or another suitable IDE
+- Docker with the Docker Compose v2 plugin
+- Python 3.11 or newer for backend tests and the integration smoke test
+- Node.js and npm for the frontend
 
-### Clone the Repository
+Clone the repository, then create a local environment file and start the backend stack from the repository root:
 
 ```bash
-git clone https://github.com/ug-internship-portal/internship-attachment-portal.git
-
-cd internship-attachment-portal
-```
-
-### Install Dependencies
-
-Installation commands will be provided after the frontend and backend workspace configurations are established.
-
-### Environment Configuration
-
-Create a local environment file using the provided template:
-
-```bash
+git clone https://github.com/GEN-Z-CODE-HUB/internship-industry-attachment-portal.git
+cd internship-industry-attachment-portal
 cp .env.example .env
+docker compose up --build --detach
+docker compose ps
 ```
 
-Configure the required development environment variables.
+In PowerShell, use `Copy-Item .env.example .env`. The example credentials are for local development only. Keep the `.env` file private and uncommitted; never use the example password outside a local environment.
 
-Never commit `.env` files containing credentials or secrets.
+The backend stack contains FastAPI, PostgreSQL, Redis, and a Celery worker. The API is available at `http://localhost:8000`, and its database health endpoint is `http://localhost:8000/health`. Install backend test dependencies and run the tests from the backend directory:
 
-### Run the Application
+```bash
+cd src/backend
+python -m pip install -r requirements-dev.txt
+python -m pytest tests
+```
 
-Development and database startup commands will be documented here after the initial application infrastructure has been implemented.
+From the repository root, validate service integration, background-task execution, broker failure handling, PostgreSQL persistence across container recreation, and cleanup with:
+
+```bash
+python scripts/smoke_test.py
+```
+
+The smoke test starts and stops its own isolated Compose project and preserves its named volumes. For service details, manual task submission, and shutdown instructions, see [Backend Development Environment](./src/backend/README.md) and [M4 container demonstration notes](./docs/architecture/m4-containerised-prototype-demo.md).
 
 ## 18. Environment Variables
 
-The application will use environment variables for configuration.
-
-An `.env.example` file will document the required variables without exposing actual secrets.
-
-Expected configuration categories include:
-
-- Application environment.
-- Backend port.
-- Database connection.
-- Authentication secrets.
-- Document storage.
-- Notification provider.
-- External service configuration.
-
-Actual variable names and values will be defined during implementation.
+The local Compose variables for database, Redis, and API ports are listed in `.env.example`. The example contains development-only values, not production credentials. Additional application secrets must be supplied through an appropriate local or deployment secret mechanism, never committed to the repository.
 
 ## 19. Documentation
 
@@ -695,7 +674,7 @@ Team member names and assigned responsibilities will be added after the team is 
 
 ## 22. Project Status
 
-**Current status:** Planning and requirements preparation.
+**Current status:** Backend containerisation and integration smoke testing are available; wider product implementation remains in progress.
 
 The project is being established with an emphasis on requirements quality, architectural discipline, collaborative development, security, and continuous quality assurance.
 

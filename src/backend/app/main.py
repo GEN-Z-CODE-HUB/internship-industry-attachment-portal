@@ -4,6 +4,14 @@ import os
 from typing import Literal
 
 import asyncpg
+from celery.result import AsyncResult
+from fastapi import FastAPI, HTTPException, Response, status
+from kombu.exceptions import OperationalError
+from pydantic import BaseModel
+from redis.exceptions import RedisError
+
+from app.celery_app import celery_app
+from app.tasks import process_demo_notification
 from fastapi import FastAPI, Response, status
 from pydantic import BaseModel
 
@@ -37,6 +45,53 @@ async def _database_is_connected() -> bool:
     ) as error:
         logger.warning("Database health check failed (%s)", type(error).__name__)
         return False
+
+
+@app.post(
+    "/demo/tasks",
+    response_model=DemoTaskResponse,
+    response_model_exclude_none=True,
+    status_code=status.HTTP_202_ACCEPTED,
+)
+def enqueue_demo_task(request: DemoNotificationRequest) -> DemoTaskResponse:
+    try:
+        task = process_demo_notification.delay(
+            request.notification_id,
+            request.recipient,
+            request.message,
+        )
+    except (OperationalError, OSError, RedisError, TimeoutError) as error:
+        logger.warning("Demo task could not be queued (%s)", type(error).__name__)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Background task broker is unavailable",
+        ) from error
+
+    return DemoTaskResponse(task_id=task.id, status="queued")
+
+
+@app.get(
+    "/demo/tasks/{task_id}",
+    response_model=DemoTaskResponse,
+    response_model_exclude_none=True,
+)
+def get_demo_task(task_id: str) -> DemoTaskResponse:
+    try:
+        task = AsyncResult(task_id, app=celery_app)
+        task_status = task.status
+        task_result = task.result if task_status == "SUCCESS" else None
+    except (OperationalError, OSError, RedisError, TimeoutError) as error:
+        logger.warning("Demo task status is unavailable (%s)", type(error).__name__)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Background task status is unavailable",
+        ) from error
+
+    return DemoTaskResponse(
+        task_id=task_id,
+        status=task_status,
+        result=task_result,
+    )
 
 
 @app.get(
