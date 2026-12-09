@@ -102,6 +102,10 @@ click-repl==0.4.1 \
     --hash=sha256:5cb10881d4c5ebaa8695eceb69911af3062ee78342812b713564b17aad333eb5 \
     --hash=sha256:c32a1cf6f95e5bd6e92076f81ce24eafd33f2f0ffb0135887e335b8e446d1c0b
     # via celery
+click==8.5.1 \
+    --hash=sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37 \
+    --hash=sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4
+    # via uvicorn
 fastapi==0.165.1 \
     --hash=sha256:67064692e45839910709f7d39e1ebaafcc7af022e3b2e1d3a80eea6baceb3c8b \
     --hash=sha256:d8c10e536963d61a40379cc9e7e3dc677b4be27061aa4c8b5332dea7ec30c4a8
