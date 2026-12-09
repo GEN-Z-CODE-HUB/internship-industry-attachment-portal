@@ -127,6 +127,18 @@ form input:focus-visible, form select:focus-visible, form textarea:focus-visible
 .auth-assistance p { min-width: 0; margin: 0; color: var(--ugia-text-secondary); font-size: 9px; line-height: 1.6; overflow-wrap: anywhere; }
 .auth-assistance strong { display: block; color: var(--ugia-text-primary); font-size: 9px; }
 .auth-assistance a { color: var(--ugia-primary); font-weight: 600; }
+.demo-access { margin-top: 14px; padding: 13px; border: 1px dashed var(--ugia-secondary); border-radius: 9px; background: var(--ugia-secondary-light); }
+.demo-access-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.demo-access-heading > span { width: 29px; height: 29px; border-radius: 7px; display: grid; place-items: center; color: var(--ugia-primary); background: var(--ugia-surface); }
+.demo-access-heading strong, .demo-access-heading small { display: block; }
+.demo-access-heading strong { color: var(--ugia-text-primary); font-size: 9px; }
+.demo-access-heading small { margin-top: 2px; color: var(--ugia-text-secondary); font-size: 8px; }
+.demo-account-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.demo-account-grid button { min-width: 0; padding: 8px 9px; border: 1px solid var(--ugia-border); border-radius: 7px; text-align: left; background: var(--ugia-surface); }
+.demo-account-grid button:hover { border-color: var(--ugia-primary); background: var(--ugia-primary-light); }
+.demo-account-grid span, .demo-account-grid small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.demo-account-grid span { color: var(--ugia-primary); font-size: 8px; font-weight: 700; }
+.demo-account-grid small { margin-top: 3px; color: var(--ugia-text-secondary); font-size: 7px; }
 .auth-panel-footer { margin-top: 37px; display: flex; justify-content: center; align-items: center; gap: 9px; color: var(--ugia-text-secondary); font-size: 8px; }
 .auth-panel-footer i { width: 2px; height: 2px; border-radius: 50%; background: var(--ugia-border); }
 
@@ -656,6 +668,7 @@ form input:disabled, form textarea:disabled, form select:disabled { border-color
   .auth-lock { display: none; }
   .auth-assistance { background: var(--ugia-background); }
   .auth-panel-footer { margin-top: 26px; }
+  .demo-account-grid { grid-template-columns: 1fr; }
   .topbar { height: 70px; padding: 0 14px; }
   .topbar-title > div span { display: none; }
   .topbar-title h1 { font-size: 15px; }
