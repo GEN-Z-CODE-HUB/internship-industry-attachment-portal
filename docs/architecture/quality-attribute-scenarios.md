@@ -240,6 +240,7 @@ The restoration test must demonstrate compliance with the proposed RPO and RTO t
 
 Simulate worker unavailability and a recoverable task failure. Confirm that the failure is observable and that recovery does not produce duplicate business records or notifications.
 
+**Prototype policy:** Recoverable task failures receive at most three retries with exponential backoff capped at 60 seconds. Permanent failures are logged and not retried. Tasks must be safe to execute more than once; see [Background Task Resilience](./background-task-resilience.md). Production notification delivery limits and recovery expectations remain subject to team agreement.
 **Note:** A numerical task-completion time and retry limit have not been specified in the requirements. These should be agreed upon after the team defines the notification and reporting service expectations.
 
 ---
