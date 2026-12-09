@@ -81,6 +81,9 @@ services:
       timeout: 3s
       retries: 3
       start_period: 10s
+
+volumes:
+  postgres_data:
     restart: unless-stopped
 
   worker:
