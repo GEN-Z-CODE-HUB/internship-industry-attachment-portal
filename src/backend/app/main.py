@@ -12,6 +12,8 @@ from redis.exceptions import RedisError
 
 from app.celery_app import celery_app
 from app.tasks import process_demo_notification
+from fastapi import FastAPI, Response, status
+from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
 
@@ -22,18 +24,6 @@ class HealthResponse(BaseModel):
     status: Literal["healthy", "unhealthy"]
     api: Literal["healthy"]
     database: Literal["connected", "disconnected"]
-
-
-class DemoNotificationRequest(BaseModel):
-    notification_id: str
-    recipient: str
-    message: str
-
-
-class DemoTaskResponse(BaseModel):
-    task_id: str
-    status: str
-    result: dict[str, str] | None = None
 
 
 async def _database_is_connected() -> bool:
