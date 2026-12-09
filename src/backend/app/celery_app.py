@@ -11,6 +11,8 @@ celery_app = Celery(
 
 celery_app.conf.update(
     broker_connection_retry_on_startup=True,
+    broker_connection_timeout=2,
+    task_publish_retry=False,
     task_acks_late=True,
     task_track_started=True,
 )

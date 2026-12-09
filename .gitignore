@@ -150,3 +150,6 @@ vite.config.ts.timestamp-*
 
 #Python environment
 .venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
