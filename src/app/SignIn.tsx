@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 type FieldErrors = {
   email?: string;
@@ -197,13 +197,17 @@ export default function SignIn() {
                   <span><Check size={12} /></span>
                   Remember me
                 </label>
-                <button type="button" className="auth-link" onClick={() => { setAuthError(""); setResetNotice(true); }}>Forgot password?</button>
+                <Link className="auth-link" to="/forgot-password">Forgot password?</Link>
               </div>
 
               <button className="auth-submit" type="submit">
                 Sign In <ArrowRight size={18} />
               </button>
             </form>
+
+            <div className="auth-registration-link">
+              Need a UGIA account? <Link to="/register">View registration and invitation options</Link>
+            </div>
 
             <div className="auth-assistance">
               <span><ShieldCheck size={17} /></span>
