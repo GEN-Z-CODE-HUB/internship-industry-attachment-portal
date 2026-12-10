@@ -11,26 +11,16 @@ import {
   GraduationCap,
   LockKeyhole,
   Mail,
-  KeyRound,
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { useNavigate } from "react-router";
 
 type FieldErrors = {
   email?: string;
   password?: string;
 };
 
-const demoAccounts = [
-  { role: "Student", email: "student@attache.demo", password: "Student2026!", path: "/dashboard" },
-  { role: "Company", email: "company@attache.demo", password: "Company2026!", path: "/company/dashboard" },
-  { role: "Supervisor", email: "supervisor@attache.demo", password: "Supervisor2026!", path: "/supervisor/dashboard" },
-  { role: "Department Admin", email: "admin@attache.demo", password: "Admin2026!", path: "/admin/dashboard" },
-] as const;
-
 export default function SignIn() {
-  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -59,11 +49,6 @@ export default function SignIn() {
       return;
     }
 
-    const account = demoAccounts.find((item) => item.email === email.trim().toLowerCase() && item.password === password);
-    if (account) {
-      navigate(account.path);
-      return;
-    }
     setAuthError("We couldn't sign you in with those details. Check your email and password, then try again.");
   };
 
@@ -74,7 +59,7 @@ export default function SignIn() {
         <div className="auth-story-glow two" />
         <header className="auth-brand">
           <span className="auth-brand-mark"><GraduationCap size={25} /></span>
-          <span><strong>Attaché</strong><small>Internship Management Portal</small></span>
+          <span><strong>UGIA</strong><small>Internship Management Portal</small></span>
         </header>
 
         <div className="auth-story-copy">
@@ -119,7 +104,7 @@ export default function SignIn() {
         <div className="auth-panel-inner">
           <div className="auth-mobile-brand">
             <span className="auth-brand-mark"><GraduationCap size={22} /></span>
-            <span><strong>Attaché</strong><small>Internship Management Portal</small></span>
+            <span><strong>UGIA</strong><small>Internship Management Portal</small></span>
           </div>
 
           <div className="auth-card">
@@ -209,28 +194,6 @@ export default function SignIn() {
               <p><strong>Need access to the portal?</strong> Accounts are provisioned by your department or organisation. <a href="mailto:internships@ug.edu.gh">Contact the department</a> for assistance.</p>
             </div>
 
-            <div className="demo-access">
-              <div className="demo-access-heading">
-                <span><KeyRound size={16} /></span>
-                <div><strong>Temporary preview accounts</strong><small>Select an account to fill its sign-in details.</small></div>
-              </div>
-              <div className="demo-account-grid">
-                {demoAccounts.map((account) => (
-                  <button
-                    type="button"
-                    key={account.role}
-                    onClick={() => {
-                      setEmail(account.email);
-                      setPassword(account.password);
-                      setErrors({});
-                      clearAuthState();
-                    }}
-                  >
-                    <span>{account.role}</span><small>{account.email}</small>
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
 
           <footer className="auth-panel-footer">
