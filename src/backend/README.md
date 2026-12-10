@@ -18,3 +18,25 @@ docker run --rm -p 8000:8000 -e DATABASE_URL="postgresql://user:password@host:54
 ```
 
 The image installs the hash-locked runtime dependencies from `requirements.lock`, runs as a non-root user, and starts Uvicorn bound to all container interfaces. Regenerate the lock after changing `requirements.txt` with `pip-compile --generate-hashes --output-file requirements.lock requirements.txt` from `src/backend`. The image does not configure production secrets or worker settings.
+
+## Local Python setup
+
+From the repository root:
+
+```powershell
+python -m pip install -r src/backend/requirements.txt
+Set-Location src/backend
+python -m pytest tests -q
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Set `DATABASE_URL` to a reachable PostgreSQL database before starting normal application work. For an isolated migration check:
+
+```powershell
+$env:DATABASE_URL="sqlite:///./test_migration.db"
+alembic upgrade head
+alembic downgrade base
+Remove-Item -LiteralPath .\test_migration.db -Force
+```
+
+The API exposes versioned routes under `/api/v1` and OpenAPI documentation at `/docs` outside production. Authentication uses short-lived bearer access tokens. Accounts are provisioned by an authenticated University Administrator; no default accounts or passwords are installed.
