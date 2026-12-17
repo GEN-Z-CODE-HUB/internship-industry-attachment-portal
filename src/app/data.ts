@@ -89,7 +89,7 @@ export const students = [
 
 export const roleLabels: Record<Role, string> = {
   student: "Student",
-  company: "Company",
-  supervisor: "Academic Supervisor",
-  administrator: "Department Administrator",
+  company: "Company Representative",
+  supervisor: "University Supervisor",
+  administrator: "University Administrator",
 };

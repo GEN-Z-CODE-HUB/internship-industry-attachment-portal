@@ -9,13 +9,13 @@ import {
   Eye,
   EyeOff,
   GraduationCap,
+  KeyRound,
   LockKeyhole,
   Mail,
-  KeyRound,
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 type FieldErrors = {
   email?: string;
@@ -23,14 +23,13 @@ type FieldErrors = {
 };
 
 const demoAccounts = [
-  { role: "Student", email: "student@attache.demo", password: "Student2026!", path: "/dashboard" },
-  { role: "Company", email: "company@attache.demo", password: "Company2026!", path: "/company/dashboard" },
-  { role: "Supervisor", email: "supervisor@attache.demo", password: "Supervisor2026!", path: "/supervisor/dashboard" },
-  { role: "Department Admin", email: "admin@attache.demo", password: "Admin2026!", path: "/admin/dashboard" },
+  { role: "Student", email: "student@ugia.demo", password: "Student2026!", path: "/dashboard" },
+  { role: "Company Representative", email: "company@ugia.demo", password: "Company2026!", path: "/company/dashboard" },
+  { role: "University Supervisor", email: "supervisor@ugia.demo", password: "Supervisor2026!", path: "/supervisor/dashboard" },
+  { role: "University Administrator", email: "admin@ugia.demo", password: "Admin2026!", path: "/admin/dashboard" },
 ] as const;
 
 export default function SignIn() {
-  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -64,6 +63,7 @@ export default function SignIn() {
       navigate(account.path);
       return;
     }
+
     setAuthError("We couldn't sign you in with those details. Check your email and password, then try again.");
   };
 
@@ -74,7 +74,7 @@ export default function SignIn() {
         <div className="auth-story-glow two" />
         <header className="auth-brand">
           <span className="auth-brand-mark"><GraduationCap size={25} /></span>
-          <span><strong>Attaché</strong><small>Internship Management Portal</small></span>
+          <span><strong>UGIA</strong><small>Internship Management Portal</small></span>
         </header>
 
         <div className="auth-story-copy">
@@ -119,7 +119,7 @@ export default function SignIn() {
         <div className="auth-panel-inner">
           <div className="auth-mobile-brand">
             <span className="auth-brand-mark"><GraduationCap size={22} /></span>
-            <span><strong>Attaché</strong><small>Internship Management Portal</small></span>
+            <span><strong>UGIA</strong><small>Internship Management Portal</small></span>
           </div>
 
           <div className="auth-card">
@@ -196,13 +196,17 @@ export default function SignIn() {
                   <span><Check size={12} /></span>
                   Remember me
                 </label>
-                <button type="button" className="auth-link" onClick={() => { setAuthError(""); setResetNotice(true); }}>Forgot password?</button>
+                <Link className="auth-link" to="/forgot-password">Forgot password?</Link>
               </div>
 
               <button className="auth-submit" type="submit">
                 Sign In <ArrowRight size={18} />
               </button>
             </form>
+
+            <div className="auth-registration-link">
+              Need a UGIA account? <Link to="/register">View registration and invitation options</Link>
+            </div>
 
             <div className="auth-assistance">
               <span><ShieldCheck size={17} /></span>
@@ -231,6 +235,7 @@ export default function SignIn() {
                 ))}
               </div>
             </div>
+
           </div>
 
           <footer className="auth-panel-footer">
