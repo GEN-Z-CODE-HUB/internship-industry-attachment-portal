@@ -41,6 +41,7 @@ import { Link, useOutletContext } from "react-router";
 import type { OutletContext } from "./Layout";
 import { opportunities } from "./data";
 import { useDemoState } from "./DemoState";
+import { useDialogAccessibility } from "./useDialogAccessibility";
 
 function Badge({ children, tone = "slate" }: { children: React.ReactNode; tone?: string }) {
   return <span className={`badge badge-${tone}`}>{children}</span>;
@@ -115,7 +116,7 @@ export function Dashboard() {
             <div><span className="action-icon blue"><CalendarDays size={18} /></span><div><strong>Prepare for interview</strong><small>Scheduled for Friday</small></div><ChevronRight size={17} /></div>
             <div><span className="action-icon green"><FileText size={18} /></span><div><strong>Complete your profile</strong><small>Add skills and interests</small></div><ChevronRight size={17} /></div>
           </div>
-          <div className="profile-progress"><div><span>Profile completion</span><strong>82%</strong></div><div className="progress"><i style={{ width: "82%" }} /></div><small>Complete profiles are 3× more likely to be reviewed.</small></div>
+          <div className="profile-progress"><div><span>Profile completion</span><strong>82%</strong></div><div className="progress" role="progressbar" aria-label="Profile completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={82}><i style={{ width: "82%" }} /></div><small>Complete profiles are 3× more likely to be reviewed.</small></div>
         </aside>
       </section>
 
@@ -195,9 +196,10 @@ function CompanyDashboard() {
 
       <section className="card company-postings-card">
         <SectionHeader title="Active internship postings" eyebrow="RECRUITMENT PIPELINE" action={<Link to="/company/postings">Manage all postings <ArrowRight size={15} /></Link>} />
-        <div className="responsive-table">
+        <div className="responsive-table" tabIndex={0} role="region" aria-label="Scrollable data table">
           <table className="company-postings-table">
-            <thead><tr><th>Position</th><th>Applications received</th><th>Application deadline</th><th>Posting status</th><th></th></tr></thead>
+            <caption className="sr-only">Active internship postings and application totals</caption>
+            <thead><tr><th scope="col">Position</th><th scope="col">Applications received</th><th scope="col">Application deadline</th><th scope="col">Posting status</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {postingRows.map((posting) => (
                 <tr key={posting.position}>
@@ -275,6 +277,8 @@ export function Logbook() {
   const [entryTitle, setEntryTitle] = useState("");
   const [entryDetails, setEntryDetails] = useState("");
   const [savedNotice, setSavedNotice] = useState("");
+  const [entryError, setEntryError] = useState("");
+  const dialogRef = useDialogAccessibility(modal, () => setModal(false));
   const openEntry = (index: number | null) => {
     setEditing(index);
     setEntryTitle(index === null ? "" : entries[index].title);

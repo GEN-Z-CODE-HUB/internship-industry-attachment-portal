@@ -33,6 +33,7 @@ import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { opportunities } from "./data";
 import type { DemoApplication, DemoReport } from "./DemoState";
 import { useDemoState } from "./DemoState";
+import { useDialogAccessibility } from "./useDialogAccessibility";
 
 function Status({ children }: { children: string }) {
   const tone = children === "Accepted" || children === "Confirmed" || children === "Passed" || children === "Active"
@@ -52,7 +53,10 @@ function EmptyState({ icon: Icon = FileText, title, copy, action }: { icon?: Rea
 }
 
 function ConfirmDialog({ title, copy, confirmLabel, tone = "primary", onClose, onConfirm }: { title: string; copy: string; confirmLabel: string; tone?: "primary" | "danger"; onClose: () => void; onConfirm: () => void }) {
+
+  const dialogRef = useDialogAccessibility(true, onClose);
   return <div className="workflow-modal-layer" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><button className="workflow-modal-backdrop" aria-label="Close dialog" onClick={onClose}/><div className="workflow-confirm"><span className={`workflow-confirm-icon ${tone}`}><CircleAlert size={22}/></span><h2 id="confirm-title">{title}</h2><p>{copy}</p><div><button className="button secondary" onClick={onClose}>Cancel</button><button className={`button ${tone === "danger" ? "danger" : "primary"}`} onClick={onConfirm}>{confirmLabel}</button></div></div></div>;
+
 }
 
 export function OpportunityDetails() {
