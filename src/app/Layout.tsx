@@ -221,10 +221,10 @@ export default function Layout() {
                 <ChevronDown size={16} />
               </button>
               {profileOpen && (
-                <div className="profile-menu" id="profile-menu" role="menu">
-                  <span className="menu-heading" role="presentation">{roleLabels[role]}</span>
-                  {(role === "student" || role === "company") && <button role="menuitem" onClick={() => { setProfileOpen(false); navigate(role === "company" ? "/company/profile" : "/settings"); }}><span>Account profile</span></button>}
-                  <button role="menuitem" onClick={() => { setProfileOpen(false); navigate("/"); }}><span>Sign out</span></button>
+                <div className="profile-menu">
+                  <span className="menu-heading">{roleLabels[role]}</span>
+                  {(role === "student" || role === "company") && <button onClick={() => { setProfileOpen(false); navigate(role === "company" ? "/company/profile" : "/settings"); }}><span>Account profile</span></button>}
+                  <button onClick={() => { setProfileOpen(false); navigate("/"); }}><span>Sign out</span></button>
                 </div>
               )}
             </div>
