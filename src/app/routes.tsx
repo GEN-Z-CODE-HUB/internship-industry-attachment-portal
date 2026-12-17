@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import Layout from "./Layout";
 import SignIn from "./SignIn";
+import { CompanyRegistration, ForgotPassword, InvitationOnboarding, RegistrationLanding, ResetPassword, StudentRegistration } from "./Registration";
 import { CreatePosting, Dashboard, Logbook, NotificationsPage, NotFound, Opportunities, Settings } from "./screens";
 import {
   AdminDashboardPage,
@@ -27,6 +28,13 @@ import {
 
 export const router = createBrowserRouter([
   { path: "/", Component: SignIn },
+  { path: "/register", Component: RegistrationLanding },
+  { path: "/register/student", Component: StudentRegistration },
+  { path: "/register/company", Component: CompanyRegistration },
+  { path: "/register/supervisor", element: <InvitationOnboarding type="supervisor" /> },
+  { path: "/register/administrator", element: <InvitationOnboarding type="administrator" /> },
+  { path: "/forgot-password", Component: ForgotPassword },
+  { path: "/reset-password", Component: ResetPassword },
   {
     Component: Layout,
     children: [
