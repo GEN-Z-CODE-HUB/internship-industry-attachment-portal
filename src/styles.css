@@ -103,6 +103,9 @@ a { color: inherit; text-decoration: none; }
 .auth-assistance p { min-width: 0; margin: 0; color: #788699; font-size: 9px; line-height: 1.6; overflow-wrap: anywhere; }
 .auth-assistance strong { display: block; color: #38485d; font-size: 9px; }
 .auth-assistance a { color: #175fc5; font-weight: 600; }
+.backend-status { margin: 12px 0 0; color: #788699; font-size: 9px; line-height: 1.5; }
+.backend-status.connected { color: #08785d; }
+.backend-status.unhealthy, .backend-status.unavailable { color: #a04c19; }
 .demo-access { margin-top: 14px; padding: 13px; border: 1px dashed #cfd9e5; border-radius: 9px; background: #f5f8fc; }
 .demo-access-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
 .demo-access-heading > span { width: 29px; height: 29px; border-radius: 7px; display: grid; place-items: center; color: #175fc5; background: #e5effd; }

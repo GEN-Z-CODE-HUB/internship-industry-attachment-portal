@@ -583,19 +583,18 @@ All milestone artefacts will be committed to the repository.
 
 ## 17. Getting Started
 
-The following instructions describe the intended local development workflow. They will be updated once the technology stack and initial application setup are implemented.
+These instructions run the frontend and the current backend health-check prototype locally.
 
 ### Prerequisites
 
-Expected development tools:
+Required development tools:
 
 - Git
-- Node.js (version to be finalised)
+- Node.js 22 or later
 - npm
+- Python 3.11 or later (for backend tests)
 - Docker
 - Docker Compose
-- PostgreSQL (if running outside Docker)
-- Visual Studio Code or another suitable IDE
 
 ### Clone the Repository
 
@@ -607,23 +606,30 @@ cd internship-attachment-portal
 
 ### Install Dependencies
 
-Installation commands will be provided after the frontend and backend workspace configurations are established.
+Install frontend dependencies:
+
+```bash
+npm ci
+```
 
 ### Environment Configuration
 
-Create a local environment file using the provided template:
+Create a local environment file and start the API and PostgreSQL:
 
 ```bash
 cp .env.example .env
+docker compose up --build
 ```
 
-Configure the required development environment variables.
+In another terminal, start the frontend:
+
+```bash
+npm run dev
+```
+
+The frontend reads `VITE_API_BASE_URL` from `.env` and displays backend health on the sign-in page. The API endpoint is `http://localhost:8000/health`.
 
 Never commit `.env` files containing credentials or secrets.
-
-### Run the Application
-
-Development and database startup commands will be documented here after the initial application infrastructure has been implemented.
 
 ## 18. Environment Variables
 
@@ -695,11 +701,11 @@ Team member names and assigned responsibilities will be added after the team is 
 
 ## 22. Project Status
 
-**Current status:** Planning and requirements preparation.
+**Current status:** A frontend demonstration and a containerised FastAPI database-health prototype are present. The application CI workflow is configured; its hosted result still needs verification. Product authentication, persistent workflows, and frontend-to-product-API integration remain future work.
 
 The project is being established with an emphasis on requirements quality, architectural discipline, collaborative development, security, and continuous quality assurance.
 
-Features described in this README represent the intended scope and are not necessarily implemented.
+Features described in this README represent the intended scope; most product workflows are not yet implemented. The current frontend uses demonstration data and preview accounts. The backend currently exposes a database-aware `/health` endpoint.
 
 Progress will be tracked through GitHub Issues, Pull Requests, Projects, and Milestones.
 

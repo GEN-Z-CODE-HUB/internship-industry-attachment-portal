@@ -6,7 +6,7 @@ Start the API and PostgreSQL using Docker Compose from the repository root:
 docker compose up --build
 ```
 
-Set `POSTGRES_PASSWORD` in the shell or a local `.env` file before starting Compose. If the password contains URL-reserved characters, URL-encode it because Compose also uses it in `DATABASE_URL`. Compose waits for PostgreSQL to accept connections before starting the API and checks `GET /health` for API readiness.
+Copy `.env.example` to `.env` before starting Compose. The example password is for local development only. If you change it to a value containing URL-reserved characters, URL-encode it because Compose also uses it in `DATABASE_URL`. Compose waits for PostgreSQL to accept connections before starting the API and checks `GET /health` for API readiness.
 
 The API is available at `http://localhost:8000`; interactive API documentation is available at `http://localhost:8000/docs`. `GET /health` returns HTTP 200 with `{"status":"healthy","api":"healthy","database":"connected"}` when the database check succeeds. It returns HTTP 503 with `{"status":"unhealthy","api":"healthy","database":"disconnected"}` when `DATABASE_URL` is unset or the database cannot be reached. The response never includes connection details.
 
