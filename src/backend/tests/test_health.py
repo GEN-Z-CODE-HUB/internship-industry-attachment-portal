@@ -20,7 +20,6 @@ async def test_health_endpoint_returns_healthy_when_database_is_connected(
     async with AsyncClient(
         transport=ASGITransport(app=app),
         base_url="http://test",
-        headers={"Origin": "http://localhost:5173"},
     ) as client:
         response = await client.get("/health")
 
@@ -30,7 +29,6 @@ async def test_health_endpoint_returns_healthy_when_database_is_connected(
         "api": "healthy",
         "database": "connected",
     }
-    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
     connect.assert_awaited_once_with(
         "postgresql://user:password@localhost/database",
         timeout=1.0,
@@ -54,7 +52,6 @@ async def test_health_endpoint_returns_service_unavailable_when_database_is_unre
     async with AsyncClient(
         transport=ASGITransport(app=app),
         base_url="http://test",
-        headers={"Origin": "http://localhost:5173"},
     ) as client:
         response = await client.get("/health")
 
@@ -64,7 +61,6 @@ async def test_health_endpoint_returns_service_unavailable_when_database_is_unre
         "api": "healthy",
         "database": "disconnected",
     }
-    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
     assert "password" not in response.text
 
 

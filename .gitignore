@@ -147,7 +147,6 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
+
+#Python environment
+.venv
