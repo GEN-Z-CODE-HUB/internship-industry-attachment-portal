@@ -1,16 +1,20 @@
-import asyncio
 import logging
 import os
 from typing import Literal
 
 import asyncpg
+from celery.result import AsyncResult
 from fastapi import FastAPI, HTTPException, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from kombu.exceptions import OperationalError
+from pydantic import BaseModel, Field
+from redis.exceptions import RedisError
 
 from app.api.v1.router import router as api_v1_router
+from app.celery_app import celery_app
 from app.core.config import settings
+from app.tasks import process_demo_notification
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +30,24 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
+
+
+class HealthResponse(BaseModel):
+    status: Literal["healthy", "unhealthy"]
+    api: Literal["healthy"]
+    database: Literal["connected", "disconnected"]
+
+
+class DemoNotificationRequest(BaseModel):
+    notification_id: str = Field(min_length=1)
+    recipient: str = Field(min_length=3)
+    message: str = Field(min_length=1)
+
+
+class DemoTaskResponse(BaseModel):
+    task_id: str
+    status: str
+    result: dict[str, str] | None = None
 
 
 @app.middleware("http")
@@ -44,26 +66,6 @@ async def security_headers(request: Request, call_next):
 async def http_exception_handler(request: Request, exc: HTTPException):
     detail = exc.detail if isinstance(exc.detail, str) else "Request failed"
     return JSONResponse(status_code=exc.status_code, content={"detail": detail})
-from celery.result import AsyncResult
-from fastapi import FastAPI, HTTPException, Response, status
-from kombu.exceptions import OperationalError
-from pydantic import BaseModel
-from redis.exceptions import RedisError
-
-from app.celery_app import celery_app
-from app.tasks import process_demo_notification
-from fastapi import FastAPI, Response, status
-from pydantic import BaseModel
-
-logger = logging.getLogger(__name__)
-
-app = FastAPI(title="Internship and Industrial Attachment Portal API")
-
-
-class HealthResponse(BaseModel):
-    status: Literal["healthy", "unhealthy"]
-    api: Literal["healthy"]
-    database: Literal["connected", "disconnected"]
 
 
 async def _database_is_connected() -> bool:
@@ -77,18 +79,28 @@ async def _database_is_connected() -> bool:
             return await connection.fetchval("SELECT 1", timeout=1.0) == 1
         finally:
             await connection.close()
-       except (asyncpg.PostgresError, OSError, asyncio.TimeoutError, ValueError) as error:
-    except (
-        asyncpg.PostgresError,
-        OSError,
-        asyncio.TimeoutError,
-        ValueError,
-    ) as error:
+    except (asyncpg.PostgresError, OSError, TimeoutError, ValueError) as error:
         logger.warning("Database health check failed (%s)", type(error).__name__)
         return False
 
 
-@app.get("/health", response_model=HealthResponse, responses={503: {"model": HealthResponse}})
+@app.get(
+    "/health",
+    response_model=HealthResponse,
+    responses={status.HTTP_503_SERVICE_UNAVAILABLE: {"model": HealthResponse}},
+)
+async def health_check(response: Response) -> HealthResponse:
+    database_connected = await _database_is_connected()
+    if not database_connected:
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+
+    return HealthResponse(
+        status="healthy" if database_connected else "unhealthy",
+        api="healthy",
+        database="connected" if database_connected else "disconnected",
+    )
+
+
 @app.post(
     "/demo/tasks",
     response_model=DemoTaskResponse,
@@ -129,28 +141,7 @@ def get_demo_task(task_id: str) -> DemoTaskResponse:
             detail="Background task status is unavailable",
         ) from error
 
-    return DemoTaskResponse(
-        task_id=task_id,
-        status=task_status,
-        result=task_result,
-    )
-
-
-@app.get(
-    "/health",
-    response_model=HealthResponse,
-    responses={status.HTTP_503_SERVICE_UNAVAILABLE: {"model": HealthResponse}},
-)
-async def health_check(response: Response) -> HealthResponse:
-    database_connected = await _database_is_connected()
-    if not database_connected:
-        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
-
-    return HealthResponse(
-        status="healthy" if database_connected else "unhealthy",
-        api="healthy",
-        database="connected" if database_connected else "disconnected",
-    )
+    return DemoTaskResponse(task_id=task_id, status=task_status, result=task_result)
 
 
 app.include_router(api_v1_router, prefix="/api/v1")
