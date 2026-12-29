@@ -578,6 +578,30 @@ docker compose ps
 
 In PowerShell, use `Copy-Item .env.example .env`. The example credentials are for local development only. Keep the `.env` file private and uncommitted; never use the example password outside a local environment.
 
+Install frontend dependencies:
+
+```bash
+npm ci
+```
+
+### Environment Configuration
+
+Create a local environment file and start the API and PostgreSQL:
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+In another terminal, start the frontend:
+
+```bash
+npm run dev
+```
+
+The frontend reads `VITE_API_BASE_URL` from `.env` and displays backend health on the sign-in page. The API endpoint is `http://localhost:8000/health`.
+
+Never commit `.env` files containing credentials or secrets.
 The backend stack contains FastAPI, PostgreSQL, Redis, and a Celery worker. The API is available at `http://localhost:8000`, and its database health endpoint is `http://localhost:8000/health`. Install backend test dependencies and run the tests from the backend directory:
 
 ```bash
@@ -654,7 +678,7 @@ Team member names and assigned responsibilities will be added after the team is 
 
 The project is being established with an emphasis on requirements quality, architectural discipline, collaborative development, security, and continuous quality assurance.
 
-Features described in this README represent the intended scope and are not necessarily implemented.
+Features described in this README represent the intended scope; most product workflows are not yet implemented. The current frontend uses demonstration data and preview accounts. The backend currently exposes a database-aware `/health` endpoint.
 
 Progress will be tracked through GitHub Issues, Pull Requests, Projects, and Milestones.
 
