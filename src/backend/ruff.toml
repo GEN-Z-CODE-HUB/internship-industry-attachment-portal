@@ -1,0 +1,3 @@
+[lint]
+# The API router intentionally imports its schema and model namespaces with *.
+ignore = ["F403", "F405"]

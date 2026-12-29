@@ -501,42 +501,18 @@ docs/security/THREAT_MODEL.md
 
 ## 15. CI/CD and Deployment
 
-The project will implement an automated CI/CD workflow using GitHub Actions.
+### Application CI
 
-### Planned CI Pipeline
+The `Application CI` GitHub Actions workflow runs on pushes to `main` and
+`develop` and on pull requests targeting either branch. It lints the frontend,
+checks TypeScript, builds the frontend for production, lints the backend, and
+runs backend tests with branch coverage. The coverage summary appears in the
+job log and the XML report is uploaded as a downloadable artifact. Any failed
+check fails its job. See [CI documentation](docs/CI.md) for local commands and
+workflow details.
 
-```text
-Developer pushes code
-        |
-        v
-GitHub Pull Request
-        |
-        v
-Install Dependencies
-        |
-        v
-Lint and Format Checks
-        |
-        v
-Unit and Integration Tests
-        |
-        v
-Coverage Verification
-        |
-        v
-Dependency Security Audit
-        |
-        v
-Application Build
-        |
-        v
-Container Image Build
-        |
-        v
-Staging Deployment
-```
-
-The staging environment will be used to demonstrate the working application.
+Staging deployment remains a future step and will be used to demonstrate the
+working application.
 
 Deployment configuration, environment variables, health checks, and operational procedures will be documented.
 

@@ -1,3 +1,5 @@
+import os
+
 from collections.abc import Generator
 
 import pytest
@@ -49,7 +51,5 @@ def client(db_engine) -> Generator[TestClient, None, None]:
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
-import os
-
 os.environ["CELERY_BROKER_URL"] = "memory://"
 os.environ["CELERY_RESULT_BACKEND"] = "cache+memory://"
