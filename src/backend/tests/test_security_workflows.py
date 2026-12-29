@@ -1,11 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
-from app.core.security import create_access_token, hash_password, verify_password
+from app.core.security import hash_password, verify_password
 from app.db.models import (
-    Application,
-    Company,
-    CompanyRepresentative,
-    Opportunity,
     Role,
     StudentProfile,
     User,

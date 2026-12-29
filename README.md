@@ -501,42 +501,18 @@ docs/security/THREAT_MODEL.md
 
 ## 15. CI/CD and Deployment
 
-The project will implement an automated CI/CD workflow using GitHub Actions.
+### Application CI
 
-### Planned CI Pipeline
+The `Application CI` GitHub Actions workflow runs on pushes to `main` and
+`develop` and on pull requests targeting either branch. It lints the frontend,
+checks TypeScript, builds the frontend for production, lints the backend, and
+runs backend tests with branch coverage. The coverage summary appears in the
+job log and the XML report is uploaded as a downloadable artifact. Any failed
+check fails its job. See [CI documentation](docs/CI.md) for local commands and
+workflow details.
 
-```text
-Developer pushes code
-        |
-        v
-GitHub Pull Request
-        |
-        v
-Install Dependencies
-        |
-        v
-Lint and Format Checks
-        |
-        v
-Unit and Integration Tests
-        |
-        v
-Coverage Verification
-        |
-        v
-Dependency Security Audit
-        |
-        v
-Application Build
-        |
-        v
-Container Image Build
-        |
-        v
-Staging Deployment
-```
-
-The staging environment will be used to demonstrate the working application.
+Staging deployment remains a future step and will be used to demonstrate the
+working application.
 
 Deployment configuration, environment variables, health checks, and operational procedures will be documented.
 
@@ -602,6 +578,30 @@ docker compose ps
 
 In PowerShell, use `Copy-Item .env.example .env`. The example credentials are for local development only. Keep the `.env` file private and uncommitted; never use the example password outside a local environment.
 
+Install frontend dependencies:
+
+```bash
+npm ci
+```
+
+### Environment Configuration
+
+Create a local environment file and start the API and PostgreSQL:
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+In another terminal, start the frontend:
+
+```bash
+npm run dev
+```
+
+The frontend reads `VITE_API_BASE_URL` from `.env` and displays backend health on the sign-in page. The API endpoint is `http://localhost:8000/health`.
+
+Never commit `.env` files containing credentials or secrets.
 The backend stack contains FastAPI, PostgreSQL, Redis, and a Celery worker. The API is available at `http://localhost:8000`, and its database health endpoint is `http://localhost:8000/health`. Install backend test dependencies and run the tests from the backend directory:
 
 ```bash
@@ -678,7 +678,7 @@ Team member names and assigned responsibilities will be added after the team is 
 
 The project is being established with an emphasis on requirements quality, architectural discipline, collaborative development, security, and continuous quality assurance.
 
-Features described in this README represent the intended scope and are not necessarily implemented.
+Features described in this README represent the intended scope; most product workflows are not yet implemented. The current frontend uses demonstration data and preview accounts. The backend currently exposes a database-aware `/health` endpoint.
 
 Progress will be tracked through GitHub Issues, Pull Requests, Projects, and Milestones.
 

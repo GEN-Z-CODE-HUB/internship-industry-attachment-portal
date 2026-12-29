@@ -6,8 +6,6 @@ import {
   BriefcaseBusiness,
   Building2,
   CalendarDays,
-  ChevronDown,
-  ClipboardCheck,
   FileText,
   GraduationCap,
   Library,
