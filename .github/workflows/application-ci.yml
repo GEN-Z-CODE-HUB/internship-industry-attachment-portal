@@ -56,7 +56,11 @@ jobs:
       - name: Run backend tests with coverage
         id: test
         run: >-
+<<<<<<< HEAD
           python -m pytest --cov=app --cov-branch --cov-report=term-missing
+=======
+          pytest --cov=app --cov-branch --cov-report=term-missing
+>>>>>>> 62f1da9bac06b0cccce6f9d94bebe44cfba9fd98
           --cov-report=xml:coverage.xml tests
       - name: Upload backend coverage report
         if: always() && hashFiles('src/backend/coverage.xml') != ''

@@ -214,6 +214,8 @@ export default function SignIn() {
               <p><strong>Need access to the portal?</strong> Accounts are provisioned by your department or organisation. <a href="mailto:internships@ug.edu.gh">Contact the department</a> for assistance.</p>
             </div>
 
+            <BackendStatusNotice />
+
             <div className="demo-access">
               <div className="demo-access-heading">
                 <span><KeyRound size={16} /></span>
