@@ -11,6 +11,10 @@
 **/.env
 **/.env.*
 !**/.env.example
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
 src/backend/tests/
 src/frontend/node_modules/
 src/frontend/dist/
