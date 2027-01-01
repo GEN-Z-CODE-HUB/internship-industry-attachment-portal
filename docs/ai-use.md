@@ -324,10 +324,12 @@ Asked the AI to review the repository's current security automation, configure C
 - Added `SECURITY.md` with private vulnerability-reporting and maintainer-response guidance.
 - Added `docs/security-scanning.md` and linked the process from `CONTRIBUTING.md`.
 - Restored the backend CI test command to `python -m pytest` after reviewing the current workflow.
+- Removed a duplicate legacy service block from `docker-compose.yml` after CI showed the merged default branch could not parse the Compose file.
 
 ### Verification
 
 - [X] The CodeQL and application CI workflow files parse as YAML.
+- [X] `docker compose config --quiet` passed after removing the duplicate Compose definitions.
 - [X] `git diff --check` passed.
 - [X] No tracked `.env`, private-key, or certificate files were found.
 - [ ] Repository-level secret-scanning, push-protection, and Dependabot-alert settings were verified by a repository administrator.
