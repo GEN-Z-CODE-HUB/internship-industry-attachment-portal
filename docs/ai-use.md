@@ -248,3 +248,57 @@ Project reviewers replaced placeholders, add actual findings, assign owners, rec
 - [ ] The final validation checklist was completed and approved.
 - Aligned the stakeholder list to explicitly include **Workplace / Company Supervisors** alongside Students, Company Representatives, Academic Supervisors, and Department Administrators so it matches our approved kickoff scope.
 - Replaced placeholder issue references in the PR description with the actual GitHub Issue number under `https://github.com/GEN-Z-CODE-HUB` and verified open departmental validation questions (authentication flow, company decision workflow, and supervisor assignment rules)[cite: 4].
+
+## AI-Assisted Contribution Record — Issue #63
+
+### Task
+
+Add automated Docker Compose validation and backend image builds to GitHub Actions, ensure builds do not rely on developer-local files or embed secrets, and document the container build process.
+
+### AI Tool
+
+OpenAI Codex.
+
+### Prompt Summary
+
+Asked the AI to review the Dockerfiles, Compose configuration, and CI workflows; implement automated container validation; check secret and local-file handling; and document the build steps. Follow-up prompts asked the AI to investigate failing backend tests and image builds and repair the CI blockers.
+
+### Generated Content
+
+- Updated the backend CI test command to run pytest as a Python module.
+- Regenerated the hash-locked backend runtime dependencies to include the pinned `pycparser` dependency required by `cffi`.
+- Updated the backend CI instructions to match the workflow.
+
+### Verification
+
+- [X] Docker Compose configuration passed validation in GitHub Actions.
+- [X] Backend Docker image built successfully in GitHub Actions.
+- [X] Backend Ruff checks passed locally.
+- [X] Backend tests passed locally (17 passed).
+- [X] `.dockerignore` excludes local environment and credential files; the Dockerfile copies only the runtime lockfile and backend application code.
+
+## AI-Assisted Contribution Record — Issue #64
+
+### Task
+
+Configure Dependabot to monitor frontend and backend dependencies, group routine updates where practical, and document how update pull requests should be reviewed and tested.
+
+### AI Tool
+
+OpenAI Codex.
+
+### Prompt Summary
+
+Asked the AI to review the repository’s dependency management, configure scheduled Dependabot updates for npm, Python, and GitHub Actions, group minor and patch updates where practical, and document the review and validation process for dependency pull requests.
+
+### Generated Content
+
+- Added Dependabot update configuration for frontend, backend, and GitHub Actions dependencies.
+- Grouped minor and patch updates by ecosystem and set the weekly update schedule.
+- Documented dependency update review steps, including lockfile consistency and CI validation.
+
+### Verification
+
+- [X] The configuration and review guidance were merged through PR #85.
+- [X] Dependabot subsequently opened dependency update pull requests for the configured ecosystems.
+- [X] Dependency updates remain subject to CI and human review before merge.
