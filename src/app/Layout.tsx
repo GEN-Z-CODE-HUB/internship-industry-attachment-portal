@@ -6,10 +6,7 @@ import {
   BriefcaseBusiness,
   Building2,
   CalendarDays,
-<<<<<<< HEAD
   ChevronDown,
-=======
->>>>>>> 62f1da9bac06b0cccce6f9d94bebe44cfba9fd98
   FileText,
   GraduationCap,
   Library,
