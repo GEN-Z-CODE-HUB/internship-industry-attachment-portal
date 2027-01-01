@@ -1,4 +1,5 @@
-# Backend development
+# Backend Development Environment
+
 
 From the repository root, copy the example environment file and start the stack:
 
@@ -16,6 +17,7 @@ The API is available at `http://localhost:8000` and its interactive documentatio
 The demonstration notification task retries transient failures at most three times with exponential backoff, up to 60 seconds. Permanent errors are logged and are not retried. Redis outages are logged, and task publishing fails instead of reporting a task as queued. See [the resilience pattern](../../docs/architecture/background-task-resilience.md) for retry, failure, and idempotency details.
 
 To run the API image outside Compose, provide a reachable PostgreSQL `DATABASE_URL`:
+
 # FastAPI Backend Container
 
 Start the API and PostgreSQL using Docker Compose from the repository root:
