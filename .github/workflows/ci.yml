@@ -60,3 +60,22 @@ jobs:
           else
             echo "No Python source found; Radon analysis was not applicable."
           fi
+
+  docker:
+    name: Docker Compose validation and backend image build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Validate Docker Compose configuration
+        env:
+          POSTGRES_DB: internship_portal
+          POSTGRES_USER: portal
+          # Compose requires a password to interpolate DATABASE_URL. This fake value
+          # is used only for configuration validation and is not a deployment secret.
+          POSTGRES_PASSWORD: ci-compose-validation-only
+        run: docker compose config --quiet
+
+      - name: Build backend image
+        run: docker build --file Dockerfile --tag internship-portal-api:ci .
