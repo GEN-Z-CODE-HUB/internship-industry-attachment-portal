@@ -442,7 +442,14 @@ The AI-use record should include:
 
 Every member remains responsible for the quality and correctness of their contribution.
 
-## 17. Example: Complete Contribution Workflow
+## 17. Security Scanning and Vulnerability Reports
+
+- Do not commit real credentials, tokens, private keys, or production data.
+- Keep local environment files out of Git and use only fake placeholders in `.env.example`.
+- Review CodeQL, Dependabot, and secret-scanning alerts using the process in [`docs/security-scanning.md`](docs/security-scanning.md).
+- Report suspected vulnerabilities privately using [`SECURITY.md`](SECURITY.md); do not post exploit details, credentials, or private data in public issues or pull requests.
+
+## 18. Example: Complete Contribution Workflow
 
 Suppose Matthew is assigned GitHub issue `#15` to prepare the stakeholder analysis.
 
@@ -503,7 +510,7 @@ git pull origin develop
 
 Matthew can now move on to his next assigned issue.
 
-## 18. Team Responsibilities
+## 19. Team Responsibilities
 
 | Role | Contribution to the workflow |
 |---|---|
@@ -515,7 +522,7 @@ Matthew can now move on to his next assigned issue.
 | UX & Documentation Leads | Maintain documentation quality and design-related deliverables |
 | All team members | Follow the contribution workflow and review assigned work |
 
-## 19. Final Reminder
+## 20. Final Reminder
 
 **No task is considered properly submitted simply because it has been completed on a personal computer or pushed to GitHub.**
 

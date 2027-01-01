@@ -246,6 +246,7 @@ Project reviewers replaced placeholders, add actual findings, assign owners, rec
 - [ ] Requirements and acceptance criteria were assessed for testability.
 - [ ] Review comments were addressed or recorded.
 - [ ] The final validation checklist was completed and approved.
+
 - Aligned the stakeholder list to explicitly include **Workplace / Company Supervisors** alongside Students, Company Representatives, Academic Supervisors, and Department Administrators so it matches our approved kickoff scope.
 - Replaced placeholder issue references in the PR description with the actual GitHub Issue number under `https://github.com/GEN-Z-CODE-HUB` and verified open departmental validation questions (authentication flow, company decision workflow, and supervisor assignment rules)[cite: 4].
 
@@ -302,3 +303,32 @@ Asked the AI to review the repository’s dependency management, configure sched
 - [X] The configuration and review guidance were merged through PR #85.
 - [X] Dependabot subsequently opened dependency update pull requests for the configured ecosystems.
 - [X] Dependency updates remain subject to CI and human review before merge.
+
+## AI-Assisted Contribution Record — Issue #65
+
+### Task
+
+Configure repository security scanning and document how maintainers review and respond to security findings.
+
+### AI Tool
+
+OpenAI Codex.
+
+### Prompt Summary
+
+Asked the AI to review the repository's current security automation, configure CodeQL for supported source languages, document secret-scanning and push-protection settings and plan limitations, and define a secure vulnerability-reporting and alert-response process.
+
+### Generated Content
+
+- Added a CodeQL workflow for JavaScript/TypeScript and Python on pushes and pull requests to `main` and `develop`, with a weekly scheduled scan.
+- Added `SECURITY.md` with private vulnerability-reporting and maintainer-response guidance.
+- Added `docs/security-scanning.md` and linked the process from `CONTRIBUTING.md`.
+- Restored the backend CI test command to `python -m pytest` after reviewing the current workflow.
+
+### Verification
+
+- [X] The CodeQL and application CI workflow files parse as YAML.
+- [X] `git diff --check` passed.
+- [X] No tracked `.env`, private-key, or certificate files were found.
+- [ ] Repository-level secret-scanning, push-protection, and Dependabot-alert settings were verified by a repository administrator.
+- [ ] CodeQL completes a successful GitHub Actions run after the workflow is merged.
