@@ -55,7 +55,7 @@ jobs:
         run: ruff check app tests
       - name: Run backend tests with coverage
         id: test
-        run: >-
+        run: 
           pytest --cov=app --cov-branch --cov-report=term-missing
           --cov-report=xml:coverage.xml tests
       - name: Upload backend coverage report
