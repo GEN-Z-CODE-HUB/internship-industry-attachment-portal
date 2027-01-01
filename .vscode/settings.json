@@ -1,4 +1,8 @@
 {
+<<<<<<< HEAD
+    "python.terminal.useEnvFile": true,
+=======
+>>>>>>> 62f1da9bac06b0cccce6f9d94bebe44cfba9fd98
     "sonarlint.connectedMode.project": {
         "connectionId": "gen-z-code-hub",
         "projectKey": "GEN-Z-CODE-HUB_internship-industry-attachment-portal"
