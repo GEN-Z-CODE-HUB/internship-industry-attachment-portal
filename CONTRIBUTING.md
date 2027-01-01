@@ -31,10 +31,10 @@ We will use a feature-branch workflow.
 
 | Branch | Purpose |
 |---|---|
-| `main` | Stable, reviewed project version. Direct pushes are prohibited. |
-| `develop` | Integration branch where completed and reviewed contributions are combined. |
+| `main` | Stable project version. Integration and release pull requests from `develop` target this branch. |
+| `develop` | Shared integration branch. Issue branches target this branch first. |
 
-The team should establish `develop` as the integration branch if it does not already exist.
+Repository branch protection is not part of this contributor workflow. Contributors must use pull requests and peer review as described here. GitHub settings are not claimed to enforce these rules.
 
 ### 2.2 Working branches
 
@@ -234,7 +234,7 @@ On GitHub:
 2. Navigate to the **Pull Requests** section.
 3. Select **New Pull Request**.
 4. Select your working branch as the compare branch.
-5. Select `develop` as the base branch.
+5. Select `develop` as the base branch for issue work. Pull requests to `main` are for integrating reviewed work from `develop`.
 6. Review the changes displayed by GitHub.
 7. Create the Pull Request.
 8. Add the appropriate reviewer.
@@ -318,16 +318,7 @@ Do not create a new PR for every correction. Push the corrections to the origina
 
 ## 11. Continuous Integration and Quality Checks
 
-Before a PR can be merged, the required GitHub Actions checks must pass.
-
-The project's intended CI checks include:
-
-- Linting and formatting.
-- Automated tests.
-- Test coverage requirements where applicable.
-- Static Application Security Testing (SAST).
-- Dependency vulnerability auditing.
-- Other checks introduced by the DevOps and QA teams.
+Before merging, wait for the checks that run on the target branch and report their result in the PR. On this `develop` branch, the current `CI` workflow reports `Static analysis` and `Radon Python complexity`. Application lint, type, build, and backend test checks are not present on this branch's workflow configuration; do not describe them as required here.
 
 A PR should not be merged when required checks fail.
 
@@ -345,7 +336,7 @@ Do not bypass quality gates simply to merge work faster.
 
 A PR can be merged only when:
 
-- It targets the correct base branch (`develop`).
+- It targets `develop` for issue work, or `main` for an integration PR from `develop`.
 - It has at least one peer approval.
 - Required CI checks pass.
 - Review comments have been resolved.
@@ -411,14 +402,14 @@ Do not continue using an old branch for an unrelated issue.
 
 | Rule | Requirement |
 |---|---|
-| Direct pushes to `main` | Prohibited |
-| Direct pushes to `develop` | Prohibited |
+| Direct pushes to `main` | Avoid; use an integration PR from `develop` |
+| Direct pushes to `develop` | Avoid; use an issue PR |
 | Working on `main` | Not allowed |
 | Working on `develop` | Not allowed |
 | Working branches | Required for every issue |
 | PR before integration | Mandatory |
-| Peer approval | At least one approval |
-| CI checks | Required checks must pass |
+| Peer approval | At least one peer approval before merge |
+| CI checks | Checks that run on the target branch must pass |
 | Issue reference | Every PR must link its issue |
 | Commit messages | Must be meaningful |
 | Secrets and credentials | Must never be committed |
