@@ -31,7 +31,7 @@ Run the backend checks from `src/backend`:
 ```sh
 python -m pip install -r requirements-dev.txt
 ruff check app tests
-pytest --cov=app --cov-branch --cov-report=term-missing \
+python -m pytest --cov=app --cov-branch --cov-report=term-missing \
   --cov-report=xml:coverage.xml tests
 ```
 
