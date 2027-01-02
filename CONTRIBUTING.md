@@ -1,4 +1,3 @@
-# CONTRIBUTING.md
 # Team Contribution and GitHub Workflow Guide
 
 **Project:** UG Internship & Industrial Attachment Portal  
@@ -13,6 +12,7 @@
 This document defines how every team member is expected to contribute to the project repository.
 
 The goal is to ensure that:
+
 - Every task is properly documented and tracked.
 - Team members work independently without overwriting one another's work.
 - All contributions are reviewed before integration.
@@ -146,6 +146,8 @@ For documentation tasks:
 - Use meaningful headings and subheadings.
 - Maintain consistent terminology.
 - Reference relevant requirements and issue IDs.
+- Check relative Markdown links and heading fragments when adding or moving documentation.
+- Run `npm run docs:lint`; the Documentation checks workflow also validates internal links offline on pushes and pull requests to `main` and `develop`.
 - Do not submit incomplete or unverified information as fact.
 
 For development tasks:

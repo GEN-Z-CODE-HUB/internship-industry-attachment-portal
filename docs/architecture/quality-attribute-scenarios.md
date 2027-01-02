@@ -694,13 +694,13 @@ Verification results should be recorded as evidence rather than assumed from arc
 
 ### External Research Sources
 
-1. Carnegie Mellon University Software Engineering Institute — Quality Attribute Scenarios and architecture analysis.https://www.sei.cmu.edu/
-2. Google Site Reliability Engineering — Availability Table.https://sre.google/sre-book/availability-table/
-3. OWASP Cheat Sheet Series — Authorization Testing Automation.https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html
-4. OWASP Cheat Sheet Series — Authorization.https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
-5. World Wide Web Consortium — Web Content Accessibility Guidelines (WCAG) 2.2.https://www.w3.org/TR/wcag/
+1. Carnegie Mellon University Software Engineering Institute — Quality Attribute Scenarios and architecture analysis.<https://www.sei.cmu.edu/>
+2. Google Site Reliability Engineering — Availability Table.<https://sre.google/sre-book/availability-table/>
+3. OWASP Cheat Sheet Series — Authorization Testing Automation.<https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html>
+4. OWASP Cheat Sheet Series — Authorization.<https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html>
+5. World Wide Web Consortium — Web Content Accessibility Guidelines (WCAG) 2.2.<https://www.w3.org/TR/wcag/>
 6. Google Site Reliability Engineering — Error Budget Policy for Service Reliability.
-   https://sre.google/workbook/error-budget-policy/
+   <https://sre.google/workbook/error-budget-policy/>
 
 ---
 
@@ -733,7 +733,10 @@ The document remains subject to team review and validation, particularly for pro
 - [ ] Additional proposed targets are clearly identified.
 - [ ] Scenarios are reviewed by the team.
 - [ ] The document is committed to `docs/architecture/quality-attribute-scenarios.md`.
-# Quality Attribute Scenarios — Internship and Industrial Attachment Portal
+
+<!-- markdownlint-disable MD025 -->
+# Additional Quality Attribute Scenarios
+<!-- markdownlint-enable MD025 -->
 
 | Document Information | Details                                                                                                           |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -1427,13 +1430,13 @@ Verification results should be recorded as evidence rather than assumed from arc
 
 ### External Research Sources
 
-1. Carnegie Mellon University Software Engineering Institute — Quality Attribute Scenarios and architecture analysis.https://www.sei.cmu.edu/
-2. Google Site Reliability Engineering — Availability Table.https://sre.google/sre-book/availability-table/
-3. OWASP Cheat Sheet Series — Authorization Testing Automation.https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html
-4. OWASP Cheat Sheet Series — Authorization.https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
-5. World Wide Web Consortium — Web Content Accessibility Guidelines (WCAG) 2.2.https://www.w3.org/TR/wcag/
+1. Carnegie Mellon University Software Engineering Institute — Quality Attribute Scenarios and architecture analysis.<https://www.sei.cmu.edu/>
+2. Google Site Reliability Engineering — Availability Table.<https://sre.google/sre-book/availability-table/>
+3. OWASP Cheat Sheet Series — Authorization Testing Automation.<https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html>
+4. OWASP Cheat Sheet Series — Authorization.<https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html>
+5. World Wide Web Consortium — Web Content Accessibility Guidelines (WCAG) 2.2.<https://www.w3.org/TR/wcag/>
 6. Google Site Reliability Engineering — Error Budget Policy for Service Reliability.
-   https://sre.google/workbook/error-budget-policy/
+   <https://sre.google/workbook/error-budget-policy/>
 
 ---
 
