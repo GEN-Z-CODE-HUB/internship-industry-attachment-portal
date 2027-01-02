@@ -94,7 +94,8 @@ Before merging changes:
 - All automated tests must pass.
 - Coverage reports must be generated.
 - Failed checks must be resolved before merging.
-# CI Checks
+
+## CI Checks
 
 ## Workflows
 

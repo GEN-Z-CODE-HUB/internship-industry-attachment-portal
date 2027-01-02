@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "lint": "npx --yes @biomejs/biome@2.3.11 lint --only=correctness/noUnusedImports src",
+    "docs:lint": "npx --yes markdownlint-cli2@0.25.0 \"*.md\" \"docs/**/*.md\" \"src/**/*.md\" \"tests/**/*.md\" \".github/**/*.md\" \".figma/**/*.md\"",
     "typecheck": "tsc -b --pretty false",
     "build": "vite build",
     "preview": "vite preview"
@@ -14,16 +15,16 @@
     "@tailwindcss/vite": "^4.1.12",
     "docker": "^1.0.0",
     "lucide-react": "^0.468.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router": "^7.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
     "tailwindcss": "^4.1.12"
   },
   "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^5.7.2",
-    "vite": "^6.0.3"
+    "vite": "^8.4.6"
   }
 }

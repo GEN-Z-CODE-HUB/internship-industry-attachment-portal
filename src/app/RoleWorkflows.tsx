@@ -18,20 +18,17 @@ import {
   GraduationCap,
   Info,
   MapPin,
-  MessageSquare,
   Pencil,
   Plus,
   Search,
   Send,
   ShieldCheck,
   Upload,
-  UserCheck,
-  Users,
   X,
 } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { opportunities } from "./data";
-import type { DemoApplication, DemoReport } from "./DemoState";
+import type { DemoReport } from "./DemoState";
 import { useDemoState } from "./DemoState";
 import { useDialogAccessibility } from "./useDialogAccessibility";
 

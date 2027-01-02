@@ -19,7 +19,6 @@ The platform should centralise the attachment lifecycle while providing role-spe
 
 ### 2.3.1 Students
 
-
 **Objectives**
 
 - Discover suitable internship opportunities.
@@ -236,7 +235,6 @@ The platform should centralise the attachment lifecycle while providing role-spe
 
 ## 2.4. Stakeholder Interaction Summary
 
-
 | Stakeholder              | Primary Entry Point  | Key Activities                                               | Main Outputs                                  |
 | ------------------------ | -------------------- | ------------------------------------------------------------ | --------------------------------------------- |
 | Student                  | Student dashboard    | Search, apply, submit logbooks, receive feedback             | Applications, placement records, logbooks     |
@@ -247,7 +245,6 @@ The platform should centralise the attachment lifecycle while providing role-spe
 ## 2.5. Shared Requirements
 
 ### 2.5.1 Functional Requirements
-
 
 - The system shall support secure authentication and role-based access.
 - Students shall be able to search and apply for published opportunities.
@@ -287,7 +284,6 @@ The platform should centralise the attachment lifecycle while providing role-spe
 
 ## 2.7. Constraints
 
-
 - The initial release shall remain within the confirmed project scope.
 - Real student records, CVs, credentials, and evaluation data shall not be committed to the repository.
 - External system integration is not confirmed for the initial release.
@@ -297,7 +293,6 @@ The platform should centralise the attachment lifecycle while providing role-spe
 - The final technology and deployment stack shall follow approved project decisions.
 
 ## 2.8. Out of Scope for the Initial Release
-
 
 The following items are not confirmed requirements:
 
@@ -311,7 +306,6 @@ The following items are not confirmed requirements:
 - Organisation-wide reporting outside authorised departmental scope.
 
 ## 2.9. Unresolved Questions
-
 
 1. What exact eligibility rules apply to each programme or department?
 2. How are company accounts verified before opportunities can be published?
@@ -389,7 +383,7 @@ Stakeholders should validate requirements through these steps:
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | #5    | Stakeholder objectives, responsibilities, problems, interactions, requirements, assumptions, constraints, unresolved questions, and validation plan |
 
-# 3. User-Story Catalogue
+## 3. User-Story Catalogue
 
 **Issue:** #6 — Develop User Stories and Gherkin Acceptance Criteria
 **Milestone:** M1 — Requirements Engineering
@@ -883,9 +877,6 @@ Before implementation, stakeholders should confirm:
 | Stories have unique identifiers             | US-01 through US-21                   |
 | No duplicate or contradictory stories exist | Coverage reviewed in Sections 4 and 5 |
 
-```
-```
-
 ## 4. Operational and Technical Non-Functional Requirements (NFRs)
 
 The following requirements define the operational and technical quality targets for the platform. They are aligned with ISO/IEC 25010:2023 quality characteristics and are tailored to the proposed React/Node.js/Express/PostgreSQL technology stack.
@@ -938,7 +929,7 @@ The following requirements define the operational and technical quality targets 
 - **Assumptions:** JWT or session cookies handle authentication; middleware enforces role checks.
 - **Verification Method:** Automated integration tests attempting unauthorized access; SAST via GitHub Actions.
 
-# 5.Prioritised Product Backlog — WSJF
+## 5.Prioritised Product Backlog — WSJF
 
 **Related issue:** #10 — Prioritised Product Backlog with WSJF
 **Status:** Draft for stakeholder validation
@@ -1051,4 +1042,5 @@ Items with equal WSJF scores share the same priority rank. Ties should be resolv
 | Backlog items are ranked by priority                                   | Section 3 ranks items and identifies ties                                      |
 | Scoring assumptions are documented                                     | Section 5                                                                      |
 | Prioritised backlog is ready for inclusion in `docs/requirements.md` | Sections 1–7 provide the method, estimates, rationale, and validation plan    |
+
 - **Verification Method:** Automated integration tests attempting unauthorized access; SAST via GitHub Actions.

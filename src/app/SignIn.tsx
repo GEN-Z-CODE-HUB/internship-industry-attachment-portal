@@ -16,6 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router";
+import { BackendStatusNotice } from "./BackendStatus";
 
 type FieldErrors = {
   email?: string;
