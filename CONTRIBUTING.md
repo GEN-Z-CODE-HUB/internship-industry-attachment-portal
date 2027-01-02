@@ -57,6 +57,9 @@ Replace `issue-number` with the actual GitHub issue number.
 
 **Important:** One issue should normally have one working branch. If you are assigned multiple independent issues, create separate branches for them.
 
+Release preparation, candidate branches, version tags, and release notes
+follow the [release process](docs/release-process.md).
+
 ## 3. Before Starting Any Task
 
 Before writing code or documentation:
