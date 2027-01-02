@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
+from app.core.config import settings
 from app.core.security import hash_password, verify_password
 from app.db.models import (
     Role,
@@ -39,6 +40,44 @@ def test_login_rejects_invalid_credentials(client):
     response = client.post("/api/v1/auth/login", json={"email": "missing@example.com", "password": "StrongPassword!123"})
     assert response.status_code == 401
     assert "missing" not in response.text.lower()
+
+
+def test_login_returns_short_lived_token_and_server_user(client, db):
+    user = add_user(db, "student@example.com", Role.STUDENT)
+    db.commit()
+
+    response = client.post(
+        "/api/v1/auth/login",
+        json={"email": "student@example.com", "password": "StrongPassword!123"},
+    )
+
+    assert response.status_code == 200
+    token_response = response.json()
+    assert token_response["token_type"] == "bearer"
+    assert token_response["expires_in"] == settings.access_token_minutes * 60
+
+    user.role = Role.UNIVERSITY_SUPERVISOR
+    db.commit()
+    current_user = client.get(
+        "/api/v1/auth/me",
+        headers=auth_header(token_response["access_token"]),
+    )
+
+    assert current_user.status_code == 200
+    assert current_user.json() == {
+        "id": user.id,
+        "email": "student@example.com",
+        "role": Role.UNIVERSITY_SUPERVISOR.value,
+        "is_active": True,
+    }
+
+
+def test_current_user_requires_valid_token(client):
+    assert client.get("/api/v1/auth/me").status_code == 401
+    assert client.get(
+        "/api/v1/auth/me",
+        headers=auth_header("not-a-valid-token"),
+    ).status_code == 401
 
 
 def test_role_and_resource_owner_enforcement(client, db):

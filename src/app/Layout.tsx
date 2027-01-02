@@ -19,9 +19,11 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { Navigate, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import type { Role } from "./data";
 import { roleLabels } from "./data";
+import { useAuth } from "./AuthProvider";
+import { appRoleForBackendRole } from "./auth-routing";
 import { useDialogAccessibility } from "./useDialogAccessibility";
 
 type AccessibilityPreferences = {
@@ -109,12 +111,7 @@ export type OutletContext = {
 export default function Layout() {
   const location = useLocation();
   const navigate = useNavigate();
-  const role: Role = (() => {
-    if (location.pathname.startsWith("/company/")) return "company";
-    if (location.pathname.startsWith("/supervisor/")) return "supervisor";
-    if (location.pathname.startsWith("/admin/")) return "administrator";
-    return "student";
-  })();
+  const { user, signOut } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [accessibilityOpen, setAccessibilityOpen] = useState(false);
@@ -162,6 +159,15 @@ export default function Layout() {
     setPreferences((current) => ({ ...current, [key]: !current[key] }));
   };
 
+  if (!user) return <Navigate to="/" replace />;
+
+  const role: Role = appRoleForBackendRole(user.role);
+  const avatar = user.email.split("@")[0].slice(0, 2).toUpperCase();
+  const handleSignOut = () => {
+    void signOut();
+    navigate("/", { replace: true });
+  };
+
   return (
     <div className="app-shell">
       {mobileOpen && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
@@ -181,7 +187,7 @@ export default function Layout() {
         </nav>
         <div className="sidebar-bottom">
           {role === "student" && <NavLink to="/settings" className="nav-item"><Settings size={19} /><span>Settings</span></NavLink>}
-          <NavLink to="/" className="nav-item logout"><LogOut size={19} /><span>Sign out</span></NavLink>
+          <button type="button" className="nav-item logout" onClick={handleSignOut}><LogOut size={19} /><span>Sign out</span></button>
           <div className="help-card">
             <CalendarDays size={20} />
             <div><strong>{role === "company" ? "2026 recruitment cycle" : "Attachment period"}</strong><span>{role === "company" ? "5 active internship postings" : "03 Jun – 30 Aug 2026"}</span></div>
@@ -215,15 +221,15 @@ export default function Layout() {
             </div>
             <div className="profile-wrap" ref={profileRef}>
               <button ref={profileButtonRef} className="profile-button" onClick={() => setProfileOpen((value) => !value)} aria-expanded={profileOpen} aria-haspopup="menu" aria-controls="profile-menu">
-                <span className="avatar">{role === "student" ? "AM" : role === "company" ? "YA" : role === "supervisor" ? "DO" : "EA"}</span>
-                <span className="profile-copy"><strong>{role === "student" ? "Ama Mensah" : role === "company" ? "Yaw Antwi" : role === "supervisor" ? "Dr. E. Owusu" : "Esi Addo"}</strong><small>{roleLabels[role]}</small></span>
+                <span className="avatar">{avatar}</span>
+                <span className="profile-copy"><strong>{user.email}</strong><small>{roleLabels[role]}</small></span>
                 <ChevronDown size={16} />
               </button>
               {profileOpen && (
                 <div className="profile-menu">
                   <span className="menu-heading">{roleLabels[role]}</span>
                   {(role === "student" || role === "company") && <button onClick={() => { setProfileOpen(false); navigate(role === "company" ? "/company/profile" : "/settings"); }}><span>Account profile</span></button>}
-                  <button onClick={() => { setProfileOpen(false); navigate("/"); }}><span>Sign out</span></button>
+                  <button onClick={() => { setProfileOpen(false); handleSignOut(); }}><span>Sign out</span></button>
                 </div>
               )}
             </div>

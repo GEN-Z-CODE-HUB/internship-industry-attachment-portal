@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import {
   ArrowRight,
   BookOpenText,
@@ -9,13 +9,15 @@ import {
   Eye,
   EyeOff,
   GraduationCap,
-  KeyRound,
   LockKeyhole,
   Mail,
   ShieldCheck,
   Users,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router";
+import { AuthApiError } from "./auth-api";
+import { useAuth } from "./AuthProvider";
+import { dashboardPathForRole } from "./auth-routing";
 import { BackendStatusNotice } from "./BackendStatus";
 
 type FieldErrors = {
@@ -23,29 +25,28 @@ type FieldErrors = {
   password?: string;
 };
 
-const demoAccounts = [
-  { role: "Student", email: "student@ugia.demo", password: "Student2026!", path: "/dashboard" },
-  { role: "Company Representative", email: "company@ugia.demo", password: "Company2026!", path: "/company/dashboard" },
-  { role: "University Supervisor", email: "supervisor@ugia.demo", password: "Supervisor2026!", path: "/supervisor/dashboard" },
-  { role: "University Administrator", email: "admin@ugia.demo", password: "Admin2026!", path: "/admin/dashboard" },
-] as const;
-
 export default function SignIn() {
   const navigate = useNavigate();
+  const { user, notice, signIn, clearNotice } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [remember, setRemember] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [authError, setAuthError] = useState("");
   const [resetNotice, setResetNotice] = useState(false);
 
+  useEffect(() => {
+    if (user) navigate(dashboardPathForRole(user.role), { replace: true });
+  }, [navigate, user]);
+
   const clearAuthState = () => {
     setAuthError("");
     setResetNotice(false);
+    clearNotice();
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: FieldErrors = {};
     if (!email.trim()) nextErrors.email = "Enter your university or work email address.";
@@ -60,13 +61,20 @@ export default function SignIn() {
       return;
     }
 
-    const account = demoAccounts.find((item) => item.email === email.trim().toLowerCase() && item.password === password);
-    if (account) {
-      navigate(account.path);
-      return;
+    setIsSubmitting(true);
+    setAuthError("");
+    try {
+      await signIn(email.trim().toLowerCase(), password);
+      setPassword("");
+    } catch (error) {
+      setAuthError(
+        error instanceof AuthApiError
+          ? error.message
+          : "Unable to reach the sign-in service. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-
-    setAuthError("We couldn't sign you in with those details. Check your email and password, then try again.");
   };
 
   return (
@@ -139,6 +147,12 @@ export default function SignIn() {
                 <div><strong>Unable to sign in</strong><p>{authError}</p></div>
               </div>
             )}
+            {notice && (
+              <div className="auth-alert info" role="status">
+                <ShieldCheck size={18} />
+                <div><strong>Sign-in status</strong><p>{notice}</p></div>
+              </div>
+            )}
             {resetNotice && (
               <div className="auth-alert info" role="status">
                 <Mail size={18} />
@@ -193,16 +207,12 @@ export default function SignIn() {
               </label>
 
               <div className="auth-options">
-                <label className="remember-control">
-                  <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
-                  <span><Check size={12} /></span>
-                  Remember me
-                </label>
+                <span className="auth-session-note">Sign-in is not saved after a page reload.</span>
                 <Link className="auth-link" to="/forgot-password">Forgot password?</Link>
               </div>
 
-              <button className="auth-submit" type="submit">
-                Sign In <ArrowRight size={18} />
+              <button className="auth-submit" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
+                {isSubmitting ? "Signing in…" : "Sign In"} <ArrowRight size={18} />
               </button>
             </form>
 
@@ -216,30 +226,6 @@ export default function SignIn() {
             </div>
 
             <BackendStatusNotice />
-
-            <div className="demo-access">
-              <div className="demo-access-heading">
-                <span><KeyRound size={16} /></span>
-                <div><strong>Temporary preview accounts</strong><small>Select an account to fill its sign-in details.</small></div>
-              </div>
-              <div className="demo-account-grid">
-                {demoAccounts.map((account) => (
-                  <button
-                    type="button"
-                    key={account.role}
-                    onClick={() => {
-                      setEmail(account.email);
-                      setPassword(account.password);
-                      setErrors({});
-                      clearAuthState();
-                    }}
-                  >
-                    <span>{account.role}</span><small>{account.email}</small>
-                  </button>
-                ))}
-              </div>
-            </div>
-
           </div>
 
           <footer className="auth-panel-footer">

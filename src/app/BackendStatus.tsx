@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "./api";
 
 type BackendStatus = "checking" | "connected" | "unhealthy" | "unavailable";
-
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
 export function BackendStatusNotice() {
   const [status, setStatus] = useState<BackendStatus>("checking");
@@ -10,7 +9,7 @@ export function BackendStatusNotice() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(`${apiBaseUrl.replace(/\/$/, "")}/health`, { signal: controller.signal })
+    fetch(`${API_BASE_URL}/health`, { signal: controller.signal })
       .then((response) => setStatus(response.ok ? "connected" : "unhealthy"))
       .catch(() => {
         if (!controller.signal.aborted) setStatus("unavailable");
