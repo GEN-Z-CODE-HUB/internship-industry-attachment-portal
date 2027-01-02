@@ -248,3 +248,28 @@ Project reviewers replaced placeholders, add actual findings, assign owners, rec
 - [ ] The final validation checklist was completed and approved.
 - Aligned the stakeholder list to explicitly include **Workplace / Company Supervisors** alongside Students, Company Representatives, Academic Supervisors, and Department Administrators so it matches our approved kickoff scope.
 - Replaced placeholder issue references in the PR description with the actual GitHub Issue number under `https://github.com/GEN-Z-CODE-HUB` and verified open departmental validation questions (authentication flow, company decision workflow, and supervisor assignment rules)[cite: 4].
+
+## AI-Assisted Contribution Record — Issue #67
+
+### Task
+
+Document project versioning, release candidates, Git tag conventions, release
+preparation, and release notes.
+
+### Tool and prompt summary
+
+GitHub Copilot was asked to inspect the repository's branch and versioning
+conventions, then draft a release process and test-tag plan aligned with the
+existing `develop` and `main` workflow.
+
+### Generated content
+
+- Semantic Versioning and annotated Git tag conventions.
+- Release-candidate branch and approval workflow.
+- Changelog and GitHub Release note preparation guidance.
+- A clearly non-production tag test plan.
+
+### Verification and review
+
+- Markdown lint and build checks passed.
+- Project lead review of the proposed process remains pending.
