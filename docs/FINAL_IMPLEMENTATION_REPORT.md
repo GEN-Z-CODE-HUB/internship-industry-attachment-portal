@@ -149,19 +149,22 @@ dist/assets/index-BmOZAlef.js ... 309.0 kB
 ✓ built in 32.71s
 ```
 
-Frontend dependency installation reported:
-
-```text
-found 0 vulnerabilities
-```
-
 The migration upgrade/downgrade command completed successfully against isolated SQLite.
+
+Current authentication integration validation:
+
+- `npm test`: 7 frontend tests passed.
+- `python -m pytest tests/test_security_workflows.py -q`: 6 backend tests passed.
+- `npm run typecheck` and `npm run build`: passed.
 
 ## 12. Dependency vulnerabilities identified
 
 The initial Python audit found known vulnerabilities in `python-jose` and `ecdsa`; `python-jose` was removed and the JWT dependency changed to `PyJWT`. The first PyJWT audit subsequently found advisories for 2.10.1; the requirements and lock were upgraded to PyJWT 2.15.0. The final audit completed with: `No known vulnerabilities found`.
 
-No current frontend npm vulnerabilities were reported after `npm install`.
+The current frontend production dependency audit (`npm audit --omit=dev`)
+reports 27 known vulnerabilities: 11 moderate, 11 high, and 5 critical. They
+come through the existing `docker@1.0.0` npm dependency chain, which is not
+imported by frontend source. Dependency remediation remains outstanding.
 
 ## 13. Known limitations and unresolved risks
 
@@ -172,8 +175,11 @@ No current frontend npm vulnerabilities were reported after `npm install`.
 - No password reset, MFA, refresh token rotation or session management.
 - No notifications or background worker implementation.
 - No file upload implementation or upload security controls.
-- No CSRF protection is required by the current bearer-token design, but browser storage/transport integration remains to be secured.
-- Existing frontend sign-in is still prototype-only and is not yet wired to backend authentication.
+- Frontend authentication uses short-lived, memory-only bearer tokens; server-side
+  revocation remains pending Issue #70. See
+  [the browser authentication transport](authentication-transport.md).
+- Existing application data screens remain prototype-only and are not yet
+  wired to backend APIs.
 - Reporting, logbooks and notifications require broader integration tests.
 - Ghana Data Protection Act legal and retention requirements require institutional review.
 
@@ -186,7 +192,6 @@ No current frontend npm vulnerabilities were reported after `npm install`.
 - File/object storage and malware scanning.
 - Password reset and MFA.
 - Refresh-token and Redis-backed revocation.
-- Frontend/backend authentication integration.
 - CI/CD pipeline implementation.
 - Production deployment and backup/restore exercises.
 
@@ -236,16 +241,15 @@ npm run build
 
 ### To 75%
 
-1. Wire frontend sign-in and route guards to bearer authentication; remove prototype hardcoded credentials.
-2. Run and test PostgreSQL migrations in a dedicated database.
-3. Add production startup validation for database URL and JWT secret.
-4. Implement refresh tokens or a secure server-side bearer revocation strategy.
-5. Add Redis-backed login and application-submission rate limits.
-6. Add notification records and retrieval endpoints.
-7. Complete logbook and report integration tests.
-8. Add IDOR tests for cross-student and cross-company access.
-9. Add pagination and filtering for large collections.
-10. Add CI tests and vulnerability scanning.
+1. Run and test PostgreSQL migrations in a dedicated database.
+2. Add production startup validation for database URL and JWT secret.
+3. Implement refresh tokens or a secure server-side bearer revocation strategy.
+4. Add Redis-backed login and application-submission rate limits.
+5. Add notification records and retrieval endpoints.
+6. Complete logbook and report integration tests.
+7. Add IDOR tests for cross-student and cross-company access.
+8. Add pagination and filtering for large collections.
+9. Remediate frontend dependency audit findings.
 
 ### To 100%
 

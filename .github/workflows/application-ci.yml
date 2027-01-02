@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Lint frontend
         run: npm run lint
+      - name: Run frontend tests
+        run: npm test
       - name: Check frontend types
         run: npm run typecheck
       - name: Build frontend for production
