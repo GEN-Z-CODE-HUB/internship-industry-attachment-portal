@@ -11,6 +11,7 @@
 - **Modifications:** Manually reviewed and formatted for Markdown.
 
 - ### M1-05 — System Context Map (`docs/architecture/system-context-map.md`)
+
 - **Date:** November 20, 2026
 - **Contributor:** Kwame Mensah Anni (Student ID: 22036063) — Technical Lead / Architect & Co-Team Lead
 - **Milestone / Issue:** Milestone 1 — Issue M1-05 (System Context Map)
@@ -33,9 +34,9 @@
 #### 4. Modifications Made to Generated Output
 
 - Aligned the stakeholder list to explicitly include **Workplace / Company Supervisors** alongside Students, Company Representatives, Academic Supervisors, and Department Administrators so it matches our approved kickoff scope.
-- Replaced placeholder issue references in the PR description with the actual GitHub Issue number under `https://github.com/GEN-Z-CODE-HUB` and verified open departmental validation questions (authentication flow, company decision workflow, and supervisor assignment rules)[cite: 4].
+- Replaced placeholder issue references in the PR description with the actual GitHub Issue number under `https://github.com/GEN-Z-CODE-HUB` and verified these open departmental validation questions: authentication flow, company decision workflow, and supervisor assignment rules (citation 4).
 
-### Task: Issue #5 — Stakeholder Analysis and Requirements Elicitation: document the portal’s primary stakeholders, their objectives, responsibilities, problems, interactions, needs, assumptions, constraints, unresolved questions, and stakeholder-validation plan in `docs/requirements.md`.
+### Task: Issue #5 — Stakeholder Analysis and Requirements Elicitation: document the portal’s primary stakeholders, their objectives, responsibilities, problems, interactions, needs, assumptions, constraints, unresolved questions, and stakeholder-validation plan in `docs/requirements.md`
 
 ### AI Tool
 
@@ -61,7 +62,7 @@ The AI drafted:
 
 The project team manually reviewed the generated content and record every change made before adoption.
 
-Verification structure used: 
+Verification structure used:
 
 - Confirming stakeholder objectives and responsibilities.
 - Correcting or removing unsupported claims.
@@ -109,8 +110,6 @@ Inspect the repository, preserve existing frontend work, implement approximately
 - Frontend production build executed with `npm run build`.
 - Dependency audits were run with `pip-audit` and `npm audit`/`npm install` output.
 
-
-
 ## AI-Assisted Contribution Record — Issue #6
 
 ### Task
@@ -140,7 +139,6 @@ Manual modifications recorded.
 - [X] Review for duplication, contradictions, and implementation-specific wording.
 - [X] Confirm stakeholder coverage.
 - [X] Verify assumptions and workflow details with stakeholders before implementation.
-
 
 # AI-Assisted Contribution Record
 
@@ -186,7 +184,6 @@ Manual modifications included:
 - Correcting WSJF calculations or rankings.
 - Recording stakeholder decisions and approved assumptions.
 
-
 ### Verification
 
 - [X] All approved user stories are included.
@@ -198,9 +195,6 @@ Manual modifications included:
 - [X] Prioritisation rationale is reviewed by stakeholders.
 - [X] The backlog is consistent with `docs/requirements.md`.
 - [X] A project-team member verified and approved the AI-generated content.
-
-
-
 
 ## AI-Assisted Contribution Record — Issue #11
 
@@ -247,4 +241,4 @@ Project reviewers replaced placeholders, add actual findings, assign owners, rec
 - [ ] Review comments were addressed or recorded.
 - [ ] The final validation checklist was completed and approved.
 - Aligned the stakeholder list to explicitly include **Workplace / Company Supervisors** alongside Students, Company Representatives, Academic Supervisors, and Department Administrators so it matches our approved kickoff scope.
-- Replaced placeholder issue references in the PR description with the actual GitHub Issue number under `https://github.com/GEN-Z-CODE-HUB` and verified open departmental validation questions (authentication flow, company decision workflow, and supervisor assignment rules)[cite: 4].
+- Replaced placeholder issue references in the PR description with the actual GitHub Issue number under `https://github.com/GEN-Z-CODE-HUB` and verified these open departmental validation questions: authentication flow, company decision workflow, and supervisor assignment rules (citation 4).

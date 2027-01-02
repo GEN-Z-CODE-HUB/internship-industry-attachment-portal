@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 # Backend Development Environment
 
 Copy `.env.example` to `.env` at the repository root, then start the backend stack:
@@ -18,8 +16,8 @@ The API is available at `http://localhost:8000`; interactive API documentation i
 Background tasks run in the Celery worker. The demonstration notification task retries transient failures at most three times with exponential backoff (up to 60 seconds); permanent errors are logged and not retried. Redis outages are logged, and task publishing fails rather than reporting a task as queued. See [the resilience pattern](../../docs/architecture/background-task-resilience.md) for retry, failure, and idempotency details. Run backend tests from this directory with `python -m pytest tests`.
 
 To run the API image outside Compose, provide a reachable PostgreSQL `DATABASE_URL`:
->>>>>>> 50fc99bc30bde833c0316377140378e6e221df4f
-# FastAPI Backend Container
+
+## FastAPI Backend Container
 
 Start the API and PostgreSQL using Docker Compose from the repository root:
 
