@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_db, require_roles
+from app.api.deps import get_current_user, get_db, require_roles
 from app.api.v1.schemas import *
 from app.core.config import settings
 from app.core.security import create_access_token, hash_password, verify_password
@@ -62,7 +62,20 @@ def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)
     if user is None or not user.is_active or not verify_password(payload.password, user.password_hash):
         record_failed_login(str(payload.email))
         raise HTTPException(401, "Invalid email or password")
-    return TokenResponse(access_token=create_access_token(user.id, user.role.value))
+    return TokenResponse(
+        access_token=create_access_token(user.id, user.role.value),
+        expires_in=settings.access_token_minutes * 60,
+    )
+
+
+@router.get("/auth/me", response_model=UserResponse)
+def current_user(user: User = Depends(get_current_user)) -> UserResponse:
+    return UserResponse(
+        id=user.id,
+        email=user.email,
+        role=user.role.value,
+        is_active=user.is_active,
+    )
 
 
 @router.post("/auth/logout", status_code=204)
