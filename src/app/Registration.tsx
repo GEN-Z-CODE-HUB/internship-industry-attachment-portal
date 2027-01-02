@@ -1,6 +1,5 @@
 import { FormEvent, ReactNode, useMemo, useState } from "react";
 import {
-  ArrowLeft,
   ArrowRight,
   BriefcaseBusiness,
   Building2,
@@ -11,7 +10,6 @@ import {
   Eye,
   EyeOff,
   FileCheck2,
-  FileText,
   GraduationCap,
   KeyRound,
   LockKeyhole,

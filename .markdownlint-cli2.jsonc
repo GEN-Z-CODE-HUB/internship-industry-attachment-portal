@@ -1,0 +1,15 @@
+{
+  // Long references and legacy tables make these style checks noisy. The other
+  // disabled rules are formatting preferences or do not fit Markdown fragments.
+  "config": {
+    "MD013": false,
+    "MD024": {
+      "siblings_only": true
+    },
+    "MD003": false,
+    "MD036": false,
+    "MD041": false,
+    "MD046": false,
+    "MD060": false
+  }
+}

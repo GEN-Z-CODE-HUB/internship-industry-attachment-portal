@@ -171,4 +171,3 @@ An integration may move from proposed to confirmed only after stakeholder approv
 - Existing context work: `docs/architecture/context-map.md`
 - Related prior work: Issue #9 / system context map
 - Milestone: M2 — Architecture & Design
-

@@ -80,7 +80,7 @@ Modules should expose intentional interfaces and should not reach into other mod
 
 ## Validation and review
 
-The team run this checklist before changing the status to **Accepted**, 
+The team run this checklist before changing the status to **Accepted**,
 
 - [ ] Discuss the options and operational trade-offs with the team.
 - [ ] Confirm that the proposed module boundaries reflect the approved requirements.

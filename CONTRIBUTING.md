@@ -1,4 +1,3 @@
-# CONTRIBUTING.md
 # Team Contribution and GitHub Workflow Guide
 
 **Project:** UG Internship & Industrial Attachment Portal  
@@ -13,6 +12,7 @@
 This document defines how every team member is expected to contribute to the project repository.
 
 The goal is to ensure that:
+
 - Every task is properly documented and tracked.
 - Team members work independently without overwriting one another's work.
 - All contributions are reviewed before integration.
@@ -31,10 +31,10 @@ We will use a feature-branch workflow.
 
 | Branch | Purpose |
 |---|---|
-| `main` | Stable, reviewed project version. Direct pushes are prohibited. |
-| `develop` | Integration branch where completed and reviewed contributions are combined. |
+| `main` | Stable project version. Integration and release pull requests from `develop` target this branch. |
+| `develop` | Shared integration branch. Issue branches target this branch first. |
 
-The team should establish `develop` as the integration branch if it does not already exist.
+Repository branch protection is not part of this contributor workflow. Contributors must use pull requests and peer review as described here. GitHub settings are not claimed to enforce these rules.
 
 ### 2.2 Working branches
 
@@ -56,6 +56,9 @@ Use these naming conventions:
 Replace `issue-number` with the actual GitHub issue number.
 
 **Important:** One issue should normally have one working branch. If you are assigned multiple independent issues, create separate branches for them.
+
+Release preparation, candidate branches, version tags, and release notes
+follow the [release process](docs/release-process.md).
 
 ## 3. Before Starting Any Task
 
@@ -146,6 +149,8 @@ For documentation tasks:
 - Use meaningful headings and subheadings.
 - Maintain consistent terminology.
 - Reference relevant requirements and issue IDs.
+- Check relative Markdown links and heading fragments when adding or moving documentation.
+- Run `npm run docs:lint`; the Documentation checks workflow also validates internal links offline on pushes and pull requests to `main` and `develop`.
 - Do not submit incomplete or unverified information as fact.
 
 For development tasks:
@@ -234,7 +239,7 @@ On GitHub:
 2. Navigate to the **Pull Requests** section.
 3. Select **New Pull Request**.
 4. Select your working branch as the compare branch.
-5. Select `develop` as the base branch.
+5. Select `develop` as the base branch for issue work. Pull requests to `main` are for integrating reviewed work from `develop`.
 6. Review the changes displayed by GitHub.
 7. Create the Pull Request.
 8. Add the appropriate reviewer.
@@ -318,16 +323,7 @@ Do not create a new PR for every correction. Push the corrections to the origina
 
 ## 11. Continuous Integration and Quality Checks
 
-Before a PR can be merged, the required GitHub Actions checks must pass.
-
-The project's intended CI checks include:
-
-- Linting and formatting.
-- Automated tests.
-- Test coverage requirements where applicable.
-- Static Application Security Testing (SAST).
-- Dependency vulnerability auditing.
-- Other checks introduced by the DevOps and QA teams.
+Before merging, wait for the checks that run on the target branch and report their result in the PR. On this `develop` branch, the current `CI` workflow reports `Static analysis` and `Radon Python complexity`. Application lint, type, build, and backend test checks are not present on this branch's workflow configuration; do not describe them as required here.
 
 A PR should not be merged when required checks fail.
 
@@ -345,7 +341,7 @@ Do not bypass quality gates simply to merge work faster.
 
 A PR can be merged only when:
 
-- It targets the correct base branch (`develop`).
+- It targets `develop` for issue work, or `main` for an integration PR from `develop`.
 - It has at least one peer approval.
 - Required CI checks pass.
 - Review comments have been resolved.
@@ -411,14 +407,14 @@ Do not continue using an old branch for an unrelated issue.
 
 | Rule | Requirement |
 |---|---|
-| Direct pushes to `main` | Prohibited |
-| Direct pushes to `develop` | Prohibited |
+| Direct pushes to `main` | Avoid; use an integration PR from `develop` |
+| Direct pushes to `develop` | Avoid; use an issue PR |
 | Working on `main` | Not allowed |
 | Working on `develop` | Not allowed |
 | Working branches | Required for every issue |
 | PR before integration | Mandatory |
-| Peer approval | At least one approval |
-| CI checks | Required checks must pass |
+| Peer approval | At least one peer approval before merge |
+| CI checks | Checks that run on the target branch must pass |
 | Issue reference | Every PR must link its issue |
 | Commit messages | Must be meaningful |
 | Secrets and credentials | Must never be committed |
@@ -451,7 +447,14 @@ The AI-use record should include:
 
 Every member remains responsible for the quality and correctness of their contribution.
 
-## 17. Example: Complete Contribution Workflow
+## 17. Security Scanning and Vulnerability Reports
+
+- Do not commit real credentials, tokens, private keys, or production data.
+- Keep local environment files out of Git and use only fake placeholders in `.env.example`.
+- Review CodeQL, Dependabot, and secret-scanning alerts using the process in [`docs/security-scanning.md`](docs/security-scanning.md).
+- Report suspected vulnerabilities privately using [`SECURITY.md`](SECURITY.md); do not post exploit details, credentials, or private data in public issues or pull requests.
+
+## 18. Example: Complete Contribution Workflow
 
 Suppose Matthew is assigned GitHub issue `#15` to prepare the stakeholder analysis.
 
@@ -512,7 +515,7 @@ git pull origin develop
 
 Matthew can now move on to his next assigned issue.
 
-## 18. Team Responsibilities
+## 19. Team Responsibilities
 
 | Role | Contribution to the workflow |
 |---|---|
@@ -524,7 +527,7 @@ Matthew can now move on to his next assigned issue.
 | UX & Documentation Leads | Maintain documentation quality and design-related deliverables |
 | All team members | Follow the contribution workflow and review assigned work |
 
-## 19. Final Reminder
+## 20. Final Reminder
 
 **No task is considered properly submitted simply because it has been completed on a personal computer or pushed to GitHub.**
 

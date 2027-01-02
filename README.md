@@ -2,10 +2,10 @@
 
 **A Centralised Platform for Managing Internship and Industrial Attachment Programmes**
 
-[![Project Status](https://img.shields.io/badge/Status-In%20Development-orange)]()
-[![Course](https://img.shields.io/badge/Course-DCIT%20415-blue)]()
-[![Academic Year](https://img.shields.io/badge/Academic%20Year-2026%2F2027-informational)]()
-[![Development](https://img.shields.io/badge/Development-Agile%20%2B%20XP-success)]()
+![Project Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![Course](https://img.shields.io/badge/Course-DCIT%20415-blue)
+![Academic Year](https://img.shields.io/badge/Academic%20Year-2026%2F2027-informational)
+![Development](https://img.shields.io/badge/Development-Agile%20%2B%20XP-success)
 
 ---
 
@@ -65,6 +65,7 @@ The platform will support four primary user groups.
 ### Stakeholder Benefits
 
 **Students**
+
 - Access internship opportunities from a centralised platform.
 - Apply for available placements.
 - Track application and placement progress.
@@ -72,17 +73,20 @@ The platform will support four primary user groups.
 - Receive feedback and evaluations.
 
 **Companies**
+
 - Publish internship opportunities.
 - Review student applications.
 - Manage recruitment and placement activities.
 
 **Academic Supervisors**
+
 - Access assigned students' attachment records.
 - Review submitted logbook entries.
 - Monitor student progress.
 - Complete student evaluations.
 
 **Departments**
+
 - Monitor internship participation.
 - Track student placement status.
 - Access supervision and evaluation records.

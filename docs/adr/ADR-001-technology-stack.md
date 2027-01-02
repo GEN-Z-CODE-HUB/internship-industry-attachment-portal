@@ -11,7 +11,7 @@ The portal will support students, companies, academic and workplace supervisors,
 
 The project needs a stack that the team can learn and maintain within the capstone schedule, supports a responsive web interface and a well-defined API, and can be tested and containerised. The repository README identifies React with TypeScript, Node.js with Express, REST, and Docker as the proposed starting direction. It also says the final stack is not yet approved. This ADR records a recommendation for team consideration; it does not represent an implementation or stakeholder approval.
 
-### Decision drivers
+## Decision drivers
 
 - Fit with the team’s existing skills and available development time.
 - Maintainability, testability, and separation of concerns.
