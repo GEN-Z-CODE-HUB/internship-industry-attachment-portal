@@ -8,7 +8,7 @@ This document defines the **System Context Map** for the **University of Ghana (
 ## 2. System Boundary Definition
 
 - **Inside the System Boundary (`UG Internship & Industrial Attachment Portal`):** Web application interface, role-based access workflows, internship opportunity listings and student applications, placement status and allocation tracking, weekly logbook recording and verification workflows, attachment document/report handling, and department reporting/progress views.
-- **Outside the System Boundary:** All human stakeholders and external institutional or third-party systems (including any unconfirmed identity, messaging, storage, or student-record systems)[cite: 4].
+- **Outside the System Boundary:** All human stakeholders and external institutional or third-party systems (including any unconfirmed identity, messaging, storage, or student-record systems; citation 4).
 
 ## 3. Primary External Actors & Information Exchanges
 
